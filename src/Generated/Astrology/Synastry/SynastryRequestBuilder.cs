@@ -34,7 +34,7 @@ namespace RoxyApi.Astrology.Synastry
         {
         }
         /// <summary>
-        /// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+        /// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Astrology.Synastry.SynastryPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.Astrology.Synastry
             return await RequestAdapter.SendAsync<global::RoxyApi.Astrology.Synastry.SynastryPostResponse>(requestInfo, global::RoxyApi.Astrology.Synastry.SynastryPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+        /// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -98,7 +98,7 @@ namespace RoxyApi.Astrology.Synastry
             return new global::RoxyApi.Astrology.Synastry.SynastryRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+        /// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class SynastryRequestBuilderPostQueryParameters 

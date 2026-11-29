@@ -14,7 +14,7 @@ namespace RoxyApi.Astrology.Synastry
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Relationship analysis with strengths, challenges, and overall assessment.</summary>
+        /// <summary>The weighted relationship balance and further strengths and challenges that complement the interpretation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_analysis? Analysis { get; set; }
@@ -31,6 +31,14 @@ namespace RoxyApi.Astrology.Synastry
 #nullable restore
 #else
         public List<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects> InterAspects { get; set; }
+#endif
+        /// <summary>A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interpretation Interpretation { get; set; }
 #endif
         /// <summary>Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -84,6 +92,7 @@ namespace RoxyApi.Astrology.Synastry
                 { "analysis", n => { Analysis = n.GetObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_analysis>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_analysis.CreateFromDiscriminatorValue); } },
                 { "compatibilityScore", n => { CompatibilityScore = n.GetDoubleValue(); } },
                 { "interAspects", n => { InterAspects = n.GetCollectionOfObjectValues<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interpretation>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "person1", n => { Person1 = n.GetObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person1>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person1.CreateFromDiscriminatorValue); } },
                 { "person2", n => { Person2 = n.GetObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person2>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person2.CreateFromDiscriminatorValue); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_summary>(global::RoxyApi.Astrology.Synastry.SynastryPostResponse_summary.CreateFromDiscriminatorValue); } },
@@ -99,6 +108,7 @@ namespace RoxyApi.Astrology.Synastry
             writer.WriteObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_analysis>("analysis", Analysis);
             writer.WriteDoubleValue("compatibilityScore", CompatibilityScore);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects>("interAspects", InterAspects);
+            writer.WriteObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person1>("person1", Person1);
             writer.WriteObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_person2>("person2", Person2);
             writer.WriteObjectValue<global::RoxyApi.Astrology.Synastry.SynastryPostResponse_summary>("summary", Summary);

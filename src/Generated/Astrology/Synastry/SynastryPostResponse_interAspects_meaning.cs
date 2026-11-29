@@ -8,14 +8,14 @@ using System;
 namespace RoxyApi.Astrology.Synastry
 {
     /// <summary>
-    /// Aspect meaning with relationship-specific context for this planet pair.
+    /// The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SynastryPostResponse_interAspects_meaning : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Aspect meaning in short and long form.</summary>
+        /// <summary>The pair-specific reading of this contact in short and long form, addressed to person 1.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects_meaning_description? Description { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects_meaning_description Description { get; set; }
 #endif
-        /// <summary>Keywords associated with this aspect type.</summary>
+        /// <summary>Themes of this contact drawn from both planets and the aspect.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Keywords { get; set; }
@@ -39,7 +39,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.</summary>
+        /// <summary>How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Nature { get; set; }
@@ -47,7 +47,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public string Nature { get; set; }
 #endif
-        /// <summary>How this specific planetary pair aspect manifests in relationships.</summary>
+        /// <summary>A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? RelationshipContext { get; set; }

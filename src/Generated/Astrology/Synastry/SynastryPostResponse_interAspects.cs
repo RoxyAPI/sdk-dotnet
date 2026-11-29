@@ -24,7 +24,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public string Interpretation { get; set; }
 #endif
-        /// <summary>Aspect meaning with relationship-specific context for this planet pair.</summary>
+        /// <summary>The second-person reading of this contact, with reference name and nature, themes and relationship guidance.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_interAspects_meaning? Meaning { get; set; }

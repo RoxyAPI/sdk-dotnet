@@ -21318,7 +21318,7 @@
           "Western Astrology"
         ],
         "summary": "Calculate synastry - Relationship compatibility analysis API",
-        "description": "Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.",
+        "description": "Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.",
         "security": [
           {
             "apiKey": []
@@ -21353,6 +21353,22 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "person1": {
+                  "date": "1990-07-15",
+                  "time": "14:30:00",
+                  "latitude": 40.7128,
+                  "longitude": -74.006,
+                  "timezone": "America/New_York"
+                },
+                "person2": {
+                  "date": "1992-03-20",
+                  "time": "09:15:00",
+                  "latitude": 34.0522,
+                  "longitude": -118.2437,
+                  "timezone": -8
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -21519,6 +21535,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "The pull between you gathers where your Moon opposes their Moon: one of you feels out loud and the other in private, and you may find the other style grating before it grows dear. Comfort arrives from another direction, as your Venus trines their Moon: they feel at home in your affection, and you enjoy being their comfort.",
+                          "description": "The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Your Venus trines their Mars: you bask in their attention, and they like earning it. Your Moon is sextile their Mars. They find in your care a place to set down their restlessness.\n\nYour Sun is square their Moon. Their moods can look to you like a detour from the plan; folding them in improves the route. Your Mars forms an opposition with their Moon. Your urge to act and their need to feel safe pull against each other, a gap that half a step slower bridges.\n\nWith their Sun in your house of creative joy, flirting comes naturally, and you like being seen having fun. Your corner of belonging holds a crowd of their planets (their Venus, their Mars and their Saturn), and they reach the part of you that wants shelter and belonging. With your Venus in their corner of first impressions, you admire how they carry themselves, and they light up under it. With your Sun, your Mercury and your Jupiter in their corner of ideas and messages, you sharpen their thinking, and a conversation with you can stay on their mind for hours.\n\nWelcome each mood, the low ones included, since that acceptance is what safety feels like.",
+                          "description": "A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays."
+                    },
                     "person1": {
                       "type": "object",
                       "properties": {
@@ -21781,52 +21817,52 @@
                         "properties": {
                           "planet1": {
                             "type": "string",
-                            "example": "Venus",
+                            "example": "Pluto",
                             "description": "Planet from person 1 chart. Always English, whatever the lang parameter says. Use planet1Localized for anything a reader sees."
                           },
                           "planet1Localized": {
                             "type": "string",
-                            "example": "Venus",
+                            "example": "Pluto",
                             "description": "Person 1 planet name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "planet2": {
                             "type": "string",
-                            "example": "Mars",
+                            "example": "Saturn",
                             "description": "Planet from person 2 chart. Always English, whatever the lang parameter says. Use planet2Localized for anything a reader sees."
                           },
                           "planet2Localized": {
                             "type": "string",
-                            "example": "Marte",
+                            "example": "Saturn",
                             "description": "Person 2 planet name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "type": {
                             "type": "string",
-                            "example": "TRINE",
+                            "example": "SQUARE",
                             "description": "Aspect type (CONJUNCTION, OPPOSITION, TRINE, SQUARE, SEXTILE, etc.). Always English, whatever the lang parameter says. Use typeLocalized for anything a reader sees."
                           },
                           "typeLocalized": {
                             "type": "string",
-                            "example": "Tr\u00EDgono",
+                            "example": "SQUARE",
                             "description": "Aspect type name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "angle": {
                             "type": "number",
-                            "example": 120,
+                            "example": 90,
                             "description": "Exact angle of this aspect type in degrees."
                           },
                           "orb": {
                             "type": "number",
-                            "example": 2.5,
+                            "example": 0.09131392238830927,
                             "description": "Distance from exact aspect in degrees. Tighter orb means stronger influence."
                           },
                           "strength": {
                             "type": "number",
-                            "example": 75,
+                            "example": 98.69551539445273,
                             "description": "Aspect strength percentage (0-100) based on orb tightness."
                           },
                           "interpretation": {
                             "type": "string",
-                            "example": "harmonious",
+                            "example": "challenging",
                             "description": "Aspect nature: harmonious, challenging, or neutral."
                           },
                           "meaning": {
@@ -21834,7 +21870,7 @@
                             "properties": {
                               "name": {
                                 "type": "string",
-                                "example": "Trine",
+                                "example": "Square",
                                 "description": "Aspect display name."
                               },
                               "description": {
@@ -21842,20 +21878,20 @@
                                 "properties": {
                                   "short": {
                                     "type": "string",
-                                    "example": "Planets in trine support each other. Trines, by nature, are accepting. They allow us to accept others, ourselves, and situations. The talents that trines offer a native are so natural that they are almost unconscious.",
-                                    "description": "Brief aspect description."
+                                    "example": "Your Pluto is square their Saturn. They can feel exposed when your intensity finds a weak spot in their plans; naming the strengths first lets them hear the rest.",
+                                    "description": "The inter-chart contact and what it means for this planet pair, addressed to person 1."
                                   },
                                   "long": {
                                     "type": "string",
-                                    "example": "These talents are second nature and completely natural. So, for example, if a chart has Venus trine Neptune, the native may be poetic, romantic, or artistic, and may easily accept a romantic partner for who they are.",
-                                    "description": "Detailed aspect description."
+                                    "example": "Your push for change can strain the order they rely on, and respecting their pace takes the fight out of it.",
+                                    "description": "A second reading of this planet pair and how the contact shapes your relationship."
                                   }
                                 },
                                 "required": [
                                   "short",
                                   "long"
                                 ],
-                                "description": "Aspect meaning in short and long form."
+                                "description": "The pair-specific reading of this contact in short and long form, addressed to person 1."
                               },
                               "keywords": {
                                 "type": "array",
@@ -21863,23 +21899,24 @@
                                   "type": "string"
                                 },
                                 "example": [
-                                  "harmony",
-                                  "flow",
-                                  "talent",
-                                  "support",
-                                  "acceptance"
+                                  "alchemy",
+                                  "bold",
+                                  "ambition",
+                                  "boundaries",
+                                  "difficult",
+                                  "obstacle"
                                 ],
-                                "description": "Keywords associated with this aspect type."
+                                "description": "Themes of this contact drawn from both planets and the aspect."
                               },
                               "nature": {
                                 "type": "string",
-                                "example": "harmonious",
-                                "description": "How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English."
+                                "example": "challenging",
+                                "description": "How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English."
                               },
                               "relationshipContext": {
                                 "type": "string",
-                                "example": "Strong physical and romantic attraction. Natural chemistry and mutual desire create magnetic pull between partners.",
-                                "description": "How this specific planetary pair aspect manifests in relationships."
+                                "example": "Slow your pace when they start to hold tighter.",
+                                "description": "A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop."
                               }
                             },
                             "required": [
@@ -21889,7 +21926,7 @@
                               "nature",
                               "relationshipContext"
                             ],
-                            "description": "Aspect meaning with relationship-specific context for this planet pair."
+                            "description": "The second-person reading of this contact, with reference name and nature, themes and relationship guidance."
                           }
                         },
                         "required": [
@@ -21957,8 +21994,8 @@
                       "properties": {
                         "overall": {
                           "type": "string",
-                          "example": "This relationship shows strong compatibility with genuine potential for lasting partnership. Most interactions feel natural and supportive, with a healthy mix of comfort and growth. Where challenges arise, both partners have the tools to work through them constructively.",
-                          "description": "Overall relationship analysis narrative based on aspect patterns."
+                          "example": "Harmony and tension keep pace with each other, and learning to hear which one is speaking is most of the art.",
+                          "description": "The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1."
                         },
                         "strengths": {
                           "type": "array",
@@ -21966,11 +22003,12 @@
                             "type": "string"
                           },
                           "example": [
-                            "More harmonious aspects than challenging ones create a supportive foundation.",
-                            "Harmonious Moon aspects indicate emotional understanding and nurturing.",
-                            "Favorable Venus aspects bring affection, appreciation, and romantic chemistry."
+                            "Your Mercury is trine their Mercury. Planning anything with them is quick, because you each fill in what the other forgets.",
+                            "Your Sun is trine their Pluto. You bring them the serious conversations, and both of you come out of each one quieter and more sure.",
+                            "Your Mars forms a trine with their Jupiter: they see their vision made real by your follow-through, and they say so.",
+                            "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom."
                           ],
-                          "description": "Areas where the relationship naturally thrives based on harmonious aspects."
+                          "description": "Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair."
                         },
                         "challenges": {
                           "type": "array",
@@ -21978,10 +22016,12 @@
                             "type": "string"
                           },
                           "example": [
-                            "Challenging Sun aspects may create ego conflicts or competing life directions.",
-                            "Challenging Mars aspects may bring tension, arguments, or competing desires."
+                            "Your Jupiter squares their Moon. The two of you can talk a feeling up into something bigger than it was, until one of you names its real size.",
+                            "Your Venus is square their Sun: their way of taking the lead can trample a preference of yours, and stating it plainly gives your wish a place at the table.",
+                            "Your Saturn is square their Moon. You measure out what they want to pour out, and a little visible feeling from your side makes the gap look smaller.",
+                            "Your Sun forms an opposition with their Neptune. You speak in plain lines and they answer in soft focus, a contrast both lovely and confusing."
                           ],
-                          "description": "Potential friction points and growth opportunities from challenging aspects."
+                          "description": "Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension."
                         }
                       },
                       "required": [
@@ -21989,10 +22029,11 @@
                         "strengths",
                         "challenges"
                       ],
-                      "description": "Relationship analysis with strengths, challenges, and overall assessment."
+                      "description": "The weighted relationship balance and further strengths and challenges that complement the interpretation."
                     }
                   },
                   "required": [
+                    "interpretation",
                     "person1",
                     "person2",
                     "compatibilityScore",
@@ -27550,11 +27591,12 @@
                         "type": "string"
                       },
                       "example": [
-                        "Venus-Mars Trine: Strong physical and romantic attraction. Natural chemistry and mutual desire create magnetic pull between partners.",
-                        "Sun-Pluto Trine: Sun and Pluto connect harmoniously, creating natural ease in how self-awareness and ego blends with sex, death, and transformation.",
-                        "Chiron-Moon Trine: Chiron and Moon connect harmoniously, creating natural ease in how healing and inner wounds blends with inner emotional life."
+                        "Your Mercury is trine their Mercury. Planning anything with them is quick, because you each fill in what the other forgets.",
+                        "Your Sun is trine their Pluto. You bring them the serious conversations, and both of you come out of each one quieter and more sure.",
+                        "Your Mars forms a trine with their Jupiter: they see their vision made real by your follow-through, and they say so.",
+                        "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom."
                       ],
-                      "description": "Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation."
+                      "description": "Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair."
                     },
                     "challenges": {
                       "type": "array",
@@ -27562,10 +27604,12 @@
                         "type": "string"
                       },
                       "example": [
-                        "Pluto-Saturn Square: Pluto and Saturn create dynamic tension between sex, death, and transformation and responsibility, time, and routine. Conscious effort transforms this friction into growth.",
-                        "Chiron-Neptune Opposition: Chiron and Neptune create dynamic tension between healing and inner wounds and dreams, healing, and intuition. Conscious effort transforms this friction into growth."
+                        "Your Jupiter squares their Moon. The two of you can talk a feeling up into something bigger than it was, until one of you names its real size.",
+                        "Your Venus is square their Sun: their way of taking the lead can trample a preference of yours, and stating it plainly gives your wish a place at the table.",
+                        "Your Saturn is square their Moon. You measure out what they want to pour out, and a little visible feeling from your side makes the gap look smaller.",
+                        "Your Sun forms an opposition with their Neptune. You speak in plain lines and they answer in soft focus, a contrast both lovely and confusing."
                       ],
-                      "description": "Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension."
+                      "description": "Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair."
                     },
                     "summary": {
                       "type": "string",
@@ -27616,22 +27660,22 @@
                         "properties": {
                           "planet1": {
                             "type": "string",
-                            "example": "Venus",
+                            "example": "Pluto",
                             "description": "First planet in the aspect."
                           },
                           "planet2": {
                             "type": "string",
-                            "example": "Mars",
+                            "example": "Saturn",
                             "description": "Second planet in the aspect."
                           },
                           "type": {
                             "type": "string",
-                            "example": "TRINE",
+                            "example": "SQUARE",
                             "description": "Aspect type (conjunction, trine, square, etc.)."
                           },
                           "orb": {
                             "type": "number",
-                            "example": 2.3,
+                            "example": 0.09,
                             "description": "Deviation from exact aspect in degrees. Tighter orb = stronger influence."
                           },
                           "interpretation": {
@@ -27641,13 +27685,13 @@
                               "challenging",
                               "neutral"
                             ],
-                            "example": "harmonious",
+                            "example": "challenging",
                             "description": "Aspect nature. Harmonious flows easily. Challenging creates growth-oriented tension."
                           },
                           "description": {
                             "type": "string",
-                            "example": "Strong physical and romantic attraction. Natural chemistry and mutual desire create magnetic pull between partners.",
-                            "description": "Relationship-specific interpretation of this aspect between the two charts."
+                            "example": "Your Pluto is square their Saturn. They can feel exposed when your intensity finds a weak spot in their plans; naming the strengths first lets them hear the rest.",
+                            "description": "The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair."
                           }
                         },
                         "required": [
@@ -29082,7 +29126,7 @@
                     },
                     "love": {
                       "type": "string",
-                      "example": "An honest reflection in another face might stir both fear and longing: your sector of partnership hosts the Full Moon on April 2. Vows, spoken or silent, could carry a sultry and solemn weight, bold-spirited rams. On April 9, your ruler Mars passes into Aries, your realm of identity and presence; in effect, a bit of swagger in your stride could be oddly mesmerizing. Jupiter in your home domain links in sextile with charming Venus April 13. Lavish affection may bring more closeness than any careful plan could ever arrange. On April 15, chatty Mercury passes into Aries, your identity sector; personally, wanting to be noticed may open your eyes to someone nearby. In your identity zone, the New Moon sits April 17, so for anyone single, an unguarded grin might draw curious glances. Original Uranus swings into conjunction with Venus in your realm of money and personal worth on April 24. A hunger for freedom might mingle with tenderness, lending closeness a livelier, more original shape. After Venus settles into Gemini, your realm of conversation and daily learning, on April 24 (until May 19), flirtatious wit may turn a short stroll into something charged. In your identity domain, visionary Neptune steps into sextile with Venus on April 26. Romantic imagination may flow freely, offering a soft, spacious tenderness worth stepping into. Whenever a close friendship is starting to feel romantic, you can chase the spark. You grow lovelier each time you stay kind.",
+                      "example": "An honest reflection in another face might stir both fear and longing when your sector of partnership hosts the Full Moon on April 2. Vows, spoken or silent, could carry a sultry and solemn weight, bold-spirited rams. On April 9, your ruler Mars passes into Aries, your realm of identity and presence; in effect, a bit of swagger in your stride could be oddly mesmerizing. Jupiter in your home domain links in sextile with charming Venus April 13. Lavish affection may bring more closeness than any careful plan could ever arrange. On April 15, chatty Mercury passes into Aries, your identity sector; personally, wanting to be noticed may open your eyes to someone nearby. In your identity zone, the New Moon sits April 17, so for anyone single, an unguarded grin might draw curious glances. Original Uranus swings into conjunction with Venus in your realm of money and personal worth on April 24. A hunger for freedom might mingle with tenderness, lending closeness a livelier, more original shape. After Venus settles into Gemini, your realm of conversation and daily learning, on April 24 (until May 19), flirtatious wit may turn a short stroll into something charged. In your identity domain, visionary Neptune steps into sextile with Venus on April 26. Romantic imagination may flow freely, offering a soft, spacious tenderness worth stepping into. Whenever a close friendship is starting to feel romantic, you can chase the spark. You grow lovelier each time you stay kind.",
                       "description": "Monthly love and relationship forecast, read into the whole-sign houses of this sign. It is the love monthly, a full piece that reads every transit of the month that reaches romance and partnership through love, in date order, each dated, then a close. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries romance and partnership; the aggregate event house remains the leading body house. Typically 180 to 250 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "career": {

@@ -8,14 +8,14 @@ using System;
 namespace RoxyApi.Astrology.Synastry
 {
     /// <summary>
-    /// Relationship analysis with strengths, challenges, and overall assessment.
+    /// The weighted relationship balance and further strengths and challenges that complement the interpretation.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SynastryPostResponse_analysis : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Potential friction points and growth opportunities from challenging aspects.</summary>
+        /// <summary>Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Challenges { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public List<string> Challenges { get; set; }
 #endif
-        /// <summary>Overall relationship analysis narrative based on aspect patterns.</summary>
+        /// <summary>The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Overall { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public string Overall { get; set; }
 #endif
-        /// <summary>Areas where the relationship naturally thrives based on harmonious aspects.</summary>
+        /// <summary>Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Strengths { get; set; }

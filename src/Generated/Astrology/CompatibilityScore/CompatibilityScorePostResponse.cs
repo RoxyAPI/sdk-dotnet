@@ -38,7 +38,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_categories Categories { get; set; }
 #endif
-        /// <summary>Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.</summary>
+        /// <summary>Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Challenges { get; set; }
@@ -88,7 +88,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_signCompatibility SignCompatibility { get; set; }
 #endif
-        /// <summary>Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.</summary>
+        /// <summary>Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Strengths { get; set; }

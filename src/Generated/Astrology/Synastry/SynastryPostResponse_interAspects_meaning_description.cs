@@ -8,14 +8,14 @@ using System;
 namespace RoxyApi.Astrology.Synastry
 {
     /// <summary>
-    /// Aspect meaning in short and long form.
+    /// The pair-specific reading of this contact in short and long form, addressed to person 1.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SynastryPostResponse_interAspects_meaning_description : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Detailed aspect description.</summary>
+        /// <summary>A second reading of this planet pair and how the contact shapes your relationship.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Long { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public string Long { get; set; }
 #endif
-        /// <summary>Brief aspect description.</summary>
+        /// <summary>The inter-chart contact and what it means for this planet pair, addressed to person 1.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Short { get; set; }
