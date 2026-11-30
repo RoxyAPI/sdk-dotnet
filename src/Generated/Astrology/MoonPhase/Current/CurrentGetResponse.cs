@@ -30,6 +30,14 @@ namespace RoxyApi.Astrology.MoonPhase.Current
         public double? Distance { get; set; }
         /// <summary>Moon illumination percentage (0-100). 0 = New Moon, 100 = Full Moon.</summary>
         public double? Illumination { get; set; }
+        /// <summary>Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Moon phase meaning and astrological interpretation. Includes energy direction, keywords, and guidance for this lunar phase.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -84,6 +92,7 @@ namespace RoxyApi.Astrology.MoonPhase.Current
                 { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "distance", n => { Distance = n.GetDoubleValue(); } },
                 { "illumination", n => { Illumination = n.GetDoubleValue(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_interpretation>(global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "meaning", n => { Meaning = n.GetObjectValue<global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_meaning>(global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_meaning.CreateFromDiscriminatorValue); } },
                 { "phase", n => { Phase = n.GetStringValue(); } },
                 { "sign", n => { Sign = n.GetStringValue(); } },
@@ -101,6 +110,7 @@ namespace RoxyApi.Astrology.MoonPhase.Current
             writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("distance", Distance);
             writer.WriteDoubleValue("illumination", Illumination);
+            writer.WriteObjectValue<global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.Astrology.MoonPhase.Current.CurrentGetResponse_meaning>("meaning", Meaning);
             writer.WriteStringValue("phase", Phase);
             writer.WriteStringValue("sign", Sign);

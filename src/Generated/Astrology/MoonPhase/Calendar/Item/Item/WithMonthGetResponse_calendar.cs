@@ -24,7 +24,7 @@ namespace RoxyApi.Astrology.MoonPhase.Calendar.Item.Item
 #endif
         /// <summary>Moon illumination percentage (0-100) at noon on this date.</summary>
         public double? Illumination { get; set; }
-        /// <summary>Lunar phase name for this date.</summary>
+        /// <summary>Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Phase { get; set; }

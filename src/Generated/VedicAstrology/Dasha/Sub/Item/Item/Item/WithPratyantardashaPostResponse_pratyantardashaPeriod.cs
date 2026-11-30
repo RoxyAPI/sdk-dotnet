@@ -27,7 +27,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.Item
 #else
         public string EndDate { get; set; }
 #endif
-        /// <summary>Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.</summary>
+        /// <summary>Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

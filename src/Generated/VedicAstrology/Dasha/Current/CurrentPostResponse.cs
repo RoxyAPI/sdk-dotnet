@@ -44,6 +44,14 @@ namespace RoxyApi.VedicAstrology.Dasha.Current
 #else
         public global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_houseThemes HouseThemes { get; set; }
 #endif
+        /// <summary>Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -161,6 +169,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Current
                 { "commonHouses", n => { CommonHouses = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_commonHouses>(global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_commonHouses.CreateFromDiscriminatorValue); } },
                 { "focus", n => { Focus = n.GetEnumValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_focus>(); } },
                 { "houseThemes", n => { HouseThemes = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_houseThemes>(global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_houseThemes.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_interpretation>(global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "mahadasha", n => { Mahadasha = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_mahadasha>(global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_mahadasha.CreateFromDiscriminatorValue); } },
                 { "moonLongitude", n => { MoonLongitude = n.GetDoubleValue(); } },
                 { "moonNakshatra", n => { MoonNakshatra = n.GetIntValue(); } },
@@ -189,6 +198,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Current
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_commonHouses>("commonHouses", CommonHouses);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_focus>("focus", Focus);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_houseThemes>("houseThemes", HouseThemes);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Current.CurrentPostResponse_mahadasha>("mahadasha", Mahadasha);
             writer.WriteDoubleValue("moonLongitude", MoonLongitude);
             writer.WriteIntValue("moonNakshatra", MoonNakshatra);

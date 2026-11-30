@@ -15,7 +15,7 @@ namespace RoxyApi.Astrology.MoonPhase.Current
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.</summary>
+        /// <summary>Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -41,7 +41,7 @@ namespace RoxyApi.Astrology.MoonPhase.Current
 #else
         public List<string> Keywords { get; set; }
 #endif
-        /// <summary>Moon phase display name.</summary>
+        /// <summary>Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }
