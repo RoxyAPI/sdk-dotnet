@@ -46,7 +46,7 @@ namespace RoxyApi.Tarot.Spreads.Love
 #else
         public string Spread { get; set; }
 #endif
-        /// <summary>Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.</summary>
+        /// <summary>The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

@@ -107,7 +107,7 @@ namespace RoxyApi.Crystals
         {
         }
         /// <summary>
-        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Crystals.CrystalsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -138,7 +138,7 @@ namespace RoxyApi.Crystals
             return await RequestAdapter.SendAsync<global::RoxyApi.Crystals.CrystalsGetResponse>(requestInfo, global::RoxyApi.Crystals.CrystalsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -166,7 +166,7 @@ namespace RoxyApi.Crystals
             return new global::RoxyApi.Crystals.CrystalsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+        /// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CrystalsRequestBuilderGetQueryParameters 
@@ -184,7 +184,7 @@ namespace RoxyApi.Crystals
             [QueryParameter("color")]
             public string Color { get; set; }
 #endif
-            /// <summary>Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.</summary>
+            /// <summary>Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.</summary>
             [QueryParameter("element")]
             public global::RoxyApi.Crystals.GetElementQueryParameterType? Element { get; set; }
             /// <summary>Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.</summary>

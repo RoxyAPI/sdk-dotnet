@@ -15,7 +15,7 @@ namespace RoxyApi.Astrology.SolarReturn
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.</summary>
+        /// <summary>Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? KeyThemes { get; set; }

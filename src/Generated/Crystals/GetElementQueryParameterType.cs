@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace RoxyApi.Crystals
 {
-    /// <summary>Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.</summary>
+    /// <summary>Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum GetElementQueryParameterType
     {

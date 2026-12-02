@@ -34,7 +34,7 @@ namespace RoxyApi.Crystals.Item
         {
         }
         /// <summary>
-        /// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+        /// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Crystals.Item.CrystalsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.Crystals.Item
             return await RequestAdapter.SendAsync<global::RoxyApi.Crystals.Item.CrystalsGetResponse>(requestInfo, global::RoxyApi.Crystals.Item.CrystalsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+        /// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace RoxyApi.Crystals.Item
             return new global::RoxyApi.Crystals.Item.CrystalsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+        /// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CrystalsItemRequestBuilderGetQueryParameters 

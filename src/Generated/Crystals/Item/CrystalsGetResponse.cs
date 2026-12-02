@@ -40,7 +40,7 @@ namespace RoxyApi.Crystals.Item
 #else
         public List<string> Colors { get; set; }
 #endif
-        /// <summary>Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.</summary>
+        /// <summary>Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -74,7 +74,7 @@ namespace RoxyApi.Crystals.Item
 #else
         public string ImageUrl { get; set; }
 #endif
-        /// <summary>Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.</summary>
+        /// <summary>Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Keywords { get; set; }
@@ -82,7 +82,7 @@ namespace RoxyApi.Crystals.Item
 #else
         public List<string> Keywords { get; set; }
 #endif
-        /// <summary>Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.</summary>
+        /// <summary>Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Crystals.Item.CrystalsGetResponse_meaning? Meaning { get; set; }
@@ -100,7 +100,7 @@ namespace RoxyApi.Crystals.Item
 #endif
         /// <summary>Numerological vibration number linking this crystal to numerology meanings. Connects crystal healing with numerology practice.</summary>
         public double? NumericalVibration { get; set; }
-        /// <summary>Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.</summary>
+        /// <summary>Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? PairsWith { get; set; }

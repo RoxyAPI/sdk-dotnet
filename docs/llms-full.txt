@@ -877,7 +877,7 @@ await roxy.Crystals.Planets.GetAsync();
 // List all crystals - Crystal healing database API
 await roxy.Crystals.GetAsync(c => { c.QueryParameters.Color = "pink"; c.QueryParameters.Planet = "Venus"; c.QueryParameters.Limit = 20; c.QueryParameters.Offset = 0; });
 
-// Get crystal by id - Crystal healing properties API
+// Get crystal by id - Crystal meanings API
 await roxy.Crystals["amethyst"].GetAsync();
 ```
 

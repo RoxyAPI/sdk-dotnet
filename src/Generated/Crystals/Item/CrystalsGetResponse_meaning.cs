@@ -8,14 +8,14 @@ using System;
 namespace RoxyApi.Crystals.Item
 {
     /// <summary>
-    /// Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+    /// Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CrystalsGetResponse_meaning : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Emotional healing properties including stress relief, relationship support, and emotional balance benefits.</summary>
+        /// <summary>Emotional and psychological qualities crystal tradition associates with this stone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Emotional { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Crystals.Item
 #else
         public string Emotional { get; set; }
 #endif
-        /// <summary>Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.</summary>
+        /// <summary>The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Physical { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Crystals.Item
 #else
         public string Physical { get; set; }
 #endif
-        /// <summary>Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.</summary>
+        /// <summary>Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Spiritual { get; set; }

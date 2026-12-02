@@ -46,7 +46,7 @@ namespace RoxyApi.Crystals.Pairings.Item
 #else
         public string ImageUrl { get; set; }
 #endif
-        /// <summary>Healing property keywords for the paired crystal. Null when keyword data is unavailable.</summary>
+        /// <summary>Theme keywords for the paired crystal. Null when keyword data is unavailable.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Keywords { get; set; }

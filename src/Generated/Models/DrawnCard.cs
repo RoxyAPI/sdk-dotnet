@@ -92,7 +92,7 @@ namespace RoxyApi.Models
         public double? Number { get; set; }
         /// <summary>Position index of this card in the draw sequence (1-based). Useful for mapping cards to spread positions.</summary>
         public double? Position { get; set; }
-        /// <summary>True if the card was drawn reversed (upside down). Reversed cards carry modified or blocked energy compared to upright position.</summary>
+        /// <summary>True if the card was drawn reversed (upside down). Each card has its own reversed meaning, read through the position it lands in.</summary>
         public bool? Reversed { get; set; }
         /// <summary>Spiritual interpretation for the drawn orientation. Covers personal growth, inner wisdom, soul purpose, and metaphysical development.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

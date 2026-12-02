@@ -34,7 +34,7 @@ namespace RoxyApi.Crystals.Pairings.Item
         {
         }
         /// <summary>
-        /// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+        /// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Crystals.Pairings.Item.PairingsGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.Crystals.Pairings.Item
             return await RequestAdapter.SendAsync<global::RoxyApi.Crystals.Pairings.Item.PairingsGetResponse>(requestInfo, global::RoxyApi.Crystals.Pairings.Item.PairingsGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+        /// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -95,7 +95,7 @@ namespace RoxyApi.Crystals.Pairings.Item
             return new global::RoxyApi.Crystals.Pairings.Item.PairingsItemRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+        /// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PairingsItemRequestBuilderGetQueryParameters 

@@ -23,7 +23,7 @@ namespace RoxyApi.Tarot.Spreads.Custom
 #else
         public global::RoxyApi.Models.DrawnCard Card { get; set; }
 #endif
-        /// <summary>Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.</summary>
+        /// <summary>The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

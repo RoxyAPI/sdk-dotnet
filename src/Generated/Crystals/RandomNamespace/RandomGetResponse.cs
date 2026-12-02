@@ -30,7 +30,7 @@ namespace RoxyApi.Crystals.RandomNamespace
 #else
         public List<string> Chakras { get; set; }
 #endif
-        /// <summary>Overview of the crystal covering primary healing purpose and benefits.</summary>
+        /// <summary>Overview of the crystal: what the stone is and its place in crystal lore.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -38,7 +38,7 @@ namespace RoxyApi.Crystals.RandomNamespace
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>URL-safe identifier. Call /crystals/{id} for full healing properties.</summary>
+        /// <summary>URL-safe identifier. Call /crystals/{id} for full meanings.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
