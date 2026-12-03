@@ -22,6 +22,14 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
 #else
         public List<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_days> Days { get; set; }
 #endif
+        /// <summary>The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_frame Frame { get; set; }
+#endif
         /// <summary>Month of the ephemeris. Echoes the month that was requested, or the current UTC month when it was omitted.</summary>
         public double? Month { get; set; }
         /// <summary>Year of the ephemeris. Echoes the year that was requested, or the current UTC year when it was omitted.</summary>
@@ -52,6 +60,7 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "days", n => { Days = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_days>(global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_days.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_frame>(global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_frame.CreateFromDiscriminatorValue); } },
                 { "month", n => { Month = n.GetDoubleValue(); } },
                 { "year", n => { Year = n.GetDoubleValue(); } },
             };
@@ -64,6 +73,7 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_days>("days", Days);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_frame>("frame", Frame);
             writer.WriteDoubleValue("month", Month);
             writer.WriteDoubleValue("year", Year);
             writer.WriteAdditionalData(AdditionalData);

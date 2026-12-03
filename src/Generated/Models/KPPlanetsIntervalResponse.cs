@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Ayanamsa system used for this calculation. &quot;kp-newcomb&quot; = KP-Newcomb (dynamic), &quot;kp-old&quot; = Krishnamurti original (constant rate), &quot;lahiri&quot; = Lahiri/Chitrapaksha.</summary>
+        /// <summary>Ayanamsa system used for this calculation, echoing the ayanamsa request field: &quot;kp-newcomb&quot;, &quot;kp-old&quot;, &quot;lahiri&quot; or &quot;raman&quot;. The same value as frame.ayanamsa.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Ayanamsa { get; set; }
@@ -22,15 +22,23 @@ namespace RoxyApi.Models
 #else
         public string Ayanamsa { get; set; }
 #endif
-        /// <summary>Ayanamsa value in degrees used for sidereal conversion. Verify this against your reference source to confirm correct ayanamsa is applied.</summary>
+        /// <summary>Ayanamsa value in degrees at startDatetime, the same value as frame.ayanamsaDegrees. Verify this against your reference source to confirm correct ayanamsa is applied.</summary>
         public double? AyanamsaValue { get; set; }
-        /// <summary>End of the KP ephemeris interval range (ISO 8601).</summary>
+        /// <summary>End of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EndDatetime { get; set; }
 #nullable restore
 #else
         public string EndDatetime { get; set; }
+#endif
+        /// <summary>The sidereal frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. ayanamsaDegrees is read at startDatetime; each interval resolves the same named frame at its own instant, which moves by about 50 arcseconds a year.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.KPPlanetsIntervalResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.KPPlanetsIntervalResponse_frame Frame { get; set; }
 #endif
         /// <summary>Time gap between consecutive planetary snapshots in minutes. Determines the granularity of the KP transit table.</summary>
         public double? IntervalMinutes { get; set; }
@@ -42,7 +50,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.KPPlanetsIntervalResponse_intervals> Intervals { get; set; }
 #endif
-        /// <summary>Start of the KP ephemeris interval range (ISO 8601).</summary>
+        /// <summary>Start of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StartDatetime { get; set; }
@@ -80,6 +88,7 @@ namespace RoxyApi.Models
                 { "ayanamsa", n => { Ayanamsa = n.GetStringValue(); } },
                 { "ayanamsaValue", n => { AyanamsaValue = n.GetDoubleValue(); } },
                 { "endDatetime", n => { EndDatetime = n.GetStringValue(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.KPPlanetsIntervalResponse_frame>(global::RoxyApi.Models.KPPlanetsIntervalResponse_frame.CreateFromDiscriminatorValue); } },
                 { "intervalMinutes", n => { IntervalMinutes = n.GetDoubleValue(); } },
                 { "intervals", n => { Intervals = n.GetCollectionOfObjectValues<global::RoxyApi.Models.KPPlanetsIntervalResponse_intervals>(global::RoxyApi.Models.KPPlanetsIntervalResponse_intervals.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "startDatetime", n => { StartDatetime = n.GetStringValue(); } },
@@ -96,6 +105,7 @@ namespace RoxyApi.Models
             writer.WriteStringValue("ayanamsa", Ayanamsa);
             writer.WriteDoubleValue("ayanamsaValue", AyanamsaValue);
             writer.WriteStringValue("endDatetime", EndDatetime);
+            writer.WriteObjectValue<global::RoxyApi.Models.KPPlanetsIntervalResponse_frame>("frame", Frame);
             writer.WriteDoubleValue("intervalMinutes", IntervalMinutes);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.KPPlanetsIntervalResponse_intervals>("intervals", Intervals);
             writer.WriteStringValue("startDatetime", StartDatetime);

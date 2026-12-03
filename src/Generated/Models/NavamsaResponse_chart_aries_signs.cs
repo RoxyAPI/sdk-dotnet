@@ -14,6 +14,8 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degrees advanced into this Navamsa sign, 0 to 30. The figure a D9 chart displays beside the sign.</summary>
+        public double? DegreeInRashi { get; set; }
         /// <summary>Planet (graha) placed in this navamsa sign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -26,7 +28,7 @@ namespace RoxyApi.Models
         public int? House { get; set; }
         /// <summary>True if the planet is in retrograde motion.</summary>
         public bool? IsRetrograde { get; set; }
-        /// <summary>Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.</summary>
+        /// <summary>D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.</summary>
         public double? Longitude { get; set; }
         /// <summary>Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -61,6 +63,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degreeInRashi", n => { DegreeInRashi = n.GetDoubleValue(); } },
                 { "graha", n => { Graha = n.GetStringValue(); } },
                 { "house", n => { House = n.GetIntValue(); } },
                 { "isRetrograde", n => { IsRetrograde = n.GetBoolValue(); } },
@@ -75,6 +78,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degreeInRashi", DegreeInRashi);
             writer.WriteStringValue("graha", Graha);
             writer.WriteIntValue("house", House);
             writer.WriteBoolValue("isRetrograde", IsRetrograde);

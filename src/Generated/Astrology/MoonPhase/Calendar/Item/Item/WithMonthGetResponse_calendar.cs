@@ -14,7 +14,7 @@ namespace RoxyApi.Astrology.MoonPhase.Calendar.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Calendar date (YYYY-MM-DD).</summary>
+        /// <summary>UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }

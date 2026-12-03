@@ -14,6 +14,8 @@ namespace RoxyApi.Astrology.Transits.Monthly
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.</summary>
         public double? Longitude { get; set; }
         /// <summary>Body name, canonical English.</summary>
@@ -73,6 +75,7 @@ namespace RoxyApi.Astrology.Transits.Monthly
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "planet", n => { Planet = n.GetStringValue(); } },
                 { "planetLocalized", n => { PlanetLocalized = n.GetStringValue(); } },
@@ -87,6 +90,7 @@ namespace RoxyApi.Astrology.Transits.Monthly
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("planet", Planet);
             writer.WriteStringValue("planetLocalized", PlanetLocalized);

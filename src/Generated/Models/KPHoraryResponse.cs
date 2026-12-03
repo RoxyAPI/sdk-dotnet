@@ -23,7 +23,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.KPHoraryResponse_ascendant Ascendant { get; set; }
 #endif
-        /// <summary>Degrees subtracted from every tropical longitude to produce this chart. Compare it against your reference software before treating a placement difference as a disagreement.</summary>
+        /// <summary>Degrees subtracted from every tropical longitude to produce this chart, the same value as frame.ayanamsaDegrees. Compare it against your reference software before treating a placement difference as a disagreement.</summary>
         public double? AyanamsaDegrees { get; set; }
         /// <summary>Sidereal frame used, echoed back.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -43,6 +43,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and &quot;general&quot; when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.</summary>
         public global::RoxyApi.Models.KPHoraryResponse_focus? Focus { get; set; }
+        /// <summary>The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.KPHoraryResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.KPHoraryResponse_frame Frame { get; set; }
+#endif
         /// <summary>The number that was asked for, echoed so a stored chart is self describing.</summary>
         public int? HoraryNumber { get; set; }
         /// <summary>Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.</summary>
@@ -115,6 +123,7 @@ namespace RoxyApi.Models
                 { "ayanamsaType", n => { AyanamsaType = n.GetStringValue(); } },
                 { "cusps", n => { Cusps = n.GetCollectionOfObjectValues<global::RoxyApi.Models.KPHoraryResponse_cusps>(global::RoxyApi.Models.KPHoraryResponse_cusps.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "focus", n => { Focus = n.GetEnumValue<global::RoxyApi.Models.KPHoraryResponse_focus>(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.KPHoraryResponse_frame>(global::RoxyApi.Models.KPHoraryResponse_frame.CreateFromDiscriminatorValue); } },
                 { "horaryNumber", n => { HoraryNumber = n.GetIntValue(); } },
                 { "houseThemes", n => { HouseThemes = n.GetObjectValue<global::RoxyApi.Models.KPHoraryResponse_houseThemes>(global::RoxyApi.Models.KPHoraryResponse_houseThemes.CreateFromDiscriminatorValue); } },
                 { "planets", n => { Planets = n.GetCollectionOfObjectValues<global::RoxyApi.Models.KPHoraryResponse_planets>(global::RoxyApi.Models.KPHoraryResponse_planets.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -135,6 +144,7 @@ namespace RoxyApi.Models
             writer.WriteStringValue("ayanamsaType", AyanamsaType);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.KPHoraryResponse_cusps>("cusps", Cusps);
             writer.WriteEnumValue<global::RoxyApi.Models.KPHoraryResponse_focus>("focus", Focus);
+            writer.WriteObjectValue<global::RoxyApi.Models.KPHoraryResponse_frame>("frame", Frame);
             writer.WriteIntValue("horaryNumber", HoraryNumber);
             writer.WriteObjectValue<global::RoxyApi.Models.KPHoraryResponse_houseThemes>("houseThemes", HouseThemes);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.KPHoraryResponse_planets>("planets", Planets);

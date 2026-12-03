@@ -22,7 +22,7 @@ namespace RoxyApi.Tarot.YesNo
 #else
         public string Question { get; set; }
 #endif
-        /// <summary>Optional seed for reproducible results. Same seed + same question = same answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.</summary>
+        /// <summary>Optional seed for reproducible results. The same seed always draws the same card, whatever the question, so build it from your user and the question (for example `user-42:` plus a hash of the question) to give each question one answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Seed { get; set; }

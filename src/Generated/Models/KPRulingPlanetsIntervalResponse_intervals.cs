@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>UTC date for this interval (YYYY-MM-DD).</summary>
+        /// <summary>Date for this interval (YYYY-MM-DD), local time in the request timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }
@@ -22,7 +22,7 @@ namespace RoxyApi.Models
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>Full ISO 8601 timestamp for this interval.</summary>
+        /// <summary>Full datetime for this interval (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Datetime { get; set; }
@@ -150,7 +150,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.KPRulingPlanetsIntervalResponse_intervals_significators> Significators { get; set; }
 #endif
-        /// <summary>UTC time for this interval (HH:MM, 24-hour).</summary>
+        /// <summary>Time for this interval (HH:MM, 24-hour), local time in the request timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Time { get; set; }

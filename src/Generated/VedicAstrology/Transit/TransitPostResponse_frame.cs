@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Transit
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Sidereal frame this chart was cast in, echoing the ayanamsa request field. &quot;lahiri&quot; when the field was omitted.</summary>
+        /// <summary>Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: &quot;lahiri&quot; for sidereal (the default), &quot;tropical&quot; for tropical.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Ayanamsa { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public string Ayanamsa { get; set; }
 #endif
-        /// <summary>Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.</summary>
+        /// <summary>Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.</summary>
         public double? AyanamsaDegrees { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_frame"/> and sets the default values.

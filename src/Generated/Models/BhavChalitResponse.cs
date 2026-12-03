@@ -15,7 +15,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Sidereal Lahiri Ascendant in degrees. The madhya of bhava 1.</summary>
+        /// <summary>Sidereal Ascendant in degrees, in the frame reported by `frame`. The madhya of bhava 1.</summary>
         public double? Ascendant { get; set; }
         /// <summary>The twelve Sripati bhavas in order with their boundaries and occupants.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,7 +59,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.BhavChalitResponse_houseThemes HouseThemes { get; set; }
 #endif
-        /// <summary>Sidereal Lahiri Midheaven in degrees. The madhya of bhava 10.</summary>
+        /// <summary>Sidereal Midheaven in degrees, in the frame reported by `frame`. The madhya of bhava 10.</summary>
         public double? Midheaven { get; set; }
         /// <summary>How many of the nine grahas change house between the Rashi chart and the Chalit chart. Zero is a perfectly normal result and means the two charts agree for this nativity.</summary>
         public double? MovedCount { get; set; }

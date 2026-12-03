@@ -15,9 +15,11 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Degree position within the occupied rashi (0 to 30).</summary>
+        /// <summary>Degree within the rashi (0-29.999).</summary>
+        public double? DegreeInRashi { get; set; }
+        /// <summary>Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.</summary>
         public double? DegreeInSign { get; set; }
-        /// <summary>Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.</summary>
+        /// <summary>Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.</summary>
         public double? Longitude { get; set; }
         /// <summary>Nakshatra (lunar mansion) the upagraha occupies. One of 27 Vedic nakshatras.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -72,6 +74,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degreeInRashi", n => { DegreeInRashi = n.GetDoubleValue(); } },
                 { "degreeInSign", n => { DegreeInSign = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "nakshatra", n => { Nakshatra = n.GetStringValue(); } },
@@ -88,6 +91,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degreeInRashi", DegreeInRashi);
             writer.WriteDoubleValue("degreeInSign", DegreeInSign);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("nakshatra", Nakshatra);

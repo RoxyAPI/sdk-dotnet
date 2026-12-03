@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.</summary>
+        /// <summary>House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.</summary>
         public int? House { get; set; }
         /// <summary>Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat &quot;houses signified&quot; column of a KP dasha table.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

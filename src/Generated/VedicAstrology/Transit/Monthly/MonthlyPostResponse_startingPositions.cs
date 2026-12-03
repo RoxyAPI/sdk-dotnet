@@ -14,7 +14,9 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Sidereal longitude at the start of the month.</summary>
+        /// <summary>Degree within the zodiac sign at the start of the month (0-29.999).</summary>
+        public double? Degree { get; set; }
+        /// <summary>Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Longitude { get; set; }
         /// <summary>Planet (graha) name. One of the 9 Navagraha used in Vedic transit (Gochar) analysis. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -73,6 +75,7 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "planet", n => { Planet = n.GetStringValue(); } },
                 { "planetLocalized", n => { PlanetLocalized = n.GetStringValue(); } },
@@ -87,6 +90,7 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("planet", Planet);
             writer.WriteStringValue("planetLocalized", PlanetLocalized);

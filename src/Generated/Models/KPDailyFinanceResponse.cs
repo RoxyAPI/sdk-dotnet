@@ -16,7 +16,7 @@ namespace RoxyApi.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Ayanamsa system for sidereal conversion. &quot;kp-newcomb&quot; uses the KP-Newcomb dynamic formula, the most common choice for KP astrology. &quot;kp-old&quot; uses the Krishnamurti original table from KP Reader-1 with constant precession rate. &quot;lahiri&quot; uses Lahiri/Chitrapaksha ayanamsa, matching most traditional Vedic software. &quot;raman&quot; uses the B.V. Raman ayanamsa from Hindu Predictive Astrology, a recognised traditional school that sits about 1.45 degrees below Lahiri. Defaults to &quot;kp-newcomb&quot;.</summary>
         public global::RoxyApi.Models.KPDailyFinanceResponse_ayanamsa? Ayanamsa { get; set; }
-        /// <summary>Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike.</summary>
+        /// <summary>Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike. The same value as frame.ayanamsaDegrees.</summary>
         public double? AyanamsaDegrees { get; set; }
         /// <summary>The score as one of five bands, each entered at its edge: &quot;strong&quot; from 70, &quot;favourable&quot; from 55, &quot;mixed&quot; from 45, &quot;caution&quot; from 30, &quot;unfavourable&quot; below 30. &quot;mixed&quot; is the ordinary day. Canonical English machine values.</summary>
         public global::RoxyApi.Models.KPDailyFinanceResponse_band? Band { get; set; }
@@ -35,6 +35,14 @@ namespace RoxyApi.Models
 #nullable restore
 #else
         public string Date { get; set; }
+#endif
+        /// <summary>The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.KPDailyFinanceResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.KPDailyFinanceResponse_frame Frame { get; set; }
 #endif
         /// <summary>The houses property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -109,6 +117,7 @@ namespace RoxyApi.Models
                 { "band", n => { Band = n.GetEnumValue<global::RoxyApi.Models.KPDailyFinanceResponse_band>(); } },
                 { "bestWindow", n => { BestWindow = n.GetObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_bestWindow>(global::RoxyApi.Models.KPDailyFinanceResponse_bestWindow.CreateFromDiscriminatorValue); } },
                 { "date", n => { Date = n.GetStringValue(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_frame>(global::RoxyApi.Models.KPDailyFinanceResponse_frame.CreateFromDiscriminatorValue); } },
                 { "houses", n => { Houses = n.GetObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_houses>(global::RoxyApi.Models.KPDailyFinanceResponse_houses.CreateFromDiscriminatorValue); } },
                 { "layers", n => { Layers = n.GetObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_layers>(global::RoxyApi.Models.KPDailyFinanceResponse_layers.CreateFromDiscriminatorValue); } },
                 { "readingAt", n => { ReadingAt = n.GetStringValue(); } },
@@ -129,6 +138,7 @@ namespace RoxyApi.Models
             writer.WriteEnumValue<global::RoxyApi.Models.KPDailyFinanceResponse_band>("band", Band);
             writer.WriteObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_bestWindow>("bestWindow", BestWindow);
             writer.WriteStringValue("date", Date);
+            writer.WriteObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_frame>("frame", Frame);
             writer.WriteObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_houses>("houses", Houses);
             writer.WriteObjectValue<global::RoxyApi.Models.KPDailyFinanceResponse_layers>("layers", Layers);
             writer.WriteStringValue("readingAt", ReadingAt);

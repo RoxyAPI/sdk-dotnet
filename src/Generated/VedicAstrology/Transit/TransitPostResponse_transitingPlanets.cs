@@ -22,6 +22,8 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public List<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_aspectsToNatal> AspectsToNatal { get; set; }
 #endif
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Graha drishti cast by this transiting graha onto the natal grahas, the Vedic reading of transit-to-natal aspects. Rahu and Ketu cast none. Empty when this graha reaches no occupied natal sign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -40,7 +42,7 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_kaksha Kaksha { get; set; }
 #endif
-        /// <summary>Current sidereal longitude of the transiting planet.</summary>
+        /// <summary>Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Longitude { get; set; }
         /// <summary>Transiting planet name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,6 +88,7 @@ namespace RoxyApi.VedicAstrology.Transit
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "aspectsToNatal", n => { AspectsToNatal = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_aspectsToNatal>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_aspectsToNatal.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "drishtiToNatal", n => { DrishtiToNatal = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_drishtiToNatal>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_drishtiToNatal.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "houseFromMoon", n => { HouseFromMoon = n.GetDoubleValue(); } },
                 { "kaksha", n => { Kaksha = n.GetObjectValue<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_kaksha>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_kaksha.CreateFromDiscriminatorValue); } },
@@ -103,6 +106,7 @@ namespace RoxyApi.VedicAstrology.Transit
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_aspectsToNatal>("aspectsToNatal", AspectsToNatal);
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_drishtiToNatal>("drishtiToNatal", DrishtiToNatal);
             writer.WriteDoubleValue("houseFromMoon", HouseFromMoon);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_transitingPlanets_kaksha>("kaksha", Kaksha);

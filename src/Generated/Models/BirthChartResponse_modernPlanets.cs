@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Degrees advanced into the sign, 0 to 30. This is the figure a chart displays beside the sign.</summary>
+        /// <summary>Degree within the rashi (0-29.999).</summary>
         public double? DegreeInRashi { get; set; }
         /// <summary>True when the body appears to move backward. All three are retrograde for roughly 40 percent of each year, so this is the normal case rather than the exception.</summary>
         public bool? IsRetrograde { get; set; }

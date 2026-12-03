@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Applied ayanamsa value in degrees</summary>
+        /// <summary>Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.</summary>
         public double? Ayanamsa { get; set; }
         /// <summary>The cusps property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -26,6 +26,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and &quot;general&quot; when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.</summary>
         public global::RoxyApi.Models.KPCuspsResponse_focus? Focus { get; set; }
+        /// <summary>The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.KPCuspsResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.KPCuspsResponse_frame Frame { get; set; }
+#endif
         /// <summary>House system used for calculations</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +78,7 @@ namespace RoxyApi.Models
                 { "ayanamsa", n => { Ayanamsa = n.GetDoubleValue(); } },
                 { "cusps", n => { Cusps = n.GetCollectionOfObjectValues<global::RoxyApi.Models.KPCuspsResponse_cusps>(global::RoxyApi.Models.KPCuspsResponse_cusps.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "focus", n => { Focus = n.GetEnumValue<global::RoxyApi.Models.KPCuspsResponse_focus>(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.KPCuspsResponse_frame>(global::RoxyApi.Models.KPCuspsResponse_frame.CreateFromDiscriminatorValue); } },
                 { "houseSystem", n => { HouseSystem = n.GetStringValue(); } },
                 { "houseThemes", n => { HouseThemes = n.GetObjectValue<global::RoxyApi.Models.KPCuspsResponse_houseThemes>(global::RoxyApi.Models.KPCuspsResponse_houseThemes.CreateFromDiscriminatorValue); } },
             };
@@ -84,6 +93,7 @@ namespace RoxyApi.Models
             writer.WriteDoubleValue("ayanamsa", Ayanamsa);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.KPCuspsResponse_cusps>("cusps", Cusps);
             writer.WriteEnumValue<global::RoxyApi.Models.KPCuspsResponse_focus>("focus", Focus);
+            writer.WriteObjectValue<global::RoxyApi.Models.KPCuspsResponse_frame>("frame", Frame);
             writer.WriteStringValue("houseSystem", HouseSystem);
             writer.WriteObjectValue<global::RoxyApi.Models.KPCuspsResponse_houseThemes>("houseThemes", HouseThemes);
             writer.WriteAdditionalData(AdditionalData);

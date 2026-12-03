@@ -38,6 +38,14 @@ namespace RoxyApi.VedicAstrology.Aspects
 #else
         public string Datetime { get; set; }
 #endif
+        /// <summary>The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_frame Frame { get; set; }
+#endif
         /// <summary>Pairs of planets aspecting each other simultaneously. Mutual aspects amplify planetary influence significantly.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,7 +54,7 @@ namespace RoxyApi.VedicAstrology.Aspects
 #else
         public List<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_mutualAspects> MutualAspects { get; set; }
 #endif
-        /// <summary>Sidereal positions of all 9 planets at the given time.</summary>
+        /// <summary>Positions of all 9 planets at the given time, in the frame reported by `frame`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_planets>? Planets { get; set; }
@@ -82,6 +90,7 @@ namespace RoxyApi.VedicAstrology.Aspects
                 { "aspectTable", n => { AspectTable = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspectTable>(global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspectTable.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "aspects", n => { Aspects = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspects>(global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspects.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "datetime", n => { Datetime = n.GetStringValue(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_frame>(global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_frame.CreateFromDiscriminatorValue); } },
                 { "mutualAspects", n => { MutualAspects = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_mutualAspects>(global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_mutualAspects.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "planets", n => { Planets = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_planets>(global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_planets.CreateFromDiscriminatorValue)?.AsList(); } },
             };
@@ -96,6 +105,7 @@ namespace RoxyApi.VedicAstrology.Aspects
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspects>("aspects", Aspects);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_aspectTable>("aspectTable", AspectTable);
             writer.WriteStringValue("datetime", Datetime);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_frame>("frame", Frame);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_mutualAspects>("mutualAspects", MutualAspects);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.AspectsPostResponse_planets>("planets", Planets);
             writer.WriteAdditionalData(AdditionalData);

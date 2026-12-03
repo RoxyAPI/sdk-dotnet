@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>End of the KP ruling planets interval range (ISO 8601).</summary>
+        /// <summary>End of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? EndDatetime { get; set; }
@@ -50,7 +50,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.KPRulingPlanetsIntervalResponse_location Location { get; set; }
 #endif
-        /// <summary>Start of the KP ruling planets interval range (ISO 8601).</summary>
+        /// <summary>Start of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StartDatetime { get; set; }

@@ -15,13 +15,15 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Placidus house the graha occupies in this horary chart, counted against the cusps above rather than by whole sign.</summary>
         public int? House { get; set; }
         /// <summary>Retrograde motion flag.</summary>
         public bool? IsRetrograde { get; set; }
         /// <summary>KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.</summary>
         public int? KpNumber { get; set; }
-        /// <summary>Sidereal longitude at the moment of the question.</summary>
+        /// <summary>Sidereal longitude at the moment of the question, in the ayanamsa reported by frame.</summary>
         public double? Longitude { get; set; }
         /// <summary>Graha name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -96,6 +98,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "house", n => { House = n.GetIntValue(); } },
                 { "isRetrograde", n => { IsRetrograde = n.GetBoolValue(); } },
                 { "kpNumber", n => { KpNumber = n.GetIntValue(); } },
@@ -115,6 +118,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteIntValue("house", House);
             writer.WriteBoolValue("isRetrograde", IsRetrograde);
             writer.WriteIntValue("kpNumber", KpNumber);

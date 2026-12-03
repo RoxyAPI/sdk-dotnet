@@ -22,7 +22,7 @@ namespace RoxyApi.Astrology.Transits.Monthly
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>Combined ingress timestamp in the requested timezone.</summary>
+        /// <summary>Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Datetime { get; set; }

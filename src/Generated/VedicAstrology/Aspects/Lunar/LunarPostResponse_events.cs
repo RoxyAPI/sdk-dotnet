@@ -40,7 +40,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Lunar
 #endif
         /// <summary>Actual angular distance between Moon and the aspected planet in degrees.</summary>
         public double? Distance { get; set; }
-        /// <summary>Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).</summary>
+        /// <summary>Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? MoonLongitude { get; set; }
         /// <summary>Angular distance from exact lunar aspect in degrees. Smaller orb = stronger Moon influence.</summary>
         public double? Orb { get; set; }
@@ -60,7 +60,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Lunar
 #else
         public string PlanetLocalized { get; set; }
 #endif
-        /// <summary>Sidereal longitude of the aspected planet at the time of aspect.</summary>
+        /// <summary>Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? PlanetLongitude { get; set; }
         /// <summary>Time of closest approach for this lunar aspect (HH:MM, 24-hour). Adjusted to requested timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

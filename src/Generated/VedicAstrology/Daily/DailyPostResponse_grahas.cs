@@ -42,6 +42,8 @@ namespace RoxyApi.VedicAstrology.Daily
         public double? BinduCount { get; set; }
         /// <summary>Gate 4. Whether the graha is combust at the transit moment, or null for the Sun and the two nodes where the question does not arise at all. Combustion voids a good transit under Phaladeepika XXVI.32 and aggravates a bad one.</summary>
         public bool? Combust { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Gate 4. Dignity of the graha in the sign it is transiting, or null for Rahu and Ketu which have none. Feeds the Phaladeepika XXVI.31 shield (&quot;exalted&quot; or &quot;own&quot; does no harm in an untoward bhava) and the XXVI.32 weakness (&quot;debilitated&quot; or &quot;enemy&quot; voids a good transit). One of exalted, own, debilitated, enemy, neutral.</summary>
         public global::RoxyApi.VedicAstrology.Daily.DailyPostResponse_grahas_dignity? Dignity { get; set; }
         /// <summary>Gate 1. Whether houseFromMoon is on this graha classical favourable list (Phaladeepika XXVI.2). The baseline verdict, before vedha, bindus or the nullifiers have had their say.</summary>
@@ -142,6 +144,7 @@ namespace RoxyApi.VedicAstrology.Daily
                 { "aspectedByMalefic", n => { AspectedByMalefic = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "binduCount", n => { BinduCount = n.GetDoubleValue(); } },
                 { "combust", n => { Combust = n.GetBoolValue(); } },
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "dignity", n => { Dignity = n.GetEnumValue<global::RoxyApi.VedicAstrology.Daily.DailyPostResponse_grahas_dignity>(); } },
                 { "favourable", n => { Favourable = n.GetBoolValue(); } },
                 { "favourableHouses", n => { FavourableHouses = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
@@ -170,6 +173,7 @@ namespace RoxyApi.VedicAstrology.Daily
             writer.WriteCollectionOfPrimitiveValues<string>("aspectedByMalefic", AspectedByMalefic);
             writer.WriteDoubleValue("binduCount", BinduCount);
             writer.WriteBoolValue("combust", Combust);
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.Daily.DailyPostResponse_grahas_dignity>("dignity", Dignity);
             writer.WriteBoolValue("favourable", Favourable);
             writer.WriteCollectionOfPrimitiveValues<double?>("favourableHouses", FavourableHouses);

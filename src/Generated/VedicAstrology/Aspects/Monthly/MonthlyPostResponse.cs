@@ -22,6 +22,14 @@ namespace RoxyApi.VedicAstrology.Aspects.Monthly
 #else
         public List<global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_events> Events { get; set; }
 #endif
+        /// <summary>The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_frame Frame { get; set; }
+#endif
         /// <summary>Month of the aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.</summary>
         public double? Month { get; set; }
         /// <summary>Timezone offset from UTC in hours that the event dates and times are reported in. Echoes the requested timezone.</summary>
@@ -54,6 +62,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Monthly
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "events", n => { Events = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_events>(global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_events.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_frame>(global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_frame.CreateFromDiscriminatorValue); } },
                 { "month", n => { Month = n.GetDoubleValue(); } },
                 { "timezone", n => { Timezone = n.GetDoubleValue(); } },
                 { "year", n => { Year = n.GetDoubleValue(); } },
@@ -67,6 +76,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Monthly
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_events>("events", Events);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Aspects.Monthly.MonthlyPostResponse_frame>("frame", Frame);
             writer.WriteDoubleValue("month", Month);
             writer.WriteDoubleValue("timezone", Timezone);
             writer.WriteDoubleValue("year", Year);

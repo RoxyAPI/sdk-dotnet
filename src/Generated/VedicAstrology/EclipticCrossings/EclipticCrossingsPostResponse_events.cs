@@ -30,9 +30,11 @@ namespace RoxyApi.VedicAstrology.EclipticCrossings
 #else
         public string Datetime { get; set; }
 #endif
+        /// <summary>Degree within the zodiac sign at the crossing (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Ascending = planet moves from south to north of the ecliptic. Descending = north to south.</summary>
         public global::RoxyApi.VedicAstrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction? Direction { get; set; }
-        /// <summary>Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.</summary>
+        /// <summary>Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.</summary>
         public double? Longitude { get; set; }
         /// <summary>Planet crossing the ecliptic plane. Sun is excluded (always on the ecliptic by definition). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -101,6 +103,7 @@ namespace RoxyApi.VedicAstrology.EclipticCrossings
             {
                 { "date", n => { Date = n.GetStringValue(); } },
                 { "datetime", n => { Datetime = n.GetStringValue(); } },
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "direction", n => { Direction = n.GetEnumValue<global::RoxyApi.VedicAstrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction>(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "planet", n => { Planet = n.GetStringValue(); } },
@@ -119,6 +122,7 @@ namespace RoxyApi.VedicAstrology.EclipticCrossings
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("date", Date);
             writer.WriteStringValue("datetime", Datetime);
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction>("direction", Direction);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("planet", Planet);

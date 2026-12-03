@@ -58,7 +58,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Monthly
 #else
         public string Planet1Localized { get; set; }
 #endif
-        /// <summary>Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).</summary>
+        /// <summary>Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Planet1Longitude { get; set; }
         /// <summary>Second planet forming the aspect. Always English, whatever the lang parameter says. Use planet2Localized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -76,7 +76,7 @@ namespace RoxyApi.VedicAstrology.Aspects.Monthly
 #else
         public string Planet2Localized { get; set; }
 #endif
-        /// <summary>Sidereal longitude of the second planet at time of aspect.</summary>
+        /// <summary>Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Planet2Longitude { get; set; }
         /// <summary>Time when the aspect is closest to exact (HH:MM, 24-hour). Adjusted to requested timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -16,7 +16,7 @@ namespace RoxyApi.Astrology.MoonPhase.Current
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Lunar age in days since the last New Moon. Full lunation cycle is ~29.53 days.</summary>
         public double? Age { get; set; }
-        /// <summary>Date of this moon phase calculation (YYYY-MM-DD).</summary>
+        /// <summary>Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }

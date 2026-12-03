@@ -17,6 +17,8 @@ namespace RoxyApi.Astrology.Synastry
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Degree within the Ascendant sign (0-29.999).</summary>
         public double? Degree { get; set; }
+        /// <summary>Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.</summary>
+        public double? Longitude { get; set; }
         /// <summary>Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -59,6 +61,7 @@ namespace RoxyApi.Astrology.Synastry
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "degree", n => { Degree = n.GetDoubleValue(); } },
+                { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "sign", n => { Sign = n.GetStringValue(); } },
                 { "signLocalized", n => { SignLocalized = n.GetStringValue(); } },
             };
@@ -71,6 +74,7 @@ namespace RoxyApi.Astrology.Synastry
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("degree", Degree);
+            writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("sign", Sign);
             writer.WriteStringValue("signLocalized", SignLocalized);
             writer.WriteAdditionalData(AdditionalData);

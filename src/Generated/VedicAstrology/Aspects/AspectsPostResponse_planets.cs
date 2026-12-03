@@ -14,7 +14,9 @@ namespace RoxyApi.VedicAstrology.Aspects
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Sidereal longitude in degrees (0-360).</summary>
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
+        /// <summary>Longitude in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Longitude { get; set; }
         /// <summary>Planet name (Sun through Ketu, all 9 Vedic grahas).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -57,6 +59,7 @@ namespace RoxyApi.VedicAstrology.Aspects
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "sign", n => { Sign = n.GetStringValue(); } },
@@ -69,6 +72,7 @@ namespace RoxyApi.VedicAstrology.Aspects
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("sign", Sign);

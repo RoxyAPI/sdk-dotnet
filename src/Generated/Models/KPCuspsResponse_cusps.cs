@@ -14,11 +14,13 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>House number (1-12)</summary>
         public double? House { get; set; }
         /// <summary>KP horary number (1-249)</summary>
         public double? KpNumber { get; set; }
-        /// <summary>Cusp longitude in degrees (0-360)</summary>
+        /// <summary>Sidereal cusp longitude in degrees (0-360), in the ayanamsa reported by frame.</summary>
         public double? Longitude { get; set; }
         /// <summary>Nakshatra (lunar mansion) at this cusp degree. The cusp nakshatra lord and sublord together determine the houses complete significator chain.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -38,7 +40,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Nakshatra pada/quarter (1-4)</summary>
         public double? Pada { get; set; }
-        /// <summary>Zodiac sign of the cusp</summary>
+        /// <summary>Zodiac sign of the cusp, read from longitude.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Sign { get; set; }
@@ -54,7 +56,7 @@ namespace RoxyApi.Models
 #else
         public string SignLord { get; set; }
 #endif
-        /// <summary>Star-lord (nakshatra lord)</summary>
+        /// <summary>Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StarLord { get; set; }
@@ -103,6 +105,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "house", n => { House = n.GetDoubleValue(); } },
                 { "kpNumber", n => { KpNumber = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
@@ -123,6 +126,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("house", House);
             writer.WriteDoubleValue("kpNumber", KpNumber);
             writer.WriteDoubleValue("longitude", Longitude);

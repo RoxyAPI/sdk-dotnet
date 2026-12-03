@@ -17,7 +17,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>Degree within the zodiac sign (0-29.999).</summary>
         public double? Degree { get; set; }
-        /// <summary>Zodiac sign this planet occupies in the tropical zodiac.</summary>
+        /// <summary>Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Sign { get; set; }

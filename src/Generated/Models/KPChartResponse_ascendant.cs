@@ -15,9 +15,11 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>KP number (1-249) for the Ascendant degree.</summary>
         public double? KpNumber { get; set; }
-        /// <summary>Sidereal longitude of Ascendant (Lagna) in degrees.</summary>
+        /// <summary>Sidereal longitude of Ascendant (Lagna) in degrees (0-360), in the ayanamsa reported by frame.</summary>
         public double? Longitude { get; set; }
         /// <summary>Nakshatra (star) of the Ascendant.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -53,7 +55,7 @@ namespace RoxyApi.Models
 #else
         public string SignLord { get; set; }
 #endif
-        /// <summary>KP star lord of the Ascendant position.</summary>
+        /// <summary>KP star lord of the Ascendant position, the KP name for the nakshatra lord: always the same value as nakshatraLord.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StarLord { get; set; }
@@ -102,6 +104,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "kpNumber", n => { KpNumber = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "nakshatra", n => { Nakshatra = n.GetStringValue(); } },
@@ -121,6 +124,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("kpNumber", KpNumber);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("nakshatra", Nakshatra);

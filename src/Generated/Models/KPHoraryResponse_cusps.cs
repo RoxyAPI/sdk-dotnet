@@ -15,11 +15,13 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>House (bhava) number 1 to 12.</summary>
         public int? House { get; set; }
         /// <summary>KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.</summary>
         public int? KpNumber { get; set; }
-        /// <summary>Sidereal longitude of the cusp.</summary>
+        /// <summary>Sidereal longitude of the cusp, in the ayanamsa reported by frame.</summary>
         public double? Longitude { get; set; }
         /// <summary>Zodiac sign (rashi) of this point.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -78,6 +80,7 @@ namespace RoxyApi.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "house", n => { House = n.GetIntValue(); } },
                 { "kpNumber", n => { KpNumber = n.GetIntValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
@@ -94,6 +97,7 @@ namespace RoxyApi.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteIntValue("house", House);
             writer.WriteIntValue("kpNumber", KpNumber);
             writer.WriteDoubleValue("longitude", Longitude);

@@ -22,7 +22,7 @@ namespace RoxyApi.Astrology.EclipticCrossings
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>Combined crossing timestamp in the requested timezone.</summary>
+        /// <summary>Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Datetime { get; set; }
@@ -30,6 +30,8 @@ namespace RoxyApi.Astrology.EclipticCrossings
 #else
         public string Datetime { get; set; }
 #endif
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>ascending is the crossing from south of the ecliptic to north, at the body north node. descending is the reverse, at its south node.</summary>
         public global::RoxyApi.Astrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction? Direction { get; set; }
         /// <summary>Tropical ecliptic longitude of the body at the crossing, in degrees. This is the only value in the response that depends on the zodiac frame.</summary>
@@ -101,6 +103,7 @@ namespace RoxyApi.Astrology.EclipticCrossings
             {
                 { "date", n => { Date = n.GetStringValue(); } },
                 { "datetime", n => { Datetime = n.GetStringValue(); } },
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "direction", n => { Direction = n.GetEnumValue<global::RoxyApi.Astrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction>(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "planet", n => { Planet = n.GetStringValue(); } },
@@ -119,6 +122,7 @@ namespace RoxyApi.Astrology.EclipticCrossings
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("date", Date);
             writer.WriteStringValue("datetime", Datetime);
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteEnumValue<global::RoxyApi.Astrology.EclipticCrossings.EclipticCrossingsPostResponse_events_direction>("direction", Direction);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("planet", Planet);

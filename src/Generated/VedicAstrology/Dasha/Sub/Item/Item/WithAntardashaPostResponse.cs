@@ -30,6 +30,14 @@ namespace RoxyApi.VedicAstrology.Dasha.Sub.Item.Item
         public global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_ayanamsaType? AyanamsaType { get; set; }
         /// <summary>Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and &quot;general&quot; when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.</summary>
         public global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_focus? Focus { get; set; }
+        /// <summary>The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_frame Frame { get; set; }
+#endif
         /// <summary>Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -80,6 +88,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Sub.Item.Item
                 { "ayanamsa", n => { Ayanamsa = n.GetDoubleValue(); } },
                 { "ayanamsaType", n => { AyanamsaType = n.GetEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_ayanamsaType>(); } },
                 { "focus", n => { Focus = n.GetEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_focus>(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_frame>(global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_frame.CreateFromDiscriminatorValue); } },
                 { "houseThemes", n => { HouseThemes = n.GetObjectValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_houseThemes>(global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_houseThemes.CreateFromDiscriminatorValue); } },
                 { "mahadashaLord", n => { MahadashaLord = n.GetEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_mahadashaLord>(); } },
                 { "moonLongitude", n => { MoonLongitude = n.GetDoubleValue(); } },
@@ -98,6 +107,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Sub.Item.Item
             writer.WriteDoubleValue("ayanamsa", Ayanamsa);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_ayanamsaType>("ayanamsaType", AyanamsaType);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_focus>("focus", Focus);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_frame>("frame", Frame);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_houseThemes>("houseThemes", HouseThemes);
             writer.WriteEnumValue<global::RoxyApi.VedicAstrology.Dasha.Sub.Item.Item.WithAntardashaPostResponse_mahadashaLord>("mahadashaLord", MahadashaLord);
             writer.WriteDoubleValue("moonLongitude", MoonLongitude);

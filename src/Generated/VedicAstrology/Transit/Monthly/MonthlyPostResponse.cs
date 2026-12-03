@@ -14,6 +14,14 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_frame Frame { get; set; }
+#endif
         /// <summary>Month of the monthly transit analysis. Echoes the month that was requested, or the current UTC month when it was omitted.</summary>
         public double? Month { get; set; }
         /// <summary>Planetary positions at the beginning of the month (day 1, 00:00 UTC).</summary>
@@ -61,6 +69,7 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_frame>(global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_frame.CreateFromDiscriminatorValue); } },
                 { "month", n => { Month = n.GetDoubleValue(); } },
                 { "startingPositions", n => { StartingPositions = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_startingPositions>(global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_startingPositions.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "timezone", n => { Timezone = n.GetDoubleValue(); } },
@@ -75,6 +84,7 @@ namespace RoxyApi.VedicAstrology.Transit.Monthly
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_frame>("frame", Frame);
             writer.WriteDoubleValue("month", Month);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.Monthly.MonthlyPostResponse_startingPositions>("startingPositions", StartingPositions);
             writer.WriteDoubleValue("timezone", Timezone);

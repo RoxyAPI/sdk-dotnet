@@ -22,7 +22,7 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>Sidereal positions of all 9 Vedic planets on this date at noon UTC.</summary>
+        /// <summary>Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::RoxyApi.VedicAstrology.PlanetaryPositions.Monthly.MonthlyPostResponse_days_positions>? Positions { get; set; }

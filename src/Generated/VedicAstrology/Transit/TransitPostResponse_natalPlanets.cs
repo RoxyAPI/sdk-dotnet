@@ -14,9 +14,11 @@ namespace RoxyApi.VedicAstrology.Transit
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
+        public double? Degree { get; set; }
         /// <summary>Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).</summary>
         public double? House { get; set; }
-        /// <summary>Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.</summary>
+        /// <summary>Natal longitude in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Longitude { get; set; }
         /// <summary>Graha name, Sun through Ketu. The Lagna is not one of these entries; it is a house frame rather than a body, and the natal house numbers on every entry are counted from it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -59,6 +61,7 @@ namespace RoxyApi.VedicAstrology.Transit
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "degree", n => { Degree = n.GetDoubleValue(); } },
                 { "house", n => { House = n.GetDoubleValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -72,6 +75,7 @@ namespace RoxyApi.VedicAstrology.Transit
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("degree", Degree);
             writer.WriteDoubleValue("house", House);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteStringValue("name", Name);

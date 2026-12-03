@@ -14,8 +14,16 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Applied ayanamsa value in degrees</summary>
+        /// <summary>Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.</summary>
         public double? Ayanamsa { get; set; }
+        /// <summary>The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.KPPlanetsResponse_frame? Frame { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.KPPlanetsResponse_frame Frame { get; set; }
+#endif
         /// <summary>The planets property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,6 +58,7 @@ namespace RoxyApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "ayanamsa", n => { Ayanamsa = n.GetDoubleValue(); } },
+                { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.KPPlanetsResponse_frame>(global::RoxyApi.Models.KPPlanetsResponse_frame.CreateFromDiscriminatorValue); } },
                 { "planets", n => { Planets = n.GetCollectionOfObjectValues<global::RoxyApi.Models.KPPlanetsResponse_planets>(global::RoxyApi.Models.KPPlanetsResponse_planets.CreateFromDiscriminatorValue)?.AsList(); } },
             };
         }
@@ -61,6 +70,7 @@ namespace RoxyApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("ayanamsa", Ayanamsa);
+            writer.WriteObjectValue<global::RoxyApi.Models.KPPlanetsResponse_frame>("frame", Frame);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.KPPlanetsResponse_planets>("planets", Planets);
             writer.WriteAdditionalData(AdditionalData);
         }

@@ -24,7 +24,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Total number of aspects found after any filters applied.</summary>
         public double? AspectsFound { get; set; }
-        /// <summary>Date used for this aspect calculation (YYYY-MM-DD).</summary>
+        /// <summary>Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }
@@ -48,7 +48,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.AspectsResponse_summary Summary { get; set; }
 #endif
-        /// <summary>Time used for this calculation (HH:MM:SS).</summary>
+        /// <summary>Time used for this calculation, on the clock of the request timezone (HH:MM:SS).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Time { get; set; }

@@ -710,7 +710,7 @@ await roxy.Kabbalah.Daily.GetAsync(c => { c.QueryParameters.Date = new Date(2026
 
 ## [Tarot](https://roxyapi.com/api-reference/tarot) - `roxy.Tarot`
 
-Tarot reading API with the complete 78-card Rider-Waite-Smith deck and card meanings for love, career, health, and sp...
+Tarot reading API with an original 78-card deck that takes your brand colours, and card meanings in the Rider-Waite-S...
 
 ```csharp
 // List all 78 tarot cards - Tarot deck catalog API

@@ -15,7 +15,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>KP Newcomb ayanamsa value in degrees. Precession correction applied to convert tropical to sidereal positions.</summary>
+        /// <summary>Degrees of the requested ayanamsa (named in ayanamsaType) subtracted from every tropical longitude to give the sidereal positions in this chart. The same value as frame.ayanamsaDegrees.</summary>
         public double? Ayanamsa { get; set; }
         /// <summary>Ayanamsa system used, echoing the ayanamsa field of the request: &quot;kp-newcomb&quot;, &quot;kp-old&quot;, &quot;lahiri&quot;, &quot;raman&quot; or &quot;custom&quot;.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

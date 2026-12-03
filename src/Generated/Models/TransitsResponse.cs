@@ -40,7 +40,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.TransitsResponse_transitAspects> TransitAspects { get; set; }
 #endif
-        /// <summary>Date of the transit calculation (YYYY-MM-DD).</summary>
+        /// <summary>Date of the transit calculation, on the clock of the request timezone (YYYY-MM-DD).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TransitDate { get; set; }
@@ -56,7 +56,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.TransitsResponse_transitPlanets> TransitPlanets { get; set; }
 #endif
-        /// <summary>Time of the transit calculation (HH:MM:SS, 24-hour).</summary>
+        /// <summary>Time of the transit calculation, on the clock of the request timezone (HH:MM:SS, 24-hour).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TransitTime { get; set; }

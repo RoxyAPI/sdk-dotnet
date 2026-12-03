@@ -15,11 +15,11 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Degrees into the sign, 0 to 30, which is what a chart displays.</summary>
+        /// <summary>Degree within the zodiac sign (0-29.999).</summary>
         public double? DegreeInSign { get; set; }
         /// <summary>KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.</summary>
         public int? KpNumber { get; set; }
-        /// <summary>Sidereal longitude of the horary Ascendant, taken as the MIDPOINT of the sub division the number names.</summary>
+        /// <summary>Sidereal longitude of the horary Ascendant in the ayanamsa reported by frame, taken as the MIDPOINT of the sub division the number names.</summary>
         public double? Longitude { get; set; }
         /// <summary>Zodiac sign (rashi) of this point.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

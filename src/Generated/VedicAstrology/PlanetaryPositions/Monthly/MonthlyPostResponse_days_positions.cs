@@ -18,7 +18,7 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
         public double? DegreeInSign { get; set; }
         /// <summary>Whether the planet is in retrograde motion (vakri) on this date.</summary>
         public bool? IsRetrograde { get; set; }
-        /// <summary>Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.</summary>
+        /// <summary>Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.</summary>
         public double? Longitude { get; set; }
         /// <summary>Planet name, one of the Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -28,7 +28,7 @@ namespace RoxyApi.VedicAstrology.PlanetaryPositions.Monthly
 #else
         public string Planet { get; set; }
 #endif
-        /// <summary>Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.</summary>
+        /// <summary>Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PlanetLocalized { get; set; }

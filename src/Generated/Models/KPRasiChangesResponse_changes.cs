@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Date of the rasi ingress event (YYYY-MM-DD). Adjusted to requested timezone for local panchang use.</summary>
+        /// <summary>Date of the rasi ingress event (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }
@@ -22,7 +22,7 @@ namespace RoxyApi.Models
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>Full rasi parivartan datetime. Adjusted to requested timezone for transit calendar integration.</summary>
+        /// <summary>Full rasi parivartan datetime (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Datetime { get; set; }
@@ -30,7 +30,7 @@ namespace RoxyApi.Models
 #else
         public string Datetime { get; set; }
 #endif
-        /// <summary>Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs using KP ayanamsa.</summary>
+        /// <summary>Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs in the requested ayanamsa.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FromSign { get; set; }
@@ -46,7 +46,7 @@ namespace RoxyApi.Models
 #else
         public string FromSignLord { get; set; }
 #endif
-        /// <summary>Ingress time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.</summary>
+        /// <summary>Ingress time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Time { get; set; }

@@ -15,8 +15,10 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Bhava the graha falls in under the unequal Sripati cusps. This is the Bhav Chalit placement and the reason the chart exists.</summary>
+        /// <summary>Chalit house 1-12: the bhava the graha falls in under the unequal Sripati cusps, the same numbering as house on bhavas. This is the Bhav Chalit placement and the reason the chart exists; it can differ from rashiHouse, the whole-sign house the birth chart reports.</summary>
         public double? Bhava { get; set; }
+        /// <summary>Degree within the rashi (0-29.999).</summary>
+        public double? DegreeInRashi { get; set; }
         /// <summary>Graha name. All nine are placed, the seven classical grahas plus the lunar nodes Rahu and Ketu.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -25,7 +27,7 @@ namespace RoxyApi.Models
 #else
         public string Graha { get; set; }
 #endif
-        /// <summary>Sidereal Lahiri longitude in degrees.</summary>
+        /// <summary>Sidereal longitude in degrees (0-360), in the frame reported by `frame`.</summary>
         public double? Longitude { get; set; }
         /// <summary>True when bhava and rashiHouse disagree, i.e. the graha changes house between the Rashi chart and the Chalit chart. These are the placements a practitioner opens this chart to check.</summary>
         public bool? Moved { get; set; }
@@ -65,6 +67,7 @@ namespace RoxyApi.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "bhava", n => { Bhava = n.GetDoubleValue(); } },
+                { "degreeInRashi", n => { DegreeInRashi = n.GetDoubleValue(); } },
                 { "graha", n => { Graha = n.GetStringValue(); } },
                 { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "moved", n => { Moved = n.GetBoolValue(); } },
@@ -80,6 +83,7 @@ namespace RoxyApi.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("bhava", Bhava);
+            writer.WriteDoubleValue("degreeInRashi", DegreeInRashi);
             writer.WriteStringValue("graha", Graha);
             writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteBoolValue("moved", Moved);

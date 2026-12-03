@@ -107,7 +107,7 @@ namespace RoxyApi.Crystals.Search
             /// <summary>Number of items to skip for pagination. Default 0.</summary>
             [QueryParameter("offset")]
             public int? Offset { get; set; }
-            /// <summary>Search query (2-50 characters). Matches against crystal names, keywords, descriptions, and meaning fields. Case-insensitive partial matching.</summary>
+            /// <summary>Search query (2-50 characters). Matches words and word beginnings in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("q")]

@@ -18,6 +18,8 @@ namespace RoxyApi.Models
         public global::RoxyApi.Models.BirthChartResponse_pisces_signs_awastha? Awastha { get; set; }
         /// <summary>Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.</summary>
         public global::RoxyApi.Models.BirthChartResponse_pisces_signs_deeptadi? Deeptadi { get; set; }
+        /// <summary>Degree within this rashi (0-29.999).</summary>
+        public double? DegreeInRashi { get; set; }
         /// <summary>Planet (graha) placed in this sign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -32,7 +34,7 @@ namespace RoxyApi.Models
         public bool? IsRetrograde { get; set; }
         /// <summary>Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.</summary>
         public global::RoxyApi.Models.BirthChartResponse_pisces_signs_jagradadi? Jagradadi { get; set; }
-        /// <summary>Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.</summary>
+        /// <summary>Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.</summary>
         public double? Longitude { get; set; }
         /// <summary>The nakshatra property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -69,6 +71,7 @@ namespace RoxyApi.Models
             {
                 { "awastha", n => { Awastha = n.GetEnumValue<global::RoxyApi.Models.BirthChartResponse_pisces_signs_awastha>(); } },
                 { "deeptadi", n => { Deeptadi = n.GetEnumValue<global::RoxyApi.Models.BirthChartResponse_pisces_signs_deeptadi>(); } },
+                { "degreeInRashi", n => { DegreeInRashi = n.GetDoubleValue(); } },
                 { "graha", n => { Graha = n.GetStringValue(); } },
                 { "house", n => { House = n.GetIntValue(); } },
                 { "isRetrograde", n => { IsRetrograde = n.GetBoolValue(); } },
@@ -86,6 +89,7 @@ namespace RoxyApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::RoxyApi.Models.BirthChartResponse_pisces_signs_awastha>("awastha", Awastha);
             writer.WriteEnumValue<global::RoxyApi.Models.BirthChartResponse_pisces_signs_deeptadi>("deeptadi", Deeptadi);
+            writer.WriteDoubleValue("degreeInRashi", DegreeInRashi);
             writer.WriteStringValue("graha", Graha);
             writer.WriteIntValue("house", House);
             writer.WriteBoolValue("isRetrograde", IsRetrograde);

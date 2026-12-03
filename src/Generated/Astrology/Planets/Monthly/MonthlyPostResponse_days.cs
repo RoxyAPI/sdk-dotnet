@@ -14,7 +14,7 @@ namespace RoxyApi.Astrology.Planets.Monthly
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Date in YYYY-MM-DD format.</summary>
+        /// <summary>UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Date { get; set; }

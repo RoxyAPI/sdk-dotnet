@@ -64,7 +64,7 @@ namespace RoxyApi.Astrology.TransitAspects
 #else
         public global::RoxyApi.Astrology.TransitAspects.TransitAspectsPostResponse_summary Summary { get; set; }
 #endif
-        /// <summary>Date and time of the transit calculation.</summary>
+        /// <summary>Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TransitDate { get; set; }

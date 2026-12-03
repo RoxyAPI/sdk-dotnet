@@ -24,7 +24,7 @@ namespace RoxyApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>URL to the tarot card artwork image in the Rider-Waite-Smith style.</summary>
+        /// <summary>Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ImageUrl { get; set; }
