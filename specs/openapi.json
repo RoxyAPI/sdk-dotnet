@@ -9358,9 +9358,9 @@
             "items": {
               "type": "string"
             },
-            "description": "Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)",
+            "description": "Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade",
             "example": [
-              "Mars in own sign (reduces severity)"
+              "Mars in own sign (traditional mitigating factor)"
             ]
           },
           "remedies": {
@@ -9518,12 +9518,12 @@
               "Moderate",
               "Severe"
             ],
-            "description": "Kalsarpa dosha intensity based on Rahu-Ketu house positions",
+            "description": "Kalsarpa dosha intensity; every present Kalsarpa reads Moderate",
             "example": "Moderate"
           },
           "type": {
             "type": "string",
-            "description": "One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)",
+            "description": "One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)",
             "example": "Vasuki Kalsarpa"
           },
           "description": {
@@ -9548,32 +9548,32 @@
               "duration": {
                 "type": "string",
                 "description": "When Kalsarpa effects are most active in Vimshottari dasha",
-                "example": "Effects active during Rahu and Ketu Mahadasha/Antardasha periods"
+                "example": "Tradition holds that the dosha is felt most during Rahu and Ketu major and sub periods"
               },
               "career": {
                 "type": "string",
                 "description": "Impact on professional growth and career progress",
-                "example": "Obstacles in progress, sudden setbacks, delayed success"
+                "example": "Classically associated with uneven progress and success that comes later than hoped"
               },
               "health": {
                 "type": "string",
-                "description": "Physical and mental health implications",
-                "example": "Chronic health issues, accidents, mental stress"
+                "description": "Classical counsel on routine and care",
+                "example": "Classically read as a call for steady routines and care in risky pursuits"
               },
               "relationships": {
                 "type": "string",
                 "description": "Impact on family bonds and personal relationships",
-                "example": "Family disputes, separation from loved ones"
+                "example": "Classically associated with distance or friction within the family"
               },
               "mindset": {
                 "type": "string",
                 "description": "Psychological and emotional effects",
-                "example": "Anxiety, fear, nightmares, psychological struggles"
+                "example": "Classically associated with worry and a restless inner life"
               },
               "positive": {
                 "type": "string",
                 "description": "Potential spiritual and personal growth benefits",
-                "example": "Can bring spiritual inclination and inner strength when managed well"
+                "example": "Classically credited with spiritual depth and inner resolve"
               }
             },
             "required": [
@@ -9728,18 +9728,18 @@
               "general": {
                 "type": "string",
                 "description": "Overall impact of Saturn transit during Sade Sati period",
-                "example": "Overall period brings karmic lessons, maturity, and eventual growth through challenges"
+                "example": "Tradition reads the seven and a half years as a time of responsibility and maturity, with growth earned through effort"
               },
               "phases": {
                 "type": "object",
                 "additionalProperties": {
                   "type": "string",
-                  "description": "What Shani delivers during this Sadhesati phase, keyed by the phase the transit is in. Only the phase the chart is currently in is present, so a client renders it without choosing between three.",
-                  "example": "Health issues, relationship problems, career obstacles, maximum hardships"
+                  "description": "How tradition reads this Sadhesati phase, keyed by the phase the transit is in. Only the phase the chart is currently in is present, so a client renders it without choosing between three.",
+                  "example": "Classically the most demanding phase, read as pressure on work, relationships and stamina"
                 },
                 "description": "Phase-specific effects for the current Sadhesati stage (Rising/Peak/Setting)",
                 "example": {
-                  "Peak phase (1st house)": "Health issues, relationship problems, career obstacles, maximum hardships"
+                  "Peak phase (1st house)": "Classically the most demanding phase, read as pressure on work, relationships and stamina"
                 }
               }
             },
@@ -41956,8 +41956,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Quick, healing energy",
-                          "description": "Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings."
+                          "example": "Named for the horse-headed twins, the day runs light and quick, a classical pick for brisk starts, fresh lessons and useful handiwork.",
+                          "description": "What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait."
                         }
                       },
                       "required": [
@@ -41985,8 +41985,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Auspicious for new beginnings",
-                          "description": "Characteristics and auspiciousness of this yoga for activity planning."
+                          "example": "A prop braced against a door gives the day its name, and it suits groundwork done patiently, with fresh starts held back through the first hours.",
+                          "description": "What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back."
                         }
                       },
                       "required": [
@@ -42015,8 +42015,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Good for travel and movement",
-                          "description": "Activity suitability and characteristics of this karana for muhurta selection."
+                          "example": "First of the movable half-days, it is read as a sound general start, suited to work meant to last and to work that travels.",
+                          "description": "What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it."
                         }
                       },
                       "required": [
@@ -42207,6 +42207,30 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "description": "The day theme in one line, from the tithi.",
+                          "example": "Blessed and unhurried, a day to finish what gatherings began."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "description": "The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.",
+                          "example": "Magha lodges the Moon, Krishna Dwitiya sets the day of the month, Tuesday the weekday, by tradition. Under Vidhatri, who orders what comes, an auspicious waning day suits visits, small ceremonies and wrapping up shared plans. A royal throne is the emblem, and classical practice reads the day as one for lineage, observance and finishing the work an earlier generation left.\n\nShobhana, a yoga of Sun and Moon together, holds the day: a bright stretch for making things look and read their best. The half-tithi called karana is Taitil: civic work the wider community welcomes. If friends are waiting to hear back, call, visit or write and settle what was left open.\n\nPredawn Brahma muhurta runs from 5:32 AM to 6:20 AM for study; Rahu kaal lasts 3:19 PM until 4:40 PM, holding back starts. Close the loop kindly; the gathering can rest."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "Daily panchang interpretation",
+                      "example": {
+                        "summary": "Blessed and unhurried, a day to finish what gatherings began.",
+                        "detailed": "Magha lodges the Moon, Krishna Dwitiya sets the day of the month, Tuesday the weekday, by tradition. Under Vidhatri, who orders what comes, an auspicious waning day suits visits, small ceremonies and wrapping up shared plans. A royal throne is the emblem, and classical practice reads the day as one for lineage, observance and finishing the work an earlier generation left.\n\nShobhana, a yoga of Sun and Moon together, holds the day: a bright stretch for making things look and read their best. The half-tithi called karana is Taitil: civic work the wider community welcomes. If friends are waiting to hear back, call, visit or write and settle what was left open.\n\nPredawn Brahma muhurta runs from 5:32 AM to 6:20 AM for study; Rahu kaal lasts 3:19 PM until 4:40 PM, holding back starts. Close the loop kindly; the gathering can rest."
+                      }
+                    },
                     "date": {
                       "type": "string",
                       "example": "2026-02-03",
@@ -42460,8 +42484,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Quick, healing energy",
-                          "description": "Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings."
+                          "example": "Named for the horse-headed twins, the day runs light and quick, a classical pick for brisk starts, fresh lessons and useful handiwork.",
+                          "description": "What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait."
                         }
                       },
                       "required": [
@@ -42489,8 +42513,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Auspicious for new beginnings",
-                          "description": "Characteristics and auspiciousness of this yoga for activity planning."
+                          "example": "A prop braced against a door gives the day its name, and it suits groundwork done patiently, with fresh starts held back through the first hours.",
+                          "description": "What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back."
                         }
                       },
                       "required": [
@@ -42519,8 +42543,8 @@
                         },
                         "characteristics": {
                           "type": "string",
-                          "example": "Good for travel and movement",
-                          "description": "Activity suitability and characteristics of this karana for muhurta selection."
+                          "example": "First of the movable half-days, it is read as a sound general start, suited to work meant to last and to work that travels.",
+                          "description": "What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it."
                         }
                       },
                       "required": [
@@ -43108,6 +43132,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "location",
                     "vara",
@@ -43808,7 +43833,7 @@
           "Vedic Astrology"
         ],
         "summary": "Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API",
-        "description": "Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.",
+        "description": "Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.",
         "security": [
           {
             "apiKey": []
@@ -43928,7 +43953,7 @@
           "Vedic Astrology"
         ],
         "summary": "Check Sadhesati - Sade Sati Calculator API (Saturn Transit)",
-        "description": "Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.",
+        "description": "Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.",
         "security": [
           {
             "apiKey": []
@@ -76726,7 +76751,7 @@
                               },
                               "name": {
                                 "type": "string",
-                                "example": "\u1E62a\u1E63\u1E6D\u012B",
+                                "example": "\u1E62a\u1E63\u1E6Dh\u012B",
                                 "description": "Display name of the tithi, as the panchang endpoints spell it."
                               },
                               "paksha": {
@@ -76795,7 +76820,7 @@
                           },
                           "reading": {
                             "type": "string",
-                            "example": "The day clears every rule this search can test, on the nakshatra Rohini, the tithi \u1E62a\u1E63\u1E6D\u012B and a Thursday.",
+                            "example": "The day clears every rule this search can test, on the nakshatra Rohini, the tithi \u1E62a\u1E63\u1E6Dh\u012B and a Thursday.",
                             "description": "The day as a sentence, for a report or a chat answer. Translated in place when lang is set to a language other than English."
                           }
                         },

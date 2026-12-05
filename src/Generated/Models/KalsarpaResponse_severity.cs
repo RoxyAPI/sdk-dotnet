@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace RoxyApi.Models
 {
-    /// <summary>Kalsarpa dosha intensity based on Rahu-Ketu house positions</summary>
+    /// <summary>Kalsarpa dosha intensity; every present Kalsarpa reads Moderate</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum KalsarpaResponse_severity
     {

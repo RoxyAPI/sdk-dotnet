@@ -94,6 +94,14 @@ namespace RoxyApi.VedicAstrology.Panchang.Detailed
 #else
         public global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_hora Hora { get; set; }
 #endif
+        /// <summary>Daily panchang interpretation</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -313,6 +321,7 @@ namespace RoxyApi.VedicAstrology.Panchang.Detailed
                 { "godhuliMuhurta", n => { GodhuliMuhurta = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_godhuliMuhurta>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_godhuliMuhurta.CreateFromDiscriminatorValue); } },
                 { "gulika", n => { Gulika = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_gulika>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_gulika.CreateFromDiscriminatorValue); } },
                 { "hora", n => { Hora = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_hora>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_hora.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_interpretation>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "karana", n => { Karana = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_karana>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_karana.CreateFromDiscriminatorValue); } },
                 { "location", n => { Location = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_location>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_location.CreateFromDiscriminatorValue); } },
                 { "moonSign", n => { MoonSign = n.GetObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_moonSign>(global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_moonSign.CreateFromDiscriminatorValue); } },
@@ -355,6 +364,7 @@ namespace RoxyApi.VedicAstrology.Panchang.Detailed
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_godhuliMuhurta>("godhuliMuhurta", GodhuliMuhurta);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_gulika>("gulika", Gulika);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_hora>("hora", Hora);
+            writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_karana>("karana", Karana);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Panchang.Detailed.DetailedPostResponse_location>("location", Location);
             writer.WriteStringValue("moonrise", Moonrise);

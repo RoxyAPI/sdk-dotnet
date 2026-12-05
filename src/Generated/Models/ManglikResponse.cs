@@ -30,7 +30,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.ManglikResponse_effects Effects { get; set; }
 #endif
-        /// <summary>Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)</summary>
+        /// <summary>Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Exceptions { get; set; }

@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Panchang.Detailed
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Activity suitability and characteristics of this karana for muhurta selection.</summary>
+        /// <summary>What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Characteristics { get; set; }

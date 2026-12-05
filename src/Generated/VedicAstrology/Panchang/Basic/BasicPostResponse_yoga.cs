@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Panchang.Basic
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Characteristics and auspiciousness of this yoga for activity planning.</summary>
+        /// <summary>What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Characteristics { get; set; }

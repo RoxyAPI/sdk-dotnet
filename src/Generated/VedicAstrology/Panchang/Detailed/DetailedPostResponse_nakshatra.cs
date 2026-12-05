@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Panchang.Detailed
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.</summary>
+        /// <summary>What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Characteristics { get; set; }

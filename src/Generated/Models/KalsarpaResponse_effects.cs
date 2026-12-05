@@ -31,7 +31,7 @@ namespace RoxyApi.Models
 #else
         public string Duration { get; set; }
 #endif
-        /// <summary>Physical and mental health implications</summary>
+        /// <summary>Classical counsel on routine and care</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Health { get; set; }

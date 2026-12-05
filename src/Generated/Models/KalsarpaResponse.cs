@@ -48,9 +48,9 @@ namespace RoxyApi.Models
 #else
         public List<string> Remedies { get; set; }
 #endif
-        /// <summary>Kalsarpa dosha intensity based on Rahu-Ketu house positions</summary>
+        /// <summary>Kalsarpa dosha intensity; every present Kalsarpa reads Moderate</summary>
         public global::RoxyApi.Models.KalsarpaResponse_severity? Severity { get; set; }
-        /// <summary>One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)</summary>
+        /// <summary>One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }
