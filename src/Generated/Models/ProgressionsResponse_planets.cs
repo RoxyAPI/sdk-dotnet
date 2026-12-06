@@ -18,7 +18,7 @@ namespace RoxyApi.Models
         public double? Degree { get; set; }
         /// <summary>Natal house (1 to 12) the progressed body occupies, read against the natal cusps in the requested houseSystem, the same house number POST /natal-chart gives a body at this longitude. Natal houses are the standard frame for reading progressed planets, the progressed Moon through the houses above all.</summary>
         public int? House { get; set; }
-        /// <summary>Plain language meaning of this progressed body in its sign, suitable for chart reports and AI agents. Localized to the requested language.</summary>
+        /// <summary>Reading of this progressed body in its sign for the target date, in the requested language: what the placement emphasizes, then when they hold whether it left its natal sign or went back into the one before it, whether it turned retrograde or direct since birth, and the natal house area it works through (Sun to Mars).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

@@ -43,6 +43,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.</summary>
         public bool? Readings { get; set; }
+        /// <summary>The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SaveToken { get; set; }
+#nullable restore
+#else
+        public string SaveToken { get; set; }
+#endif
         /// <summary>Birth time in 24-hour HH:MM:SS format. Precision matters: the profile lines and gate boundaries shift with the exact minute of birth.</summary>
         public Time? Time { get; set; }
         /// <summary>IANA name (e.g. &quot;America/New_York&quot;, &quot;Europe/London&quot;, &quot;UTC&quot;), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. &quot;-05:00&quot;, &quot;+01:00&quot;, &quot;-06:20:19&quot;). Prefer the IANA name: it is resolved to the offset in force at the birth date and time, historical daylight-saving rules included, while a fixed offset or decimal is taken literally and will be wrong if it does not match the daylight-saving state at that moment. On a transition day a time in the repeated hour is read as its first occurrence and a time in the skipped hour is moved forward past the gap. Before standard time an IANA name reads the local mean time of its reference city, so a birth recorded in local mean time at the birthplace sends that offset: decimal hours equal to the longitude divided by 15 (-6.33876 at 95.0814 W) or the same to the second as &quot;-06:20:19&quot;. Invalid timezones return 400 with a validation error.</summary>
@@ -91,6 +99,7 @@ namespace RoxyApi.Models
                 { "nodeType", n => { NodeType = n.GetEnumValue<global::RoxyApi.Models.HumanDesignReportRequest_nodeType>(); } },
                 { "page", n => { Page = n.GetObjectValue<global::RoxyApi.Models.HumanDesignReportRequest_page>(global::RoxyApi.Models.HumanDesignReportRequest_page.CreateFromDiscriminatorValue); } },
                 { "readings", n => { Readings = n.GetBoolValue(); } },
+                { "saveToken", n => { SaveToken = n.GetStringValue(); } },
                 { "time", n => { Time = n.GetTimeValue(); } },
                 { "timezone", n => { Timezone = n.GetObjectValue<global::RoxyApi.Models.HumanDesignReportRequest.HumanDesignReportRequest_timezone>(global::RoxyApi.Models.HumanDesignReportRequest.HumanDesignReportRequest_timezone.CreateFromDiscriminatorValue); } },
             };
@@ -110,6 +119,7 @@ namespace RoxyApi.Models
             writer.WriteEnumValue<global::RoxyApi.Models.HumanDesignReportRequest_nodeType>("nodeType", NodeType);
             writer.WriteObjectValue<global::RoxyApi.Models.HumanDesignReportRequest_page>("page", Page);
             writer.WriteBoolValue("readings", Readings);
+            writer.WriteStringValue("saveToken", SaveToken);
             writer.WriteTimeValue("time", Time);
             writer.WriteObjectValue<global::RoxyApi.Models.HumanDesignReportRequest.HumanDesignReportRequest_timezone>("timezone", Timezone);
             writer.WriteAdditionalData(AdditionalData);

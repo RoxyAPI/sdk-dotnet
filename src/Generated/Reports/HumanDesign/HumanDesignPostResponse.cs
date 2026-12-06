@@ -50,6 +50,14 @@ namespace RoxyApi.Reports.HumanDesign
 #else
         public string Pdf { get; set; }
 #endif
+        /// <summary>Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SaveToken { get; set; }
+#nullable restore
+#else
+        public string SaveToken { get; set; }
+#endif
         /// <summary>The report template rendered.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -97,6 +105,7 @@ namespace RoxyApi.Reports.HumanDesign
                 { "markdown", n => { Markdown = n.GetStringValue(); } },
                 { "pages", n => { Pages = n.GetIntValue(); } },
                 { "pdf", n => { Pdf = n.GetStringValue(); } },
+                { "saveToken", n => { SaveToken = n.GetStringValue(); } },
                 { "template", n => { Template = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
@@ -114,6 +123,7 @@ namespace RoxyApi.Reports.HumanDesign
             writer.WriteStringValue("markdown", Markdown);
             writer.WriteIntValue("pages", Pages);
             writer.WriteStringValue("pdf", Pdf);
+            writer.WriteStringValue("saveToken", SaveToken);
             writer.WriteStringValue("template", Template);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);

@@ -30,6 +30,14 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_frame Frame { get; set; }
 #endif
+        /// <summary>The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Interpretation { get; set; }
+#nullable restore
+#else
+        public string Interpretation { get; set; }
+#endif
         /// <summary>Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -89,6 +97,7 @@ namespace RoxyApi.VedicAstrology.Transit
             {
                 { "birthDatetime", n => { BirthDatetime = n.GetStringValue(); } },
                 { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_frame>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_frame.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetStringValue(); } },
                 { "keyTransits", n => { KeyTransits = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_keyTransits>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_keyTransits.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "natalPlanets", n => { NatalPlanets = n.GetCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_natalPlanets>(global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_natalPlanets.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "transitDatetime", n => { TransitDatetime = n.GetStringValue(); } },
@@ -104,6 +113,7 @@ namespace RoxyApi.VedicAstrology.Transit
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("birthDatetime", BirthDatetime);
             writer.WriteObjectValue<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_frame>("frame", Frame);
+            writer.WriteStringValue("interpretation", Interpretation);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_keyTransits>("keyTransits", KeyTransits);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.VedicAstrology.Transit.TransitPostResponse_natalPlanets>("natalPlanets", NatalPlanets);
             writer.WriteStringValue("transitDatetime", TransitDatetime);

@@ -14,7 +14,7 @@ namespace RoxyApi.VedicAstrology.Transit
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.</summary>
+        /// <summary>Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Aspects { get; set; }
@@ -22,7 +22,7 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public List<string> Aspects { get; set; }
 #endif
-        /// <summary>Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.</summary>
+        /// <summary>The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -30,7 +30,7 @@ namespace RoxyApi.VedicAstrology.Transit
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.</summary>
+        /// <summary>Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Drishti { get; set; }

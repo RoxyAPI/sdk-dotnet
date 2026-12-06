@@ -49,6 +49,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.</summary>
         public bool? Readings { get; set; }
+        /// <summary>The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SaveToken { get; set; }
+#nullable restore
+#else
+        public string SaveToken { get; set; }
+#endif
         /// <summary>Date to read the chart on, in YYYY-MM-DD format, in the years 100 to 2100, on or after the birth date. Send the local date of the user for an exact answer: it sets maturityStatus.currentAge and isActive, the Personal Month, and the Personal Year when currentYear is absent. Defaults to today (UTC).</summary>
         public Date? TargetDate { get; set; }
         /// <summary>Birth year between 100 and 2100. Supports historical figures like Einstein (1879) and Shakespeare (1564).</summary>
@@ -88,6 +96,7 @@ namespace RoxyApi.Models
                 { "month", n => { Month = n.GetIntValue(); } },
                 { "page", n => { Page = n.GetObjectValue<global::RoxyApi.Models.NumerologyReportRequest_page>(global::RoxyApi.Models.NumerologyReportRequest_page.CreateFromDiscriminatorValue); } },
                 { "readings", n => { Readings = n.GetBoolValue(); } },
+                { "saveToken", n => { SaveToken = n.GetStringValue(); } },
                 { "targetDate", n => { TargetDate = n.GetDateValue(); } },
                 { "year", n => { Year = n.GetIntValue(); } },
             };
@@ -107,6 +116,7 @@ namespace RoxyApi.Models
             writer.WriteIntValue("month", Month);
             writer.WriteObjectValue<global::RoxyApi.Models.NumerologyReportRequest_page>("page", Page);
             writer.WriteBoolValue("readings", Readings);
+            writer.WriteStringValue("saveToken", SaveToken);
             writer.WriteDateValue("targetDate", TargetDate);
             writer.WriteIntValue("year", Year);
             writer.WriteAdditionalData(AdditionalData);

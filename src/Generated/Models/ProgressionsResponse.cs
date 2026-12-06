@@ -56,7 +56,7 @@ namespace RoxyApi.Models
 #else
         public string ProgressedDate { get; set; }
 #endif
-        /// <summary>Short overview of the progressed chart led by the progressed Sun and Moon. Localized to the requested language.</summary>
+        /// <summary>The whole progressed reading for the target date, in the requested language: the progressed Sun and Moon signs, the progressed lunation phase (eight phases of the Sun to Moon angle), the bodies that changed sign since birth, the month the progressed Moon next changes sign, and one invitation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

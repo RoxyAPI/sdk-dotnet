@@ -15,7 +15,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Impact of Manglik dosha on marriage and marital harmony</summary>
+        /// <summary>How tradition reads married life with Mars in this house, one sentence</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Marriage { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Models
 #else
         public string Marriage { get; set; }
 #endif
-        /// <summary>Influence on temperament and behavioral traits</summary>
+        /// <summary>The temperament this Mars house brings, one sentence</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Personality { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Models
 #else
         public string Personality { get; set; }
 #endif
-        /// <summary>Impact on interpersonal and spousal relationships</summary>
+        /// <summary>How this Mars house shows with friends, family and colleagues, one sentence</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Relationships { get; set; }
@@ -39,7 +39,7 @@ namespace RoxyApi.Models
 #else
         public string Relationships { get; set; }
 #endif
-        /// <summary>Age-related intensity and Mars maturity effects</summary>
+        /// <summary>The traditional easing at age 28, read for this house: ahead of you before the 28th birthday, already applying from it, one sentence</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Timing { get; set; }

@@ -33,7 +33,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>The solar arc in degrees: the secondary-progressed Sun longitude minus the natal Sun longitude. Approximately one degree per year of life. Every natal point is advanced by exactly this arc.</summary>
         public double? SolarArc { get; set; }
-        /// <summary>Short overview of the directed chart for previews and report intros. Localized to the requested language.</summary>
+        /// <summary>The whole solar arc reading for the target date, in the requested language: the arc, up to two directed points within one degree of a conjunction, opposition or square to a natal point (about a year of timing), and one invitation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

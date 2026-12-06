@@ -42,6 +42,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.</summary>
         public bool? Readings { get; set; }
+        /// <summary>The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SaveToken { get; set; }
+#nullable restore
+#else
+        public string SaveToken { get; set; }
+#endif
         /// <summary>Optional seed for a reproducible draw: the same seed and spread always produce the same report. Omit for a random draw; the report prints the seed it used.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +93,7 @@ namespace RoxyApi.Models
                 { "page", n => { Page = n.GetObjectValue<global::RoxyApi.Models.TarotReportRequest_page>(global::RoxyApi.Models.TarotReportRequest_page.CreateFromDiscriminatorValue); } },
                 { "question", n => { Question = n.GetStringValue(); } },
                 { "readings", n => { Readings = n.GetBoolValue(); } },
+                { "saveToken", n => { SaveToken = n.GetStringValue(); } },
                 { "seed", n => { Seed = n.GetStringValue(); } },
                 { "spread", n => { Spread = n.GetEnumValue<global::RoxyApi.Models.TarotReportRequest_spread>(); } },
             };
@@ -101,6 +110,7 @@ namespace RoxyApi.Models
             writer.WriteObjectValue<global::RoxyApi.Models.TarotReportRequest_page>("page", Page);
             writer.WriteStringValue("question", Question);
             writer.WriteBoolValue("readings", Readings);
+            writer.WriteStringValue("saveToken", SaveToken);
             writer.WriteStringValue("seed", Seed);
             writer.WriteEnumValue<global::RoxyApi.Models.TarotReportRequest_spread>("spread", Spread);
             writer.WriteAdditionalData(AdditionalData);

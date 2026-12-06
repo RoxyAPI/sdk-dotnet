@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Human-readable Kalsarpa dosha analysis with Rahu-Ketu axis details</summary>
+        /// <summary>The Kalsarpa reading: when present, the type and the Rahu and Ketu houses named once, then the axis read for this birth; when absent, the planets outside the arc named</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -40,7 +40,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis</summary>
         public bool? Present { get; set; }
-        /// <summary>Traditional Vedic remedies for Kalsarpa dosha including puja, mantras, and spiritual practices</summary>
+        /// <summary>Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Remedies { get; set; }

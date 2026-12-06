@@ -15,7 +15,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Impact on professional growth and career progress</summary>
+        /// <summary>Work that suits the axis of this Kalsarpa type, read from the house of Rahu</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Career { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Models
 #else
         public string Career { get; set; }
 #endif
-        /// <summary>When Kalsarpa effects are most active in Vimshottari dasha</summary>
+        /// <summary>When tradition reads the pattern as most active in the Vimshottari dasha sequence</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Duration { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Models
 #else
         public string Duration { get; set; }
 #endif
-        /// <summary>Classical counsel on routine and care</summary>
+        /// <summary>What tradition advises attending to: routine, rest and pace</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Health { get; set; }
@@ -39,7 +39,7 @@ namespace RoxyApi.Models
 #else
         public string Health { get; set; }
 #endif
-        /// <summary>Psychological and emotional effects</summary>
+        /// <summary>The inner life of this axis</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mindset { get; set; }
@@ -47,7 +47,7 @@ namespace RoxyApi.Models
 #else
         public string Mindset { get; set; }
 #endif
-        /// <summary>Potential spiritual and personal growth benefits</summary>
+        /// <summary>The strength tradition credits to this Kalsarpa type</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Positive { get; set; }
@@ -55,7 +55,7 @@ namespace RoxyApi.Models
 #else
         public string Positive { get; set; }
 #endif
-        /// <summary>Impact on family bonds and personal relationships</summary>
+        /// <summary>How the axis of this Kalsarpa type shows in close bonds</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Relationships { get; set; }

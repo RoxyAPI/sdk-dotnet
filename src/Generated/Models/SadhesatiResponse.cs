@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Human-readable Sadhesati analysis with current Saturn transit phase relative to natal Moon</summary>
+        /// <summary>The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -40,7 +40,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon</summary>
         public bool? Present { get; set; }
-        /// <summary>Traditional Vedic remedies for Shani Sade Sati including Shani mantras, donations, and worship</summary>
+        /// <summary>Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Remedies { get; set; }

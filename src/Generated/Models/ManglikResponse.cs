@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Human-readable Manglik dosha analysis with Mars house placement</summary>
+        /// <summary>The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }
@@ -48,7 +48,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Whether Manglik dosha (Kuja dosha) is present based on Mars placement from Lagna</summary>
         public bool? Present { get; set; }
-        /// <summary>Traditional Vedic remedies for Manglik dosha mitigation based on severity level</summary>
+        /// <summary>Practices tradition names for Manglik dosha, one sentence each: 4 for Mild, 5 for Moderate and Severe</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Remedies { get; set; }

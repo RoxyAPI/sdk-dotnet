@@ -18,7 +18,7 @@ namespace RoxyApi.Models
         public double? Degree { get; set; }
         /// <summary>Absolute tropical ecliptic longitude after directing, in degrees (0 to 360). Equals the natal longitude plus the solar arc, normalized to a full circle.</summary>
         public double? DirectedLongitude { get; set; }
-        /// <summary>Plain language meaning of this directed point, suitable for chart reports and AI agents. Localized to the requested language.</summary>
+        /// <summary>Reading of this directed point in its sign for the target date, in the requested language, and the natal point it meets when it forms one of the contacts the summary names.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

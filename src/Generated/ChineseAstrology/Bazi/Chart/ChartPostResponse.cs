@@ -62,7 +62,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.Chart
 #else
         public List<global::RoxyApi.ChineseAstrology.Bazi.Chart.ChartPostResponse_pillars> Pillars { get; set; }
 #endif
-        /// <summary>One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.</summary>
+        /// <summary>The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

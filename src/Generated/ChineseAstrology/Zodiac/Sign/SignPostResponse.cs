@@ -54,7 +54,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Sign
 #else
         public string ElementLocalized { get; set; }
 #endif
-        /// <summary>Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.</summary>
+        /// <summary>The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }
