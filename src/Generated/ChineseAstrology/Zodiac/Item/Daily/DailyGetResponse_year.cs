@@ -31,7 +31,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
 #else
         public string AnimalLocalized { get; set; }
 #endif
-        /// <summary>One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.</summary>
+        /// <summary>One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }

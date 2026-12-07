@@ -90,7 +90,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.DayMaster
 #else
         public string SeasonalStateMeaning { get; set; }
 #endif
-        /// <summary>One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.</summary>
+        /// <summary>The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

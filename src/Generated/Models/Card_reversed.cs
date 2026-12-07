@@ -23,7 +23,7 @@ namespace RoxyApi.Models
 #else
         public string Career { get; set; }
 #endif
-        /// <summary>Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.</summary>
+        /// <summary>Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }

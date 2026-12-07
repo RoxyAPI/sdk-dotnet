@@ -72,7 +72,7 @@ namespace RoxyApi.Models
 #else
         public string Love { get; set; }
 #endif
-        /// <summary>Full interpretation of this card in its current orientation, providing detailed divination guidance.</summary>
+        /// <summary>Full interpretation of this card in its current orientation, providing detailed divination guidance. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Meaning { get; set; }

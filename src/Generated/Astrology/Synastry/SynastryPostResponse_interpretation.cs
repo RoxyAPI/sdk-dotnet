@@ -15,7 +15,7 @@ namespace RoxyApi.Astrology.Synastry
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.</summary>
+        /// <summary>A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Detailed { get; set; }

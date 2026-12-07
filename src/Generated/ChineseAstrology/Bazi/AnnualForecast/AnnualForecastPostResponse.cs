@@ -72,7 +72,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.AnnualForecast
 #else
         public List<global::RoxyApi.ChineseAstrology.Bazi.AnnualForecast.AnnualForecastPostResponse_interactions> Interactions { get; set; }
 #endif
-        /// <summary>One-paragraph reading of what the year asks of this chart.</summary>
+        /// <summary>The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }
@@ -90,7 +90,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.AnnualForecast
 #endif
         /// <summary>Echo of the year requested, which the annual pillar below was resolved for.</summary>
         public double? Year { get; set; }
-        /// <summary>How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.</summary>
+        /// <summary>How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? YearBranchRelation { get; set; }

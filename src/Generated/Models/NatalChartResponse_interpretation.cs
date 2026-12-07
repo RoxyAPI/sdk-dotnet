@@ -47,7 +47,7 @@ namespace RoxyApi.Models
 #else
         public string Love { get; set; }
 #endif
-        /// <summary>Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression.</summary>
+        /// <summary>Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Opening { get; set; }

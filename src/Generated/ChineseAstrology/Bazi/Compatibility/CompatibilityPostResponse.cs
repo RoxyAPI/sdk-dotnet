@@ -52,7 +52,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.Compatibility
 #endif
         /// <summary>Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.</summary>
         public double? Score { get; set; }
-        /// <summary>One-paragraph reading of the balance between binding and breaking interactions.</summary>
+        /// <summary>The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

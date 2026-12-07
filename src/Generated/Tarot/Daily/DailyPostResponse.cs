@@ -23,7 +23,7 @@ namespace RoxyApi.Tarot.Daily
 #else
         public global::RoxyApi.Models.DrawnCard Card { get; set; }
 #endif
-        /// <summary>Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.</summary>
+        /// <summary>The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DailyMessage { get; set; }

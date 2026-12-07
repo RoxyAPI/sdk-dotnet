@@ -15,7 +15,7 @@ namespace RoxyApi.VedicAstrology.Dasha.Current
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.</summary>
+        /// <summary>Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Detailed { get; set; }

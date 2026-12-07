@@ -14,7 +14,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Compatibility.Item.Item
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The one thing worth doing differently, specific to this relation rather than generic relationship guidance.</summary>
+        /// <summary>One invitation for the pair, specific to the branch relation rather than generic relationship guidance.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Advice { get; set; }
@@ -104,7 +104,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Compatibility.Item.Item
 #else
         public List<string> Strengths { get; set; }
 #endif
-        /// <summary>Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.</summary>
+        /// <summary>The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

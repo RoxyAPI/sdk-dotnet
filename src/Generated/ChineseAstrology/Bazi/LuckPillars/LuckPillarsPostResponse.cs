@@ -84,7 +84,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.LuckPillars
         public double? StartAge { get; set; }
         /// <summary>Additional months past startAge, 0 to 11, from the remainder of the same count at one day to four months, rounded once to the nearest month. Calculators that round the whole count to the nearest year will differ from this by up to six months.</summary>
         public double? StartAgeMonths { get; set; }
-        /// <summary>One-paragraph reading of the sequence direction and its start.</summary>
+        /// <summary>The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

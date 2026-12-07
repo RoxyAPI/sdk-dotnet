@@ -14,7 +14,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.</summary>
+        /// <summary>One invitation for the day, drawn from the branch relation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Advice { get; set; }
@@ -32,7 +32,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
 #endif
         /// <summary>True when the year animal is the same as the requested sign, the return of your own branch that comes round every twelve years. The tradition treats a Ben Ming Nian as a year to be deliberate in rather than one to fear, because the sign own qualities run at full strength and that cuts both ways.</summary>
         public bool? BenMingNian { get; set; }
-        /// <summary>Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.</summary>
+        /// <summary>Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Career { get; set; }
@@ -58,7 +58,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
 #endif
         /// <summary>Overall energy for this sign on this day, 1 to 10. Derived from the branch relation plus how the day phase treats the sign phase on the generating and controlling cycles, so a favourable relation in a draining phase lands lower than a favourable relation in a supporting one. Built for content widgets and visual indicators.</summary>
         public double? EnergyRating { get; set; }
-        /// <summary>Relationship guidance for the day, specific to the branch relation.</summary>
+        /// <summary>Closeness on a day of this branch relation, written for any reader: no partner assumed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Love { get; set; }
@@ -66,7 +66,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
 #else
         public string Love { get; set; }
 #endif
-        /// <summary>What the day does to this sign, from the branch relation and the phase of the day stem.</summary>
+        /// <summary>The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Overview { get; set; }

@@ -31,7 +31,7 @@ namespace RoxyApi.ChineseAstrology.Zodiac.Item.Daily
 #else
         public string Branch { get; set; }
 #endif
-        /// <summary>Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.</summary>
+        /// <summary>Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Element { get; set; }

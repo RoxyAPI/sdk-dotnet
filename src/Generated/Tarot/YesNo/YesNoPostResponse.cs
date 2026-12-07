@@ -32,7 +32,7 @@ namespace RoxyApi.Tarot.YesNo
 #else
         public global::RoxyApi.Tarot.YesNo.YesNoPostResponse_card Card { get; set; }
 #endif
-        /// <summary>Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.</summary>
+        /// <summary>Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

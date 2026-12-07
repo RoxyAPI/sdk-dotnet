@@ -24,7 +24,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.DayMaster
 #endif
         /// <summary>Points this factor contributed to the composite score, positive for support and negative for drain. The three contributions sum to score, so a caller who weights the factors differently can rebuild its own total from the same findings.</summary>
         public double? Contribution { get; set; }
-        /// <summary>What the factor actually found in this chart, in one clause.</summary>
+        /// <summary>What the factor actually found in this chart, in one clause, with the element names in the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Detail { get; set; }
@@ -47,6 +47,14 @@ namespace RoxyApi.ChineseAstrology.Bazi.DayMaster
 #nullable restore
 #else
         public string Name { get; set; }
+#endif
+        /// <summary>Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? NameLocalized { get; set; }
+#nullable restore
+#else
+        public string NameLocalized { get; set; }
 #endif
         /// <summary>Tone-marked pinyin for the factor. Identical under every lang.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -86,6 +94,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.DayMaster
                 { "detail", n => { Detail = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "nameLocalized", n => { NameLocalized = n.GetStringValue(); } },
                 { "pinyin", n => { Pinyin = n.GetStringValue(); } },
             };
         }
@@ -101,6 +110,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.DayMaster
             writer.WriteStringValue("detail", Detail);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("nameLocalized", NameLocalized);
             writer.WriteStringValue("pinyin", Pinyin);
             writer.WriteAdditionalData(AdditionalData);
         }
