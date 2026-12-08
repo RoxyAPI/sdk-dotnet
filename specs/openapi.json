@@ -53629,7 +53629,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design connection chart - Two-person composite bodygraph compatibility",
-        "description": "Calculate a Human Design connection chart by overlaying two bodygraphs. For each of the 36 channels the dynamic between the two people is classified as electromagnetic, dominance, compromise, or companionship, the four mechanics of how two designs meet. Returns every active gate for each person, including hanging gates, the nine centers as defined or open in the combined bodygraph with which person defines each, the combined definition, and a count of each dynamic. Built for relationship, dating, and coaching tools.",
+        "description": "Calculate a Human Design connection chart by overlaying two bodygraphs. For each of the 36 channels the dynamic between the two people is classified as electromagnetic, dominance, compromise, or companionship, the four mechanics of how two designs meet. Returns every active gate for each person, including hanging gates, the nine centers as defined or open in the combined bodygraph with which person defines each, the combined definition, a count of each dynamic, and a second-person reading of the pair. Built for relationship, dating, and coaching tools.",
         "security": [
           {
             "apiKey": []
@@ -53664,6 +53664,18 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "personA": {
+                  "date": "1990-07-15",
+                  "time": "13:00:00",
+                  "timezone": "America/New_York"
+                },
+                "personB": {
+                  "date": "1992-03-20",
+                  "time": "09:15:00",
+                  "timezone": "America/Los_Angeles"
+                }
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -53810,6 +53822,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Being together may switch something on that neither of you feels alone, and Preservation (care for others joined to guarding the values that matter, 27-50) is where that charge lives. Combined, your charts hold seven defined centers, parts that run steadily whoever is around, falling into two separate halves. Two centers stay open in the composite, the Ajna and Head, places that borrow from the surroundings instead of keeping one setting, and the work of this bond tends to gather there, misreadings and depth alike.",
+                          "description": "The pair in three sentences: how the bond may feel, tied to its lead channel; the centers you define together and the shape they make; then the openness you share."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Their fluid sense of self tends to orient by your steady G Center, anchored in The Alpha, a sheltering influence that stays kind when you never ask them to settle as you have. They are open as well where you define your Throat, and what you carry there reaches them as a constant signal. Their Sacral hums with drive through Concentration, a supply you can borrow in short stretches and return before you are worn out. You stay open too where they define their Heart, so what they carry there lands with you as well. Something new switches on in the Spleen, defined by neither of you singly and by both together, a clarity to treat as shared rather than as either person owning it. You both define the Solar Plexus and Root on your own, a common footing where two fixed ways can meet as two certainties, easiest when neither expects the other to match. Two flexible minds meet in the open Ajna, which suits brainstorming more than settling arguments.\n\nYour half and their half of Preservation and Transformation (ambition checked by a sense for what lasts, 32-54) close only when you meet, a pairing named electromagnetic, a charge new to you both and easy to confuse with needing each other. Inside Preservation, your gate 27 adds care that lets people and projects thrive, and their gate 50 answers with guardianship of the values that keep a community safe. In The Alpha (leadership granted to a clear sense of direction, 7-31) and Recognition (a longing for new experience that pictures it ahead, 41-30) your wiring is complete and theirs stops halfway, so this is compromise: they may feel their angle drowned out, and saying so plainly keeps it from souring. Your half of Concentration (9-52) and Community (37-40) meets their complete wiring, an arrangement known as compromise, and your angle can go unheard unless you put it into words. Nothing in Preservation overrides how either of you is built to choose, which this system calls authority, the decision-making each design carries. A small, good thing may be waiting in the channel of Preservation, ready whenever you both are.",
+                          "description": "The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "personAGates": {
                       "type": "array",
                       "items": {
@@ -54024,6 +54056,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "totalChannels",
                     "channels",
                     "centers",
@@ -54102,7 +54135,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design Penta - Small-group BG5 operating system for three to five people",
-        "description": "Calculate the Human Design Penta (BG5, Base Group 5) for a small group of three to five people. The Penta is a trans-auric form built from a fixed set of six channels running only between the Sacral, the G Center, and the Throat. It reports which of the twelve Penta gates are filled and by whom, which of the six channels are defined Strengths, the upper leadership channels versus the lower generative channels, the 2/14 material core, and the functional gaps where no member supplies a role. Built for team, family, and group analysis tools. Below three people no Penta forms and above five a second Penta emerges, so the group size must be three to five.",
+        "description": "Calculate the Human Design Penta (BG5, Base Group 5) for a small group of three to five people. The Penta is a trans-auric form built from a fixed set of six channels running only between the Sacral, the G Center, and the Throat. It reports which of the twelve Penta gates are filled and by whom, which of the six channels are defined Strengths, the upper leadership channels versus the lower generative channels, the 2/14 material core, the functional gaps where no member supplies a role, and a second-person reading of the group. Built for team, family, and group analysis tools. Below three people no Penta forms and above five a second Penta emerges, so the group size must be three to five.",
         "security": [
           {
             "apiKey": []
@@ -54137,6 +54170,25 @@
         "requestBody": {
           "content": {
             "application/json": {
+              "example": {
+                "members": [
+                  {
+                    "date": "1990-07-15",
+                    "time": "13:00:00",
+                    "timezone": "America/New_York"
+                  },
+                  {
+                    "date": "1992-03-20",
+                    "time": "09:15:00",
+                    "timezone": "America/Los_Angeles"
+                  },
+                  {
+                    "date": "1985-11-02",
+                    "time": "18:40:00",
+                    "timezone": "Europe/London"
+                  }
+                ]
+              },
               "schema": {
                 "type": "object",
                 "properties": {
@@ -54224,6 +54276,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Purpose and fuel sit together at the center of the three of you, because The Beat (a felt direction backed by deep reserves of drive, 2-14), the Penta core, is complete and sits with two of you. Two rows held in balance describe the three of you, a Penta, the shared field of people who spend real time together, with four channels complete. Part of Inspiration sits in your charts, and there you also find one more channel open.",
+                          "description": "The group in two or three sentences: how it may feel together, tied to its lead Penta channel; how many of the six channels it completes and on which side; then the channels with a gap."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Purpose and fuel sit together in The Beat, held in full by one of you and in part by one more of you, the part of the Penta everything else leans on. A shared feel for where the group is headed tends to form around The Alpha (leadership granted to a clear sense of direction, 7-31), complete in one of you, with a gate in two more of you as well, giving everyone a frame to move within. More complete channels give your group shared memory from The Prodigal and a common pace from Rhythm besides.\n\nCreations take shape in Inspiration (creative work held up as an example that frees others, 1-8) through gate 1, held by two of you, yet gate 8 is missing, so carrying them out into view may wait for whoever brings that role. Your group reaches into Discovery as far as gate 46, held by two of you. Leaving space for the channel of Inspiration at your next gathering may tell the three of you more than any plan.",
+                          "description": "The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "memberCount": {
                       "type": "number",
                       "example": 4,
@@ -54401,6 +54473,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "memberCount",
                     "channels",
                     "gates",
@@ -54478,7 +54551,7 @@
           "Human Design"
         ],
         "summary": "Generate Human Design transit overlay - Current planetary activations on a natal bodygraph",
-        "description": "Overlay the current or any given planetary positions on a natal Human Design bodygraph to see which channels the transit temporarily completes. Returns the 13 transiting body activations with gate and line, the channels the transit completes beyond the natal definition split into personal channels where the transit supplies the partner gate of a natal gate and educational channels where the transit supplies both gates, the natally open centers those channels temporarily define, and a short factual summary. A transit is a single moment, so there is no Design side. When date and time are omitted the overlay is computed for now in UTC. Built for daily Human Design apps, transit widgets, and notification tools.",
+        "description": "Overlay the current or any given planetary positions on a natal Human Design bodygraph to see which channels the transit temporarily completes. Returns the 13 transiting body activations with gate and line, the channels the transit completes beyond the natal definition split into personal channels where the transit supplies the partner gate of a natal gate and educational channels where the transit supplies both gates, the natally open centers those channels temporarily define, a short factual summary, and a second-person reading of the transit for this chart. A transit is a single moment, so there is no Design side. When date and time are omitted the overlay is computed for now in UTC. Built for daily Human Design apps, transit widgets, and notification tools.",
         "security": [
           {
             "apiKey": []
@@ -54607,6 +54680,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "A pull toward opinions laid out with the details that back them may color the days until August 22, with Neptune completing Acceptance (17-62) for you. Behind it all, the Sun sits in gate 20, The Now, the backdrop everyone shares. Some of the loan is yours alone, to your open Ajna, an area that stays receptive and changeable; the rest, to your open Sacral, is weather the whole world shares.",
+                          "description": "The transit in a few sentences: how it may feel, tied to the longest channel it completes for you; the Sun gate, as the backdrop everyone shares or as part of your own chart; then what the sky does to your chart: the open centers it lends definition to, a channel it completes, or the quiet when nothing completes."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Where Neptune crosses gate 17, it meets your gate 62 and closes Acceptance, a connection that holds until August 22. The sky delivers clear opinions shaped from many possibilities, and in you it finds clear terms that carry understanding across. No gate of yours takes part in Charisma (a thought turned straight into action, 20-34), collective weather that moves through everyone rather than speaking to you.\n\nWhile the loan from Charisma lasts, your Sacral hums with drive that is not yours, a pace worth enjoying that belongs to the sky. Opinions may harden in your Ajna while the wiring of Acceptance holds them in place, borrowed sureness that tends to soften again when the transit passes. However sure your Sacral feels for now, the transit decides nothing; that stays with your authority, the inner way a design is built to decide. A passing sky can still leave something good behind, and the channel of Acceptance may be where you find it.",
+                          "description": "The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "date": {
                       "type": "string",
                       "example": "2026-05-23",
@@ -54824,6 +54917,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "time",
                     "timezone",
@@ -56688,7 +56782,7 @@
           "Human Design"
         ],
         "summary": "Calculate Human Design Variables - The four arrows and Color, Tone, Base substructure",
-        "description": "Calculate the four Human Design Variable arrows for a birth moment: Determination and Environment on the design side, Perspective and Motivation on the personality side. Each arrow returns its Color, Tone, and Base numbers from the hexagram-line substructure, the left or right direction set by the Tone, and the sourced Color and direction labels. This is the advanced Rave Variables and Primary Health System layer beneath Type, Strategy, Authority, and Profile. Color, Tone, and Base shift with tiny differences in birth time, so each arrow carries a confidence flag that turns false near a Color or Tone boundary, and a precise birth time is essential. Built for Human Design apps offering PHS, diet, environment, and Rave Psychology readings.",
+        "description": "Calculate the four Human Design Variable arrows for a birth moment: Determination and Environment on the design side, Perspective and Motivation on the personality side. Each arrow returns its Color, Tone, and Base numbers from the hexagram-line substructure, the left or right direction set by the Tone, and the sourced Color and direction labels. This is the advanced Rave Variables and Primary Health System layer beneath Type, Strategy, Authority, and Profile. Color, Tone, and Base shift with tiny differences in birth time, so each arrow carries a confidence flag that turns false near a Color or Tone boundary, and a precise birth time is essential. Leads with an interpretation that reads the four arrows as one person, in second person. Built for Human Design apps offering Primary Health System, environment, and Rave Psychology readings.",
         "security": [
           {
             "apiKey": []
@@ -56796,6 +56890,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Your days hold both drive and flow, drive on what you notice first and why your mind engages and flow on how you absorb what comes and the surroundings that steady you, with the Variables in your chart, four small arrows for the fine print of how you work, split between them. Along with an unforced coolness and shelter with a view outward on your body side, which the system describes, your mind brings a careful single estimate and longing with a clear direction.",
+                          "description": "The four arrows in two or three sentences: how they lean together, strategic or receptive; what the body side and the mind side do; and, when an arrow sits on a boundary, which one a birth time minutes off could change."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "In your chart, what you take in rests with your Determination, colored Thirst; coolness that arrives unforced goes with you in this system, and Passive names that ease. Most likely Touch is how you know things first, with Feeling on the far side of the line.\n\nYou meet where you settle through your Environment, which carries Caves, and tucked into shelter and looking out, you are said to settle and think clearly, under the label Observer.\n\nProbability, on your Perspective, speaks to the way your attention works: your focus narrows to the most probable path and follows it closely, the Focused way of seeing.\n\nColored Desire, your Motivation answers for the reason your mind moves; a want moves you, and you aim straight for it, owning the pull without apology, a purposeful wanting labeled Strategic.\n\nProbability and Desire work as a pair in you, so what catches your eye usually turns into what you take up. When you think of your easiest days, is the Thirst the system names somewhere in them?",
+                          "description": "The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                    },
                     "arrows": {
                       "type": "array",
                       "items": {
@@ -56809,7 +56923,7 @@
                           "name": {
                             "type": "string",
                             "example": "Determination",
-                            "description": "Arrow name. Determination is the top-left arrow governing the Primary Health System and digestion, Environment the bottom-left arrow, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees."
+                            "description": "Arrow name. Determination is the top-left arrow, how the system reads the way a person takes things in, Environment the bottom-left arrow, the setting it pictures, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees."
                           },
                           "nameLocalized": {
                             "type": "string",
@@ -56823,7 +56937,7 @@
                           },
                           "layerLocalized": {
                             "type": "string",
-                            "example": "Sistema de Salud Primario",
+                            "example": "Sistema de Salud Primaria",
                             "description": "Layer name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "position": {
@@ -56863,77 +56977,77 @@
                           },
                           "color": {
                             "type": "number",
-                            "example": 4,
+                            "example": 3,
                             "description": "Color number from 1 to 6, the substructure level one octave finer than the line. Color selects the arrow theme, for example the determination family or the motivation."
                           },
                           "tone": {
                             "type": "number",
-                            "example": 1,
+                            "example": 6,
                             "description": "Tone number from 1 to 6, the substructure level beneath Color. Tone sets the arrow direction: tones 1 to 3 face left, tones 4 to 6 face right."
                           },
                           "base": {
                             "type": "number",
-                            "example": 4,
+                            "example": 1,
                             "description": "Base number from 1 to 5, the finest published subdivision of the wheel. Returned for completeness but treated as informational, since it is finer than most birth times can resolve."
                           },
                           "direction": {
                             "type": "string",
-                            "example": "left",
+                            "example": "right",
                             "description": "Arrow direction derived from the Tone. left for tones 1 to 3, right for tones 4 to 6."
                           },
                           "colorLabel": {
                             "type": "string",
-                            "example": "Touch",
+                            "example": "Thirst",
                             "description": "Name of the Color theme for this arrow, for example a determination family such as Touch, an environment such as Mountains, a perspective such as Personal, or a motivation such as Hope. Always English, whatever the lang parameter says. Use colorLabelLocalized for anything a reader sees."
                           },
                           "colorLabelLocalized": {
                             "type": "string",
-                            "example": "Tacto",
+                            "example": "Sed",
                             "description": "Color theme name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "directionLabel": {
                             "type": "string",
-                            "example": "Active",
+                            "example": "Passive",
                             "description": "Keynote of the arrow direction for this arrow, for example Active or Passive for Determination, Focused or Peripheral for Perspective. Always English, whatever the lang parameter says. Use directionLabelLocalized for anything a reader sees."
                           },
                           "directionLabelLocalized": {
                             "type": "string",
-                            "example": "Activo",
+                            "example": "Pasivo",
                             "description": "Arrow direction keynote in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "description": {
                             "type": "string",
-                            "example": "The top left arrow, fed by the design Sun and Earth. It describes how the body is built to take in and break down nourishment, sensation, and information, and it sets the cognitive potential that rests on that intake.",
+                            "example": "Your top left arrow, fed by your design Sun and Earth. In Human Design it describes how you are built to take things in: nourishment first, as the system tells it, and by extension information and experience.",
                             "description": "What this arrow is and what it governs."
                           },
                           "layerDescription": {
                             "type": "string",
-                            "example": "The body-side half of Variable, covering the Determination and Environment arrows. It addresses the form: the conditions under which the vehicle digests nourishment, and the place in which it meets least resistance.",
+                            "example": "The body side of your Variables, your Determination and Environment arrows. The system reads here the conditions under which you take things in and the setting in which you settle, offered as an experiment rather than a prescription.",
                             "description": "What the layer this arrow belongs to governs, the body side or the mind side."
                           },
                           "colorMeaning": {
                             "type": "string",
-                            "example": "Touch. Intake governed by contact and physical circumstance. What the body handles, and the state of the space it eats in, decide whether nourishment is absorbed or refused.",
+                            "example": "Thirst. The system reads your intake as tuned by temperature: whether things reach you warm or cool is said to matter to how well you take them in.",
                             "description": "Meaning of the Color for THIS arrow. The same Color number means something different under Determination than under Motivation, so this is the reading of colorLabel in context, not a generic gloss."
                           },
                           "toneMeaning": {
                             "type": "string",
-                            "example": "Security. The tonal architecture rests on a baseline of safety. What is sound, familiar, and survivable registers first, and everything built above it stands on that footing.",
+                            "example": "Acceptance. Your tone weighs whether a thing is right for you and takes it as it is.",
                             "description": "Meaning of the Tone. The six Tones are shared across all four arrows: the arrow does not change the Tone, it changes what the Tone qualifies."
                           },
                           "directionMeaning": {
                             "type": "string",
-                            "example": "Active. Intake is filtered on the way in. The body engages nourishment and information with focus and structure, and works best under specific, deliberate conditions rather than open-ended variety.",
+                            "example": "Passive. The system reads your intake as going best relaxed and open, several things taken in at once rather than one at a time.",
                             "description": "Meaning of the left or right direction for THIS arrow, the reading of directionLabel."
                           },
                           "baseName": {
                             "type": "string",
-                            "example": "Progressive",
+                            "example": "Reactive",
                             "description": "Name of the Base. Informational only: the Base is finer than any civil birth time can resolve. Always English, whatever the lang parameter says. Use baseNameLocalized for anything a reader sees."
                           },
                           "baseNameLocalized": {
                             "type": "string",
-                            "example": "Progresivo",
+                            "example": "Reactivo",
                             "description": "Base name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                           },
                           "cognition": {
@@ -56941,17 +57055,17 @@
                             "properties": {
                               "label": {
                                 "type": "string",
-                                "example": "Smell",
+                                "example": "Touch",
                                 "description": "Name of the Cognition, the strongest sense. One of six read off the Determination Tone: Smell, Taste, Outer Vision, Inner Vision, Feeling, Touch. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use labelLocalized for anything a reader sees."
                               },
                               "labelLocalized": {
                                 "type": "string",
-                                "example": "Olfato",
+                                "example": "Tacto",
                                 "description": "Cognition name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it."
                               },
                               "description": {
                                 "type": "string",
-                                "example": "Smell. Immediate, pre-verbal recognition through the nose. The body reads safety and suitability in an instant, and does best taking in one source at a time rather than a crowded field.",
+                                "example": "Touch. The system names touch as your strongest sense: you know a thing by handling it, through physical contact.",
                                 "description": "How this Cognition discriminates what is correct for the body, and the conditions that sharpen it. Renderable as the Cognition paragraph of a Variables or Primary Health System report."
                               }
                             },
@@ -56963,7 +57077,7 @@
                           },
                           "confident": {
                             "type": "boolean",
-                            "example": true,
+                            "example": false,
                             "description": "Whether this arrow is far enough from a Color or Tone boundary to be reliable. When false the activation sits on a knife edge where the Color label or the arrow direction could flip with a more precise birth time, and the arrow should not be presented as fact."
                           }
                         },
@@ -56992,12 +57106,12 @@
                     },
                     "confident": {
                       "type": "boolean",
-                      "example": true,
+                      "example": false,
                       "description": "True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain."
                     },
                     "confidenceMarginDeg": {
                       "type": "number",
-                      "example": 0.00274,
+                      "example": 0.002737909255830788,
                       "description": "Boundary margin in degrees of ecliptic longitude used for the per-arrow confidence flag, the solar arc over a few minutes of clock time. An activation within this distance of a Color or Tone boundary is flagged low-confidence."
                     },
                     "baseDescription": {
@@ -57007,6 +57121,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "arrows",
                     "confident",
                     "confidenceMarginDeg",

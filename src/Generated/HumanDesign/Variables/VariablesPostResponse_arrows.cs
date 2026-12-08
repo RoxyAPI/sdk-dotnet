@@ -148,7 +148,7 @@ namespace RoxyApi.HumanDesign.Variables
 #else
         public string LayerLocalized { get; set; }
 #endif
-        /// <summary>Arrow name. Determination is the top-left arrow governing the Primary Health System and digestion, Environment the bottom-left arrow, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.</summary>
+        /// <summary>Arrow name. Determination is the top-left arrow, how the system reads the way a person takes things in, Environment the bottom-left arrow, the setting it pictures, Perspective the bottom-right arrow also called View, and Motivation the top-right arrow. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get; set; }

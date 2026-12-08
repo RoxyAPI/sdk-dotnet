@@ -34,6 +34,14 @@ namespace RoxyApi.HumanDesign.Variables
         public double? ConfidenceMarginDeg { get; set; }
         /// <summary>True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain.</summary>
         public bool? Confident { get; set; }
+        /// <summary>A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::RoxyApi.HumanDesign.Variables.VariablesPostResponse"/> and sets the default values.
         /// </summary>
@@ -63,6 +71,7 @@ namespace RoxyApi.HumanDesign.Variables
                 { "baseDescription", n => { BaseDescription = n.GetStringValue(); } },
                 { "confidenceMarginDeg", n => { ConfidenceMarginDeg = n.GetDoubleValue(); } },
                 { "confident", n => { Confident = n.GetBoolValue(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation>(global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -76,6 +85,7 @@ namespace RoxyApi.HumanDesign.Variables
             writer.WriteStringValue("baseDescription", BaseDescription);
             writer.WriteDoubleValue("confidenceMarginDeg", ConfidenceMarginDeg);
             writer.WriteBoolValue("confident", Confident);
+            writer.WriteObjectValue<global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

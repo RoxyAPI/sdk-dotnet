@@ -30,6 +30,14 @@ namespace RoxyApi.HumanDesign.Penta
 #else
         public List<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_gates> Gates { get; set; }
 #endif
+        /// <summary>A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Number of people in the group, always between 3 and 5.</summary>
         public double? MemberCount { get; set; }
         /// <summary>Group-level rollup of the Penta channels and gates.</summary>
@@ -67,6 +75,7 @@ namespace RoxyApi.HumanDesign.Penta
             {
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_channels>(global::RoxyApi.HumanDesign.Penta.PentaPostResponse_channels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "gates", n => { Gates = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_gates>(global::RoxyApi.HumanDesign.Penta.PentaPostResponse_gates.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation>(global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "memberCount", n => { MemberCount = n.GetDoubleValue(); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_summary>(global::RoxyApi.HumanDesign.Penta.PentaPostResponse_summary.CreateFromDiscriminatorValue); } },
             };
@@ -80,6 +89,7 @@ namespace RoxyApi.HumanDesign.Penta
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_channels>("channels", Channels);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_gates>("gates", Gates);
+            writer.WriteObjectValue<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteDoubleValue("memberCount", MemberCount);
             writer.WriteObjectValue<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_summary>("summary", Summary);
             writer.WriteAdditionalData(AdditionalData);

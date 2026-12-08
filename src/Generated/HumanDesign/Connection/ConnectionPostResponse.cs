@@ -46,6 +46,14 @@ namespace RoxyApi.HumanDesign.Connection
 #else
         public string CombinedDefinitionLocalized { get; set; }
 #endif
+        /// <summary>A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>All unique active Human Design gate numbers for person A, in ascending order, including hanging gates that do not complete a channel. Use with personBGates to draw every activation on the combined bodygraph. Gate numbers are machine identifiers and do not change with lang.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -101,6 +109,7 @@ namespace RoxyApi.HumanDesign.Connection
                 { "channels", n => { Channels = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_channels>(global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_channels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "combinedDefinition", n => { CombinedDefinition = n.GetStringValue(); } },
                 { "combinedDefinitionLocalized", n => { CombinedDefinitionLocalized = n.GetStringValue(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation>(global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "personAGates", n => { PersonAGates = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "personBGates", n => { PersonBGates = n.GetCollectionOfPrimitiveValues<int?>()?.AsList(); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_summary>(global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_summary.CreateFromDiscriminatorValue); } },
@@ -118,6 +127,7 @@ namespace RoxyApi.HumanDesign.Connection
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_channels>("channels", Channels);
             writer.WriteStringValue("combinedDefinition", CombinedDefinition);
             writer.WriteStringValue("combinedDefinitionLocalized", CombinedDefinitionLocalized);
+            writer.WriteObjectValue<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteCollectionOfPrimitiveValues<int?>("personAGates", PersonAGates);
             writer.WriteCollectionOfPrimitiveValues<int?>("personBGates", PersonBGates);
             writer.WriteObjectValue<global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_summary>("summary", Summary);

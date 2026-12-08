@@ -38,6 +38,14 @@ namespace RoxyApi.HumanDesign.Transit
 #else
         public string Date { get; set; }
 #endif
+        /// <summary>A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Short factual summary of the overlay with channel and center counts only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -92,6 +100,7 @@ namespace RoxyApi.HumanDesign.Transit
                 { "activations", n => { Activations = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_activations>(global::RoxyApi.HumanDesign.Transit.TransitPostResponse_activations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "completedChannels", n => { CompletedChannels = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_completedChannels>(global::RoxyApi.HumanDesign.Transit.TransitPostResponse_completedChannels.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "date", n => { Date = n.GetStringValue(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation>(global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
                 { "temporaryCenters", n => { TemporaryCenters = n.GetCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_temporaryCenters>(global::RoxyApi.HumanDesign.Transit.TransitPostResponse_temporaryCenters.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "time", n => { Time = n.GetStringValue(); } },
@@ -108,6 +117,7 @@ namespace RoxyApi.HumanDesign.Transit
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_activations>("activations", Activations);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_completedChannels>("completedChannels", CompletedChannels);
             writer.WriteStringValue("date", Date);
+            writer.WriteObjectValue<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteStringValue("summary", Summary);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.HumanDesign.Transit.TransitPostResponse_temporaryCenters>("temporaryCenters", TemporaryCenters);
             writer.WriteStringValue("time", Time);
