@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Key personality traits and behavioral tendencies of natives born under this rashi.</summary>
+        /// <summary>What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Characteristics { get; set; }

@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.</summary>
+        /// <summary>What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Characteristics { get; set; }

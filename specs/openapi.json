@@ -7748,6 +7748,26 @@
       "DivisionalChartResponse": {
         "type": "object",
         "properties": {
+          "interpretation": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "example": "The Dasamsa narrows your birth chart down to career and the role you hold, and here its Lagna is Aquarius. Its lord, Saturn, withdraws to the eighth bhava of hidden depths, which turns the work you are known for inward, toward study, release and reflection.",
+                "description": "The division at a glance in two sentences: the life area this varga reads and the rashi on its Lagna (ascendant), then where the varga Lagna lord sits, by bhava."
+              },
+              "detailed": {
+                "type": "string",
+                "example": "You approach profession and reputation from a thoughtful distance, questioning how things are usually done. Right at the doorway of this area, the Lagna of your Dasamsa has company, as Jupiter adds faith and a generous first word.\n\nSaturn takes the grounded tone of Virgo into the role you play in public, relying on results more than promises. In the rashi of Mercury, a friendly ruler by nature, Saturn meets little resistance in your Dasamsa.\n\nFrom the eleventh bhava of networks and aims, the Sun, the karaka or significator of authority, adds to this area step by step through effort and contacts. Wherever dignity holds in your Dasamsa, this area gains backing: a dignity repeated from birth anchors Mars, and a Vargottama link ties Rahu and Ketu to birth. Mars gives you quick decisive action, so should a role ask more of you than you planned, answer with that.",
+                "description": "The varga read in three paragraphs: how the Lagna rashi meets this life area and each graha on the Lagna; the Lagna lord by the element of its rashi, where that rashi and its bhava pull apart, and its dignity and Vargottama standing in one line; the natural significator (karaka) of the division, or in D2 the Sun and Moon halves, then the other grahas exalted, in own rashi, debilitated or Vargottama here and a bhava holding three or more grahas, closed on the strongest of those facts. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+              }
+            },
+            "required": [
+              "summary",
+              "detailed"
+            ],
+            "description": "Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response."
+          },
           "division": {
             "type": "object",
             "properties": {
@@ -8052,6 +8072,7 @@
           }
         },
         "required": [
+          "interpretation",
           "division",
           "frame",
           "chart",
@@ -9088,7 +9109,7 @@
                 },
                 "deity": {
                   "type": "string",
-                  "example": "Pitris (Ancestors)",
+                  "example": "Pitris (ancestral spirits)",
                   "description": "Presiding deity of the nakshatra from Vedic mythology. Influences the spiritual quality and karmic themes of the planet placement."
                 },
                 "symbol": {
@@ -9098,8 +9119,8 @@
                 },
                 "characteristics": {
                   "type": "string",
-                  "example": "Magha natives are proud, authoritative, and deeply connected to their heritage. They often find themselves in leadership roles.",
-                  "description": "Personality traits and behavioral tendencies when a planet occupies this nakshatra. Used for character analysis and prediction."
+                  "example": "Magha, the bountiful, is the star of the Pitris, the ancestral spirits, and its symbol is the royal throne. It is traditionally said to signify dignity, lineage and an authority rooted in what came before, and muhurta texts class it among the fierce stars.",
+                  "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed). The same catalogue text for any graha in this nakshatra."
                 }
               },
               "required": [
@@ -9124,16 +9145,16 @@
                 },
                 "energy": {
                   "type": "string",
-                  "example": "Masculine, Fire",
-                  "description": "Elemental and gender classification of the rashi (Masculine/Feminine, Fire/Earth/Air/Water)."
+                  "example": "Aditya Indra",
+                  "description": "Aditya (solar deity) governing this rashi in Vedic tradition."
                 },
                 "characteristics": {
                   "type": "string",
-                  "example": "Intellectual, able to show restraint, comfortable with power, indulge in political games, manipulative",
-                  "description": "Key personality traits and behavioral tendencies of this zodiac sign in Vedic astrology."
+                  "example": "Simha, the Lion, is a fixed fire sign ruled by the Sun and named a royal sign in classical texts. Jyotish reads it as the sign of dignity, authority, generosity and the will to lead.",
+                  "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts. The same catalogue text for any graha in this rashi."
                 }
               },
-              "description": "Vedic zodiac sign (rashi) details including Sanskrit name, symbol, elemental energy, and personality characteristics. Present when interpretation data is available."
+              "description": "Vedic zodiac sign (rashi) details including Sanskrit name, symbol, governing Aditya, and traditional significations. Present when interpretation data is available."
             },
             "isRetrograde": {
               "type": "boolean",
@@ -9189,7 +9210,7 @@
               "lord": "Sun",
               "deity": "Agni (fire god)",
               "symbol": "Razor or Blade",
-              "characteristics": "Krittika natives are known for their sharp intellect, courage, and independent nature. They possess a fiery determination and often stand out as leaders in their field."
+              "characteristics": "Krittika is the old name of the Pleiades, presided over by Agni, the fire god, and marked by a razor or blade. Classical texts link it with sharp discernment, plain speech and cutting away what is not essential, and muhurta texts rank it as mixed, both soft and sharp."
             },
             "isRetrograde": false,
             "house": 9,
@@ -9200,7 +9221,7 @@
               "vedicName": "Vrishabha",
               "symbol": "Bull",
               "energy": "Aryaman Aditya",
-              "characteristics": "Value family, traditions, distinguished in nature"
+              "characteristics": "Vrishabha, the Bull, is a fixed earth sign ruled by Venus. Jyotish reads it as the sign of steadiness, endurance, comfort and lasting value, slow to change and patient in building."
             }
           },
           "description": "Everything computed for one graha: its rashi, degree in rashi and sidereal longitude, the nakshatra and pada it falls in, its Whole Sign house from the Lagna, retrogression, combustion where the question applies, and the Baladi avastha. Lagna carries the same shape as a planet."
@@ -9223,7 +9244,7 @@
               "lord": "Sun",
               "deity": "Agni (fire god)",
               "symbol": "Razor or Blade",
-              "characteristics": "Krittika natives are known for their sharp intellect, courage, and independent nature. They possess a fiery determination and often stand out as leaders in their field."
+              "characteristics": "Krittika is the old name of the Pleiades, presided over by Agni, the fire god, and marked by a razor or blade. Classical texts link it with sharp discernment, plain speech and cutting away what is not essential, and muhurta texts rank it as mixed, both soft and sharp."
             },
             "isRetrograde": false,
             "house": 9,
@@ -9234,7 +9255,7 @@
               "vedicName": "Vrishabha",
               "symbol": "Bull",
               "energy": "Aryaman Aditya",
-              "characteristics": "Value family, traditions, distinguished in nature"
+              "characteristics": "Vrishabha, the Bull, is a fixed earth sign ruled by Venus. Jyotish reads it as the sign of steadiness, endurance, comfort and lasting value, slow to change and patient in building."
             }
           }
         },
@@ -14122,8 +14143,8 @@
             },
             "characteristics": {
               "type": "string",
-              "example": "Creative, idealistic in nature, headstrong, good leader",
-              "description": "Key personality traits and behavioral tendencies of natives born under this rashi."
+              "example": "Mesha, the Ram, is a movable fire sign ruled by Mars. Classical texts tie it to courage, and Jyotish reads it as the sign of initiative, directness and the first push of any cycle.",
+              "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts."
             }
           },
           "required": [
@@ -14172,8 +14193,8 @@
           },
           "characteristics": {
             "type": "string",
-            "example": "Creative, idealistic in nature, headstrong, good leader",
-            "description": "Key personality traits and behavioral tendencies of natives born under this rashi."
+            "example": "Mesha, the Ram, is a movable fire sign ruled by Mars. Classical texts tie it to courage, and Jyotish reads it as the sign of initiative, directness and the first push of any cycle.",
+            "description": "What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts."
           }
         },
         "required": [
@@ -14223,31 +14244,31 @@
             },
             "symbol": {
               "type": "string",
-              "example": "Horse\u0027s Head",
+              "example": "Horse Head",
               "description": "Traditional symbol representing this nakshatra. Reflects its core nature and energy."
             },
             "characteristics": {
               "type": "string",
-              "example": "Energetic, pioneering, natural problem-solvers.",
-              "description": "Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra."
+              "example": "Ashwini belongs to the Ashwini Kumaras, the horse-headed twin gods, and its symbol is the head of a horse. Tradition reads it as the star of swift starts, quick skill and ready help, and muhurta texts count it among the light stars.",
+              "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed)."
             },
             "remedies": {
               "type": "object",
               "properties": {
                 "mantras": {
                   "type": "string",
-                  "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
-                  "description": "Recommended mantras for this nakshatra to enhance positive qualities."
+                  "example": "Its mantras are traditionally addressed to its presiding deity: Ashwini Kumaras.",
+                  "description": "The presiding deity to whom tradition addresses the mantras of this nakshatra."
                 },
                 "gemstones": {
                   "type": "string",
-                  "example": "Cat\u0027s eye or garnet to harness Ketu\u0027s energy.",
-                  "description": "Recommended gemstones aligned with the ruling planet of this nakshatra."
+                  "example": "The gem traditionally tied to its lord, Ketu, is chrysoberyl cat eye.",
+                  "description": "The navaratna gem of the graha that rules this nakshatra."
                 },
                 "rituals": {
                   "type": "string",
-                  "example": "Early morning meditation and engaging in acts of charity.",
-                  "description": "Spiritual practices and daily rituals beneficial for natives of this nakshatra."
+                  "example": "On days when the Moon is in this star, muhurta texts favor learning, the arts, crafts and adornment.",
+                  "description": "What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class."
                 }
               },
               "required": [
@@ -14306,31 +14327,31 @@
           },
           "symbol": {
             "type": "string",
-            "example": "Horse\u0027s Head",
+            "example": "Horse Head",
             "description": "Traditional symbol representing this nakshatra. Reflects its core nature and energy."
           },
           "characteristics": {
             "type": "string",
-            "example": "Energetic, pioneering, natural problem-solvers.",
-            "description": "Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra."
+            "example": "Ashwini belongs to the Ashwini Kumaras, the horse-headed twin gods, and its symbol is the head of a horse. Tradition reads it as the star of swift starts, quick skill and ready help, and muhurta texts count it among the light stars.",
+            "description": "What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed)."
           },
           "remedies": {
             "type": "object",
             "properties": {
               "mantras": {
                 "type": "string",
-                "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
-                "description": "Recommended mantras for this nakshatra to enhance positive qualities."
+                "example": "Its mantras are traditionally addressed to its presiding deity: Ashwini Kumaras.",
+                "description": "The presiding deity to whom tradition addresses the mantras of this nakshatra."
               },
               "gemstones": {
                 "type": "string",
-                "example": "Cat\u0027s eye or garnet to harness Ketu\u0027s energy.",
-                "description": "Recommended gemstones aligned with the ruling planet of this nakshatra."
+                "example": "The gem traditionally tied to its lord, Ketu, is chrysoberyl cat eye.",
+                "description": "The navaratna gem of the graha that rules this nakshatra."
               },
               "rituals": {
                 "type": "string",
-                "example": "Early morning meditation and engaging in acts of charity.",
-                "description": "Spiritual practices and daily rituals beneficial for natives of this nakshatra."
+                "example": "On days when the Moon is in this star, muhurta texts favor learning, the arts, crafts and adornment.",
+                "description": "What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class."
               }
             },
             "required": [
@@ -28314,37 +28335,37 @@
                     },
                     "overview": {
                       "type": "string",
-                      "example": "The mellow Moon sweeps into Scorpio, your sector of intimacy and joint assets, today, rousing a yearning for familiar comforts. Meanwhile, your zone of identity holds empathic Neptune, bringing a poetic, wistful feeling. A sense of humor like yours can lighten weighty matters. Whenever you feel unsure which way to lean, you could pick the lighter path. A crowded calendar can leave hardly any room for fun, yet a quick treat can fit anyway. Most of all, there\u0027s plenty of room for joy here.",
+                      "example": "The mellow Moon sweeps into Scorpio, your sector of intimacy and joint assets, today, heightening a homebody longing for tranquility. Meanwhile, your zone of identity holds empathic Neptune, dissolving the border of dream and waking. Your even-handedness likely leaves people with a good impression. Whenever you feel unsure which way to lean, you could picture both outcomes. One offhand remark can replay in your head long after, yet its weight is yours to set. Most of all, you merit the good you give.",
                       "description": "The event of the day that most reaches home, roots and the self, or on a quiet day a standing planet, written as the five topic fields are and opening on the lead of column whenever focus is overview. Typically 80 to 120 words. Join it with love, career, health and finance for a general reading built from the six sections. Deterministic: the same sign and period always returns the same text."
                     },
                     "love": {
                       "type": "string",
-                      "example": "Big-picture Jupiter travels through your home realm, likely feeding a ravenous appetite for connection. Plus, harmonious Venus is in your realm of money, sparking a deep craving for slow dinners. Far more hearts may be fond of you than you imagine. Optimism can wear thin if the search has felt like hard work; still, a breezier approach can renew hope. A soft touch can say a great deal. If matters of love seem more tangled than usual, why not check what was meant?",
+                      "example": "Big-picture Jupiter travels through your home realm, likely swelling an optimistic faith in love. Plus, harmonious Venus is in your realm of money, heightening a luxurious appetite for affection. Your presence may lift loved ones more than you suspect. Opening up to a new person might appear riskier than polite distance; still, a single courageous step can bridge it. Your heart knows how to find joy again. If a playful, open mood seems to take hold, you might laugh out loud.",
                       "description": "Love and relationship forecast, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches romance and partnership, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries romance and partnership; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "career": {
                       "type": "string",
-                      "example": "Your identity zone holds the radiant Sun, lifting quiet pride over finished work. You want tougher standards for yourself while your identity house spotlights steady Saturn. Dependable follow-up may be what people remember about you. A busy schedule can push your own aims to the very bottom, but you can choose where to focus. If your hard work seems to go a little unnoticed, speak up sooner, own your voice or claim your wins. Your ideas carry real weight here.",
+                      "example": "Your identity zone holds the radiant Sun, lifting quiet pride over finished work. Slow progress asks for calm persistence while your identity house spotlights steady Saturn. Questions you ask may reveal sharper thinking than first appears. Endless small interruptions might chip away at the deep focus you prize, but guarded hours can protect that focus. If a win leaves you hungry for the next, refresh your resume, aim one notch higher or court a tougher challenge. A winding path can lead somewhere good.",
                       "description": "Career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches career, work and reputation, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "health": {
                       "type": "string",
-                      "example": "Your limits deserve some love once methodical Saturn moves through your domain of identity and presence. Meanwhile, your solitude domain holds your sign ruler Mars until April 9, fueling a bold urge to get stronger. Tending to your well-being may be turning into a firmer habit; call this a sign of good self-care. If tension seems to hum louder than usual, try to sip herbal tea. Saying yes to each favor leaves few hours just for you, yet a polite no is perfectly fine. Never forget that listening to your body is wise care.",
+                      "example": "Limits may chafe your mood once methodical Saturn moves through your domain of identity and presence. Meanwhile, your solitude domain holds your sign ruler Mars until April 9, channeling restless drive into motion. Slow, steady breaths are often there to settle your nerves. If motivation comes and goes like the tide, give yourself permission to move for joy. Every free hour filled with plans may drain more than it gives, yet you can leave one night unplanned. Never forget that small comforts can carry a long way.",
                       "description": "Health, energy, and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches health, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Tense money talk can tempt you into dodging the subject altogether, though you can start slowly and stay consistent. A modest indulgence could delight you as charming Venus in your money domain settles into square with Pluto today: pressure put to good use. Fine details bring a calm satisfaction since Mercury in your solitude domain steps into trine with jovial Jupiter today: an unforced, natural pace. If comparison creeps into how your finances feel, you might name your priorities. Trailblazing rams, an easy mind is its own wealth.",
+                      "example": "Advice from every direction can muddle what you actually think, though your gut deserves the last word. A desire to please may cost you as charming Venus in your money domain settles into square with Pluto today: pressure put to good use. You love hunting for smart deals since Mercury in your solitude domain steps into trine with jovial Jupiter today: an unforced, natural pace. If the digits on screen blur into a haze, try to total each column. Trailblazing rams, your judgment is sharper than you realize.",
                       "description": "Financial outlook and money-related guidance, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches finance, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "You want an opinion you rely on while your realm of solitude and inner life holds messenger Mercury. Meanwhile, you itch to say something unexpected when free-spirited Uranus drifts through your money zone. The right words tend to come once you slow down. What you prefer can fade away if everyone weighs in; still, what you want counts here too. Small acts can shape the life you want. If an old conversation keeps replaying in your head, why not draft a note, seek another view or forgive yourself?",
+                      "example": "A level head sorts facts from hopes while your realm of solitude and inner life holds messenger Mercury. Meanwhile, routine grates on a restless spirit when Uranus drifts through your money zone. Humor has a way of keeping your perspective in proportion. Measuring yourself against an admired figure can distort what you see; still, your own yardstick is the truer one. The gentlest choice tends to be strongest. If slow progress keeps testing your patience lately, why not persist with grace?",
                       "description": "The single actionable takeaway of the period. It opens on the event of the day that most reaches travel, belief, conversation and daily learning, or on a quiet day a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
                       "type": "string",
-                      "example": "Naming your value plainly may come easier than expected, Aries, so treat this like a nod to your worth. Warmth without strings is the wish when sensual Venus in your zone of money and personal worth squares Pluto today: friction that pushes growth. Something you already own could turn out unexpectedly handy. Likewise, your budget can tell a clearer story about what matters most. If a small indulgence has been tempting you more and more, feel welcome to treat yourself within reason. Just being you is already enough.",
+                      "example": "Naming your value plainly may come easier than expected, Aries, so treat this like a nod to your worth. Warmth without strings is the wish when sensual Venus in your zone of money and personal worth squares Pluto today: friction that pushes growth. Something you already own could turn out unexpectedly handy. Separately, your budget can tell a clearer story about what matters most. If a small indulgence has been tempting you more and more, feel welcome to treat yourself within reason. Just being you is already enough.",
                       "description": "The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column."
                     },
                     "focus": {
@@ -28950,12 +28971,12 @@
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Uneven bursts of pay can reduce planning ahead to little more than guesswork; still, short regular steps can carry you through. Your curious mind enjoys figures as clever Mercury in your realm of solitude steps into trine with Jupiter on Friday: a sense of natural ease. While your realm of money holds electric Uranus, options beyond the usual spark your curiosity. Also, affectionate Venus glides into Taurus, your zone of money, on Monday (up to April 24), lifting your joy in self-worth. Saying no to big outlays can guard what you value most: a form of self-respect. If cash flow feels tighter than you would like, why not mend an old coat, swap with friends or go without one thing? Level decisions usually hold up later.",
+                      "example": "Uneven bursts of pay can reduce planning ahead to little more than guesswork; still, short regular steps can carry you through. Your curious mind enjoys figures as clever Mercury in your realm of solitude steps into trine with Jupiter on Friday: a sense of natural ease. While your realm of money holds electric Uranus, options beyond the usual spark your curiosity. Also, affectionate Venus glides into Taurus, your zone of money, on Monday (up to April 24), lifting your joy in self-worth. Saying no to big outlays can guard what you value most. If cash flow feels tighter than you would like, why not mend an old coat, swap with friends or go without one thing? Level decisions usually hold up later.",
                       "description": "Weekly financial outlook, read into the whole-sign houses of this sign. It opens on the event of the week that most reaches finance, dated by its day, or on a quiet week a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 120 to 160 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Your realm of solitude and inner life hosts your ruler Mars until April 9, quietly quickening an impatient itch to decide. You\u0027re curious to swap notes while your solitude zone holds witty Mercury until April 15. Your tone eases a tense moment once Venus in your realm of money and personal worth sits square to magnetic Pluto on Friday, kicking up some productive pushback. A fair mind often helps you settle a thorny issue, a trusted voice of reason. An old habit can pull you back toward a choice you outgrew; still, daily steps add up in time. Rams, what suits you tends to feel lighter. If pressure to act fast keeps building up, never hesitate to name what you want.",
+                      "example": "Your realm of solitude and inner life hosts your ruler Mars until April 9, quietly quickening an impatient itch to decide. You\u0027re curious to swap notes while your solitude zone holds witty Mercury until April 15. Your tone eases a tense moment once Venus in your realm of money and personal worth sits square to magnetic Pluto on Friday, kicking up some productive pushback. A fair mind often helps you settle a thorny issue. An old habit can pull you back toward a choice you outgrew; still, daily steps add up in time. Rams, waiting well is a sturdy form of strength. If pressure to act fast keeps building up, never hesitate to name what you want.",
                       "description": "The single actionable takeaway of the period. It opens on the event of the week that most reaches travel, belief, conversation and daily learning, or on a quiet week a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
@@ -29558,17 +29579,17 @@
                     },
                     "health": {
                       "type": "string",
-                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Training brings out your brave side once your ruler Mars in your identity domain moves into conjunction with Neptune on April 13, with a promising first step. A brighter mood follows a well-tended body. If sleep has been shorter than your body wants, you could quietly dim the lamps.",
+                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Training brings out your brave side once your ruler Mars in your identity domain moves into conjunction with Neptune on April 13: a promising first step. A brighter mood follows a well-tended body. If sleep has been shorter than your body wants, you could quietly dim the lamps.",
                       "description": "Monthly health and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches health, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Plans move ahead with happy ease as your sign ruler Mars reaches conjunction with Saturn in your identity zone April 19, with a new start to savor. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
+                      "example": "Plans move ahead with happy ease as your sign ruler Mars reaches conjunction with Saturn in your identity zone April 19: a new start to savor. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
                       "description": "Monthly financial outlook and guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches finance, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Direct talk stirs a joyful thrill when your ruler Mars comes into conjunction with Mercury in your domain of identity and presence April 20, with a blending of strengths. A warm exchange could brighten your day.",
+                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Direct talk stirs a joyful thrill when your ruler Mars comes into conjunction with Mercury in your domain of identity and presence April 20: a blending of strengths. A warm exchange could brighten your day.",
                       "description": "The single actionable takeaway of the period. It opens on the event of the month that most reaches travel, belief, conversation and daily learning, or on a quiet month a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
@@ -30223,7 +30244,7 @@
                     },
                     "health": {
                       "type": "string",
-                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, in turn stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating your body well pays off.",
+                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, steadily stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating your body well pays off.",
                       "description": "Yearly health, energy, and wellness outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches health, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
@@ -30238,7 +30259,7 @@
                     },
                     "column": {
                       "type": "string",
-                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward wanted goals. A community group could prove the highlight of your calendar, trailblazing rams. The future may seem hopeful once you talk it through. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, certain parts of you may ask for more space. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and listening to what your body wants could prevent tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
+                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward goals you crave. A community group could prove the highlight of your calendar, trailblazing rams. The future may seem hopeful once you talk it through. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, certain parts of you may ask for more space. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and listening to what your body wants could prevent tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
                       "description": "The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column."
                     },
                     "focus": {
@@ -33386,7 +33407,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get divisional chart (Varga) - D2 to D60 Calculator",
-        "description": "Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).",
+        "description": "Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.",
         "security": [
           {
             "apiKey": []
@@ -48759,7 +48780,7 @@
           "Vedic Astrology"
         ],
         "summary": "List all 12 Rashis - Vedic Zodiac Signs Reference",
-        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
+        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
         "security": [
           {
             "apiKey": []
@@ -48793,7 +48814,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics.",
+            "description": "Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -48870,7 +48891,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get Rashi by ID - Vedic Zodiac Sign Detail",
-        "description": "Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.",
+        "description": "Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.",
         "security": [
           {
             "apiKey": []
@@ -48929,7 +48950,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.",
+            "description": "Single rashi with Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -49006,7 +49027,7 @@
           "Vedic Astrology"
         ],
         "summary": "List all 27 Nakshatras - Lunar Mansions Reference",
-        "description": "Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.",
+        "description": "Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.",
         "security": [
           {
             "apiKey": []
@@ -49040,7 +49061,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, personality characteristics, and traditional remedies.",
+            "description": "Array of all 27 nakshatras (Ashwini through Revati) with zodiac ranges, ruling planets, deities, symbols, significations, and traditional remedies.",
             "content": {
               "application/json": {
                 "schema": {
@@ -49117,7 +49138,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get Nakshatra by ID - Lunar Mansion Detail",
-        "description": "Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.",
+        "description": "Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.",
         "security": [
           {
             "apiKey": []
@@ -49191,7 +49212,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies (mantras, gemstones, rituals).",
+            "description": "Single nakshatra with zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies (mantras, gemstones, rituals).",
             "content": {
               "application/json": {
                 "schema": {
@@ -69265,12 +69286,12 @@
                       "properties": {
                         "keynote": {
                           "type": "string",
-                          "example": "The nawal Ajaw, called AJPU\u02BC in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                          "example": "The nawal Ajaw, known as Ajpu\u02BC to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                           "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                         },
                         "numberReading": {
                           "type": "string",
-                          "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                          "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                           "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                         },
                         "numberBand": {
@@ -69284,7 +69305,7 @@
                             "type": "string"
                           },
                           "example": [
-                            "Finishes what was started and lets the result be seen"
+                            "Tends to finish what was started and let the result be seen"
                           ],
                           "description": "What the sign does well, as full sentences rather than keywords."
                         },
@@ -69294,13 +69315,13 @@
                             "type": "string"
                           },
                           "example": [
-                            "Needs the light on it and dims when the light moves"
+                            "May need the light on it and dim when the light moves"
                           ],
                           "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                         },
                         "guidance": {
                           "type": "string",
-                          "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                          "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                           "description": "The one thing worth doing differently under this sign."
                         }
                       },
@@ -69495,6 +69516,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "In the daykeeping of the Guatemalan highlands, your birth day 4 Ajaw carries the nawal they call Ajpu\u02BC. Light is perhaps your element, and others find their way by it. Your birth carries 4, a number of footing, the four sides a thing stands on, which colors how this nawal speaks in you. Try asking whether a challenge needs conquering or simply waiting through.",
+                          "description": "The birth day in a few sentences: the nawal by its K\u02BCiche\u02BC name, what it gives you, how its number sets the pitch, and one possibility to try."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Read through the sun at its height, Ajaw gives you a strength and a matching blind spot. Others facing a trial often take heart from watching how you carry yours. Taking every trial head on can become a reflex, and some passages ask only for patience.\n\nInside the thirteen opened by 1 Kab\u02BCan, the moving earth and the idea, your birth takes step 4, under that opening tone. Fresh thinking that shifts an old assumption is what the earth in motion brings.\n\nDaykeepers draw a cross of five days through 4 Ajaw, two behind it, two ahead and your own in the middle. Behind you by eight days lies 9 Eb\u02BC, the long road, the arm that tells of your origins. Generosity given without counting is carried in by the long road. Eight days after your birth comes 12 Lamat, the ripe seed and the bright star, read as the direction your life leans toward. From the seed comes a knack for helping small beginnings take hold. Flanking you are 11 Ix, the jaguar of the mountain altars, before, and 10 Kimi, the crossing at an ending, after, each a strength kept within reach.\n\nYour place in the solar year is 3 K\u02BCank\u02BCin, where the yellow sun gives the period its name. The night you arrived was watched by G9, the ninth of the nine, the night that closes their round and the one the era itself began under, with the great count at 13.0.0.0.0. Seated at the start of Pop by the Classic set, 1 Kab\u02BCan bore the year you arrived. Creativity and careful thinking shape the stretch that follows.\n\nLet Ajaw find its own voice in you, plainly and without hurry.",
+                          "description": "The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call."
+                    },
                     "date": {
                       "type": "string",
                       "example": "2012-12-21",
@@ -69565,12 +69606,12 @@
                           "properties": {
                             "keynote": {
                               "type": "string",
-                              "example": "The nawal Ajaw, called AJPU\u02BC in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                              "example": "The nawal Ajaw, known as Ajpu\u02BC to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                               "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                             },
                             "numberReading": {
                               "type": "string",
-                              "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                              "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                               "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                             },
                             "numberBand": {
@@ -69584,7 +69625,7 @@
                                 "type": "string"
                               },
                               "example": [
-                                "Finishes what was started and lets the result be seen"
+                                "Tends to finish what was started and let the result be seen"
                               ],
                               "description": "What the sign does well, as full sentences rather than keywords."
                             },
@@ -69594,13 +69635,13 @@
                                 "type": "string"
                               },
                               "example": [
-                                "Needs the light on it and dims when the light moves"
+                                "May need the light on it and dim when the light moves"
                               ],
                               "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                             },
                             "guidance": {
                               "type": "string",
-                              "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                              "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                               "description": "The one thing worth doing differently under this sign."
                             }
                           },
@@ -69655,7 +69696,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The Haab date is 3 K\u02BCank\u02BCin, inside a period read this way: The yellow sun, ripening light, where the year turns toward its harvest.",
+                          "example": "On the 365-day Haab this is 3 K\u02BCank\u02BCin. Under the yellow sun the light ripens and the year turns toward its harvest.",
                           "description": "Composed reading of the Haab date, which reads differently on the seating day of a period."
                         }
                       },
@@ -69740,7 +69781,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The night belongs to G9 of the nine, a cycle that turns one step every day and closes every nine. The Maya names for the nine were never recorded, so the cycle is published by its glyph labels alone.",
+                          "example": "The night belongs to G9, the ninth of the nine, the night that closes their round and the one the era itself began under. Each of the nine holds one whole night in turn, and only their glyph labels survive.",
                           "description": "One line on the night lord, including why the nine carry labels rather than names."
                         }
                       },
@@ -69770,7 +69811,7 @@
                         },
                         "reading": {
                           "type": "string",
-                          "example": "The Haab year is carried by 5 Kab\u02BCan, read at the seating of Pop. This is the Classic set, and it is the one highland daykeepers still run today.",
+                          "example": "This Haab year is carried by 1 Kab\u02BCan, read at the seating of Pop under the Classic set, the set highland daykeepers still keep.",
                           "description": "One line on the year bearer that names the school it was read under, because the three schools name three different bearers for the same year."
                         }
                       },
@@ -69799,17 +69840,17 @@
                           },
                           "daySign": {
                             "type": "string",
-                            "example": "chikchan",
+                            "example": "eb",
                             "description": "Machine identifier of the day sign standing at this point."
                           },
                           "daySignName": {
                             "type": "string",
-                            "example": "Chikchan",
+                            "example": "Eb\u02BC",
                             "description": "Display name of the sign at this point. A proper noun carried as data."
                           },
                           "daySignKiche": {
                             "type": "string",
-                            "example": "KAN",
+                            "example": "E",
                             "description": "K\u02BCiche\u02BC name of the same sign, which is the vocabulary a cross is normally read in."
                           },
                           "number": {
@@ -69819,7 +69860,7 @@
                           },
                           "reading": {
                             "type": "string",
-                            "example": "The conception arm, eight days before the birth day, is 9 Chikchan. It is read as the root the life is drawn from.",
+                            "example": "Eight days before the birth day lies 9 Eb\u02BC, the conception arm, read as the root a life is drawn from.",
                             "description": "One line on what this point of the cross is read as."
                           }
                         },
@@ -69837,7 +69878,7 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "This day is 4 Ajaw 3 K\u02BCank\u02BCin, Long Count 13.0.0.0.0. The nawal is Ajaw, the sun at its height, the completed day and the authority that comes with finishing, carried on the coefficient 4.",
+                      "example": "Born on 4 Ajaw 3 K\u02BCank\u02BCin, Long Count 13.0.0.0.0: 4 Ajaw in the thirteen opened by 1 Kab\u02BCan, with G9 holding the night and 1 Kab\u02BCan carrying the year.",
                       "description": "One composed sentence placing the day in all three calendars, for a card headline or a chat reply."
                     },
                     "conventions": {
@@ -69862,6 +69903,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "tzolkin",
                     "haab",
@@ -70306,12 +70348,12 @@
                       "properties": {
                         "keynote": {
                           "type": "string",
-                          "example": "The nawal Ajaw, called AJPU\u02BC in the highland daykeeping tradition, is the sun at its height, the completed day and the authority that comes with finishing. The sign itself is read as lord, ruler, sun.",
+                          "example": "The nawal Ajaw, known as Ajpu\u02BC to highland daykeepers, is the sun at its height, the completed day and the authority that comes with finishing.",
                           "description": "The sign in one composed sentence: its name in both naming traditions, what it is about, and the glyph reading behind it. Composed per request from the sign components rather than stored whole, which is why it stays consistent with every other reading in the response."
                         },
                         "numberReading": {
                           "type": "string",
-                          "example": "The coefficient 4 has no character recorded for it in the sources this API is built on, so no reading is offered for the number alone. The sign carries the day.",
+                          "example": "The number 4 is a number of footing, the four sides a thing stands on, and Ajaw takes its pace from it.",
                           "description": "What the coefficient contributes. Nine of the thirteen carry a recorded character, banded as gentle, indifferent or violent; the other four carry none and this field says so rather than inventing one. The band ids are the source vocabulary, so violent names the days reserved for strong ceremony and defence and is not a warning."
                         },
                         "numberBand": {
@@ -70325,7 +70367,7 @@
                             "type": "string"
                           },
                           "example": [
-                            "Finishes what was started and lets the result be seen"
+                            "Tends to finish what was started and let the result be seen"
                           ],
                           "description": "What the sign does well, as full sentences rather than keywords."
                         },
@@ -70335,13 +70377,13 @@
                             "type": "string"
                           },
                           "example": [
-                            "Needs the light on it and dims when the light moves"
+                            "May need the light on it and dim when the light moves"
                           ],
                           "description": "Where the same temperament costs the sign something. Each one is the shadow of a strength above rather than an unrelated flaw."
                         },
                         "guidance": {
                           "type": "string",
-                          "example": "Give the credit away once today. A sun that shines only on itself lights nothing.",
+                          "example": "Give the credit away now and then. A sun that shines only on itself lights nothing.",
                           "description": "The one thing worth doing differently under this sign."
                         }
                       },
@@ -70807,6 +70849,26 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "Daykeepers would read this bond through 8 Men and 5 Ajaw, and through what each of those days brings. You can lift the bond out of small worries with a wider view. Their pride in a task finished often spills over into the bond, warming you both. Next to each other in the round of directions, your Men holds a vision of what the two of you could become while their Ajaw holds nerve for a hard passage, which may feel more like a relay than a mirror.",
+                          "description": "The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Nothing in the structure of the count binds Men to Ajaw, which keeps the reading on who you each are. Between your birth days lie 55 days of the count, a middle distance where difference can be interesting rather than difficult.\n\nThe numbers differ: yours is 8, a number of doubling, strength that builds on itself, and theirs is 5, the center of the four sides, where effort meets resistance. Your thirteen opens on 1 Lamat, the ripe seed and the bright star, and theirs on 1 Kib\u02BC, the owl and the pardon, two backdrops that color how each of you starts. Consider asking which part of 5 Ajaw you recognize in them, and let them name what they see of 8 Men in you.",
+                          "description": "The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed."
+                    },
                     "personA": {
                       "type": "object",
                       "properties": {
@@ -70963,7 +71025,7 @@
                     },
                     "daysApart": {
                       "type": "number",
-                      "example": 47,
+                      "example": 55,
                       "description": "How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart."
                     },
                     "components": {
@@ -70988,7 +71050,7 @@
                           },
                           "reading": {
                             "type": "string",
-                            "example": "Both days fall inside the same trecena, so the two lives are coloured by one ruling sign.",
+                            "example": "Both days fall in one trecena, so a single opening day colors both lives.",
                             "description": "One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away."
                           }
                         },
@@ -71002,17 +71064,17 @@
                     },
                     "score": {
                       "type": "number",
-                      "example": 65,
+                      "example": 45,
                       "description": "A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition."
                     },
                     "verdict": {
                       "type": "string",
-                      "example": "workable",
+                      "example": "reserved",
                       "description": "Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned."
                     },
                     "summary": {
                       "type": "string",
-                      "example": "The pair sets Lamat against Ajaw, 47 days apart in the 260 day count.",
+                      "example": "This pair brings Men together with Ajaw, a gap of 55 days on the 260-day count. No formal tie holds between these two days, which is the common case: most pairs of the 260 share nothing but the count itself.",
                       "description": "One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory."
                     },
                     "conventions": {
@@ -71037,6 +71099,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "personA",
                     "personB",
                     "daysApart",

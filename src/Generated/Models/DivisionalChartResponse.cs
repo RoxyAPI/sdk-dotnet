@@ -38,6 +38,14 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.DivisionalChartResponse_frame Frame { get; set; }
 #endif
+        /// <summary>Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.DivisionalChartResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.DivisionalChartResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Planets that are Vargottama (same sign in D1 and this divisional chart). Vargottama planets deliver strong, consistent results.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -74,6 +82,7 @@ namespace RoxyApi.Models
                 { "chart", n => { Chart = n.GetObjectValue<global::RoxyApi.Models.DivisionalChartResponse_chart>(global::RoxyApi.Models.DivisionalChartResponse_chart.CreateFromDiscriminatorValue); } },
                 { "division", n => { Division = n.GetObjectValue<global::RoxyApi.Models.DivisionalChartResponse_division>(global::RoxyApi.Models.DivisionalChartResponse_division.CreateFromDiscriminatorValue); } },
                 { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.DivisionalChartResponse_frame>(global::RoxyApi.Models.DivisionalChartResponse_frame.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.Models.DivisionalChartResponse_interpretation>(global::RoxyApi.Models.DivisionalChartResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "vargottama", n => { Vargottama = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
@@ -87,6 +96,7 @@ namespace RoxyApi.Models
             writer.WriteObjectValue<global::RoxyApi.Models.DivisionalChartResponse_chart>("chart", Chart);
             writer.WriteObjectValue<global::RoxyApi.Models.DivisionalChartResponse_division>("division", Division);
             writer.WriteObjectValue<global::RoxyApi.Models.DivisionalChartResponse_frame>("frame", Frame);
+            writer.WriteObjectValue<global::RoxyApi.Models.DivisionalChartResponse_interpretation>("interpretation", Interpretation);
             writer.WriteCollectionOfPrimitiveValues<string>("vargottama", Vargottama);
             writer.WriteAdditionalData(AdditionalData);
         }

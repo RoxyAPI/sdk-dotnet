@@ -15,7 +15,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Recommended gemstones aligned with the ruling planet of this nakshatra.</summary>
+        /// <summary>The navaratna gem of the graha that rules this nakshatra.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Gemstones { get; set; }
@@ -23,7 +23,7 @@ namespace RoxyApi.Models
 #else
         public string Gemstones { get; set; }
 #endif
-        /// <summary>Recommended mantras for this nakshatra to enhance positive qualities.</summary>
+        /// <summary>The presiding deity to whom tradition addresses the mantras of this nakshatra.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Mantras { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Models
 #else
         public string Mantras { get; set; }
 #endif
-        /// <summary>Spiritual practices and daily rituals beneficial for natives of this nakshatra.</summary>
+        /// <summary>What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Rituals { get; set; }

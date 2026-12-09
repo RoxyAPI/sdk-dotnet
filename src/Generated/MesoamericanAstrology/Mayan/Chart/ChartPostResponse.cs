@@ -54,6 +54,14 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Chart
 #else
         public global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_haab Haab { get; set; }
 #endif
+        /// <summary>A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>The linear day count from the mythological start of the era, written in five positions. Unlike the two round calendars this one never repeats, which is what lets an inscription name an absolute date.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -124,6 +132,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Chart
                 { "cross", n => { Cross = n.GetCollectionOfObjectValues<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_cross>(global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_cross.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "date", n => { Date = n.GetStringValue(); } },
                 { "haab", n => { Haab = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_haab>(global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_haab.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_interpretation>(global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "longCount", n => { LongCount = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_longCount>(global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_longCount.CreateFromDiscriminatorValue); } },
                 { "lordOfNight", n => { LordOfNight = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_lordOfNight>(global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_lordOfNight.CreateFromDiscriminatorValue); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
@@ -143,6 +152,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Chart
             writer.WriteCollectionOfObjectValues<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_cross>("cross", Cross);
             writer.WriteStringValue("date", Date);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_haab>("haab", Haab);
+            writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_longCount>("longCount", LongCount);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Chart.ChartPostResponse_lordOfNight>("lordOfNight", LordOfNight);
             writer.WriteStringValue("summary", Summary);

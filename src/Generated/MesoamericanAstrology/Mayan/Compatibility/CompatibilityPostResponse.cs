@@ -32,6 +32,14 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #endif
         /// <summary>How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart.</summary>
         public double? DaysApart { get; set; }
+        /// <summary>A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>The Tzolkin day the first person was born on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -94,6 +102,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
                 { "components", n => { Components = n.GetCollectionOfObjectValues<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components>(global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conventions", n => { Conventions = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_conventions>(global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_conventions.CreateFromDiscriminatorValue); } },
                 { "daysApart", n => { DaysApart = n.GetDoubleValue(); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_interpretation>(global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "personA", n => { PersonA = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personA>(global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personA.CreateFromDiscriminatorValue); } },
                 { "personB", n => { PersonB = n.GetObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personB>(global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personB.CreateFromDiscriminatorValue); } },
                 { "score", n => { Score = n.GetDoubleValue(); } },
@@ -111,6 +120,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
             writer.WriteCollectionOfObjectValues<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components>("components", Components);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_conventions>("conventions", Conventions);
             writer.WriteDoubleValue("daysApart", DaysApart);
+            writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personA>("personA", PersonA);
             writer.WriteObjectValue<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personB>("personB", PersonB);
             writer.WriteDoubleValue("score", Score);
