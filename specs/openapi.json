@@ -1576,7 +1576,36 @@
                 "interpretation": {
                   "type": "string",
                   "example": "harmonious",
-                  "description": "Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display."
+                  "description": "Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display. Read aspectInterpretation for the sentence a reader sees."
+                },
+                "aspectInterpretation": {
+                  "type": "object",
+                  "properties": {
+                    "summary": {
+                      "type": "string",
+                      "example": "Your North Node in Aquarius points toward less familiar ground, while the South Node in Leo marks what you already know by heart.",
+                      "description": "Short read of THIS pair of bodies as the aspect joins them in this chart. Type, orb, strength and motion stay in the fields beside it. Translated in place, so it arrives in the requested language."
+                    },
+                    "keywords": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "example": [
+                        "polarity",
+                        "tension",
+                        "balance",
+                        "relationship",
+                        "compromise"
+                      ],
+                      "description": "Themes this aspect activates between the two bodies. Translated in place, so they arrive in the requested language."
+                    }
+                  },
+                  "required": [
+                    "summary",
+                    "keywords"
+                  ],
+                  "description": "Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card."
                 },
                 "meaning": {
                   "type": "object",
@@ -1643,7 +1672,8 @@
                 "orb",
                 "isApplying",
                 "strength",
-                "interpretation"
+                "interpretation",
+                "aspectInterpretation"
               ]
             },
             "description": "All aspects found between the specified planets, with strength, orb, and interpretation."
@@ -1808,6 +1838,20 @@
               "byType"
             ],
             "description": "Aspect summary with counts by nature and type."
+          },
+          "aspectsInterpretation": {
+            "type": "object",
+            "properties": {
+              "summary": {
+                "type": "string",
+                "description": "Narrative summary of the overall aspect pattern in this chart.",
+                "example": "Friction drives this chart, which tends to make you someone who grows by working things through rather than waiting for them to settle."
+              }
+            },
+            "required": [
+              "summary"
+            ],
+            "description": "Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep."
           }
         },
         "required": [
@@ -1816,7 +1860,8 @@
           "timezone",
           "aspectsFound",
           "aspects",
-          "summary"
+          "summary",
+          "aspectsInterpretation"
         ]
       },
       "AspectsRequest": {
@@ -1847,6 +1892,20 @@
             ],
             "description": "Timezone: an IANA name (e.g. \u0022America/New_York\u0022, \u0022Europe/London\u0022, or \u0060cities[0].timezone\u0060 from /location/search) or decimal hours from UTC (e.g. -5 for EST, 5.5 for IST). An IANA name is resolved to the offset in force at the given date and time.",
             "example": "America/New_York"
+          },
+          "latitude": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90,
+            "example": 40.7128,
+            "description": "Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it."
+          },
+          "longitude": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180,
+            "example": -74.006,
+            "description": "Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth."
           },
           "planets": {
             "type": "array",
@@ -3568,8 +3627,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "The fixed star Regulus sits within 0.6 degrees of your Sun, a star of Mars and Jupiter nature in classical astrology. A star this close to a chart point colors how that point expresses itself with its traditional meaning.",
-                  "description": "Plain language meaning of this star contact, blending the star traditional nature with the chart point. Localized to the requested language."
+                  "example": "Regulus, which Ptolemy reads as Mars and Jupiter in nature, sits within 0.7\u00B0 of the Sun: command, ambition and a generous pride are the heart of its lore; your sense of purpose and the way you shine pick up that tone.",
+                  "description": "Reading of this star contact, one sentence in the requested language: the star and its planetary nature as Ptolemy or Vivian Robson gives it, what the star brings, and what the touched planet or angle carries. Two births with the same star on the same point rarely read the same words."
                 }
               },
               "required": [
@@ -3583,8 +3642,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Fixed star positions for July 15, 1990 at 2:30 PM, with 3 conjunctions within 1\u00B0, the tightest Regulus on Sun.",
-            "description": "Short overview of the fixed-star report for previews and report intros: the number of conjunctions inside the orb and the tightest one found, or a plain statement that no star touches the chart. Localized to the requested language."
+            "example": "In the classical method of Ptolemy, with the star lore Vivian Robson gathered in 1923, 3 conjunctions with a fixed star fall within 1\u00B0 of a chart point. The contact to read first is Regulus within 0.7\u00B0 of the Sun, the closest the stars come to your chart.",
+            "description": "The whole fixed-star reading in the requested language, ahead of the contacts: how many fall inside the orb and the tightest one, or, when none does, the nearest star and how far it sits."
           }
         },
         "required": [
@@ -3699,8 +3758,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your Part of Fortune falls in Aries, marking the body, health, material wellbeing, and the flow of fortune through your life. Lots are sensitive points derived by arc from the Ascendant, Sun, Moon, and planets, with the formula reversed between day and night charts.",
-                  "description": "Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "Part of Fortune in Leo lands in your ninth house: you do well when daily life lets you shine, with room for warmth, play and generous gestures; your outlook sets the course of daily life, so teaching, learning and faith in the future help.",
+                  "description": "One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language."
                 }
               },
               "required": [
@@ -3717,8 +3776,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Seven Hermetic lots for 1990-07-15 cast from a night chart: Fortune, Spirit, Eros, Necessity, Courage, Victory, and Nemesis, each projected by arc from the Ascendant.",
-            "description": "Short overview of the lot set for previews and report intros."
+            "example": "Hellenistic astrologers use the system Paulus handed down, in which the seven lots sketch circumstance, purpose, desire, duty, daring, aims and limits; in your chart the Part of Eros, Part of Necessity and Part of Courage sit together in the water signs: feeling leads here, and intuition about what others sense guides your approach to these themes. In Scorpio, the Part of Necessity sits in your first house, one of the two most visible houses in your chart: duty is on display, so your handling of constraints is a large part of your reputation.",
+            "description": "Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language."
           }
         },
         "required": [
@@ -3920,8 +3979,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your Ceres in Gemini speaks to how you nurture and are nurtured, the cycles of nourishment, loss, and return, and the bond between caretaker and cared-for.",
-                  "description": "Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "Ceres in Gemini, in your seventh house: you nurture through talk, checking in, swapping news and giving people the words they were missing; close partnerships are where nurture flows both ways, and caring for one person deeply matters to you.",
+                  "description": "Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words."
                 }
               },
               "required": [
@@ -3940,8 +3999,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Asteroid goddess positions for 1990-07-15: Ceres, Pallas, Juno, and Vesta placed by sign, house, and retrograde motion.",
-            "description": "Short overview of the asteroid set for previews and report intros."
+            "example": "Astrologers read the asteroid goddesses as a second layer under the planets, and in your chart Pallas and Juno share the water signs: intuition leads, so moods and unspoken signals shape how these themes unfold for you. Your Juno in Scorpio occupies your first house, a house that faces the world: how you commit is plain to see, with high ideals for any lasting bond.",
+            "description": "The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is."
           }
         },
         "required": [
@@ -4108,36 +4167,36 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 360,
-                  "example": 140.58,
+                  "example": 238.34,
                   "description": "Absolute tropical ecliptic longitude of the apogee in degrees (0 to 360)."
                 },
                 "latitude": {
                   "type": "number",
-                  "example": -0.66,
+                  "example": -4.83,
                   "description": "Ecliptic latitude in degrees, the projection of the apogee off the ecliptic plane. Reaches up to about 5 degrees because the lunar orbit is inclined."
                 },
                 "sign": {
                   "type": "string",
-                  "example": "Leo",
+                  "example": "Scorpio",
                   "description": "Tropical zodiac sign the apogee falls in, naming where the suppressed instinct lives."
                 },
                 "degree": {
                   "type": "number",
                   "minimum": 0,
                   "maximum": 30,
-                  "example": 20.58,
+                  "example": 28.34,
                   "description": "Degree of the apogee within its zodiac sign (0 to 29.999)."
                 },
                 "house": {
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 12,
-                  "example": 7,
+                  "example": 1,
                   "description": "House placement (1 to 12) in the selected house system, the area of life where the Lilith theme plays out."
                 },
                 "speed": {
                   "type": "number",
-                  "example": 0.1108,
+                  "example": 0.1119,
                   "description": "Daily motion in degrees per day. The mean apogee is always positive (direct); the true apogee can be negative (retrograde)."
                 },
                 "isRetrograde": {
@@ -4147,8 +4206,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your mean Black Moon Lilith in Leo marks where you meet the wild, untamed, and unapologetic in yourself, the instincts you were taught to suppress and the line past which you refuse to be tamed or shamed.",
-                  "description": "Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language."
+                  "example": "With Black Moon Lilith in Scorpio and your first house, you feel intensely and keep your own counsel, sharing your depths only where trust is earned; how you present yourself is where you insist on being unedited.",
+                  "description": "Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text."
                 },
                 "note": {
                   "type": "string",
@@ -4173,8 +4232,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Black Moon Lilith for 1961-08-04: mean apogee in Leo and true osculating apogee in Leo, each with sign, degree, house, and interpretation.",
-            "description": "Short overview of both variants for previews and report intros."
+            "example": "Modern astrologers, following French practice of the 1930s, treat Black Moon Lilith as the instinct that refuses to be made smaller, placed for you in Scorpio and your first house. Your Black Moon Lilith in Scorpio occupies your first house, a house that faces the world: a frank, unbending streak sits near the surface and often sets the tone of a first meeting.",
+            "description": "Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds."
           }
         },
         "required": [
@@ -22737,7 +22796,7 @@
           "Western Astrology"
         ],
         "summary": "Calculate planetary aspects - Aspect finder for any date and time",
-        "description": "Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0\u00B0), oppositions (180\u00B0), trines (120\u00B0), squares (90\u00B0), sextiles (60\u00B0), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.",
+        "description": "Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0\u00B0), oppositions (180\u00B0), trines (120\u00B0), squares (90\u00B0), sextiles (60\u00B0), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.",
         "security": [
           {
             "apiKey": []
@@ -32431,7 +32490,7 @@
           "Western Astrology"
         ],
         "summary": "Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit",
-        "description": "Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.",
+        "description": "Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.",
         "security": [
           {
             "apiKey": []
@@ -32671,7 +32730,7 @@
           "Western Astrology"
         ],
         "summary": "Black Moon Lilith calculator - mean and true lunar apogee in the natal chart",
-        "description": "Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.",
+        "description": "Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.",
         "security": [
           {
             "apiKey": []
@@ -81144,8 +81203,8 @@
                     },
                     "message": {
                       "type": "string",
-                      "example": "Karmic debt is present in the core numbers: 14, 16. Each of these represents a concentrated area of unresolved experience carried from prior incarnations, requiring deliberate attention and sustained work in this lifetime to move through.",
-                      "description": "Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found."
+                      "example": "Modern numerology, following Hans Decoz, treats 13, 14, 16 and 19 as karmic debt numbers, and your core numbers, Life Path 5, Expression 6, Soul Urge 7, Personality 8 and Birth Day 6, pass through 14 and 16. The reduction behind your Life Path shows karmic debt at 14, settling on 5, and it is not a fault to atone for: finishing an experience before reaching for the next can be the steadying practice. Another thread, 16 reducing to 7, runs through your Soul Urge: humility and openness are what it seeks, since a structure built on pride may give way to firmer inner footing.",
+                      "description": "A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text."
                     }
                   },
                   "required": [
@@ -81618,7 +81677,7 @@
           "Numerology"
         ],
         "summary": "Calculate Personal Year - Personal Year number forecast API",
-        "description": "Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.",
+        "description": "Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.",
         "security": [
           {
             "apiKey": []
@@ -81711,8 +81770,8 @@
                     },
                     "forecast": {
                       "type": "string",
-                      "example": "The Personal Year 4 introduces the most demanding work period of the cycle. After three years of initiation, cooperation, and expression, the numerological current now insists on structure, discipline, and the unglamorous labor of building something durable. This is the year to construct foundations, not to celebrate outcomes. Practical concerns move to the foreground: health systems, financial structures, professional organization, and the slow consolidation of what has been started. Shortcuts taken in this year tend to compound into problems in subsequent cycles, so the standard of care matters considerably. The 4 vibration is resistant to impulsiveness and rewards those who can sustain effort across long periods without visible reward. Physical discipline, routine, and systematic attention to detail are the signature strengths of this year. Energy may feel heavier than in the preceding years; this is appropriate rather than problematic. Not every year in a nine-year cycle is meant for outward expansion. The work of Year 4 is interior as much as exterior: clarifying priorities, eliminating waste, and strengthening the personal and professional architecture that must support the activity of Years 5 through 9. Professionally, this is a year to deepen competence rather than widen scope. Taking on responsibilities you can sustain outweighs chasing novelty. In relationships, reliability and consistency matter more than grand gestures. Show up steadily and mean what you commit to. Financial decisions made in this year benefit from conservative appraisal and thorough due diligence. This is a year to test what has been built and reinforce what holds.",
-                      "description": "Detailed year forecast (200-300 words)"
+                      "example": "Under the Pythagorean count, 2025 is your Personal Year 4: foundation work may feel slow, yet methodical progress holds; your Birth Day 6 meets it with a talent, since making others feel looked after may come naturally to you.",
+                      "description": "The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year."
                     },
                     "opportunities": {
                       "type": "array",
@@ -81743,8 +81802,8 @@
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Commit to the unglamorous work of building. Systems, routines, and disciplined follow-through are not merely means to an end this year; they are the primary product of the year. Do not mistake slowness for failure. Consistent effort in a 4 year compounds in ways that are not visible until the later years of the cycle.",
-                      "description": "Practical guidance for navigating the year"
+                      "example": "Should Personal Year 4 ask for more than expected, start where a Birth Day 6 is already strong: work and foundations take center stage, giving recent ideas practical form.",
+                      "description": "An invitation for the year, offered as a possibility and tied to the Birth Day."
                     }
                   },
                   "required": [
@@ -82126,12 +82185,11 @@
                         "type": "string"
                       },
                       "example": [
-                        "Strong foundational connection between the two energies",
-                        "Clear and productive communication on most subjects",
-                        "Balanced distribution of complementary strengths",
-                        "Reliable capacity for mutual support"
+                        "In the Life Path, your 5 lends an appetite for new places, new people and new ideas, while their 1 lends self-starting courage that gets a plan moving while others are still weighing it.",
+                        "Between your Expression 6 and their Expression 1, the bond draws on an eye for balance and for what makes a place welcoming, as well as an original streak that likes to sketch the plan and then steer it.",
+                        "What you seek in the Soul Urge, meaningful conversation and a closeness that allows privacy for your 7, sits beside what they seek, lively company and the chance to try something new together for their 5."
                       ],
-                      "description": "Key relationship strengths"
+                      "description": "What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge."
                     },
                     "challenges": {
                       "type": "array",
@@ -82139,15 +82197,15 @@
                         "type": "string"
                       },
                       "example": [
-                        "Periodic friction around differing approaches to specific problems",
-                        "Misunderstandings that arise from different underlying problem-solving styles"
+                        "Watch for the meeting point of so many plans at once that none gets finished, from your Life Path 5, and impatience whenever the pace is set by someone slower, from their Life Path 1.",
+                        "Under pressure, your Soul Urge 7 may show suspicion or over-analysis when feelings ask for plain words just as their Soul Urge 5 shows restlessness once things settle into a fixed pattern."
                       ],
-                      "description": "Potential relationship challenges"
+                      "description": "Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "Work with the strengths this pairing provides and communicate openly about the areas of friction. A solid underlying connection can sustain honest engagement with difficulties. Do not take the foundation for granted or assume it will maintain itself without care.",
-                      "description": "Practical relationship advice"
+                      "example": "Easy company is likely with your Life Path 5 and their Life Path 1, among the easier Pythagorean matches in the table of Hans Decoz: change often acts as your teacher, and the road keeps opening through variety, travel and fresh experience; meanwhile they offer the nerve to open a path where nothing was marked before. Side by side, your Expression 6 and their Expression 1 show two ways of meeting the world: taking responsibility for others and making an arrangement fair may suit you well; they tend to lead with inventive leadership that prefers authoring an effort to merely joining it. Your private wish reads as Soul Urge 7 and theirs as 5: quiet time with a question worth thinking through could be the private longing, while they seek adventure shared, with plenty of room to roam. When plans come together without effort, the 5 and 1 pairing may be at work, with your share of it perhaps in versatility and quick thinking, ready for whatever turns up next.",
+                      "description": "The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close."
                     }
                   },
                   "required": [
@@ -82232,7 +82290,7 @@
           "Numerology"
         ],
         "summary": "Generate numerology chart - Complete numerology reading API",
-        "description": "Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.",
+        "description": "Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.",
         "security": [
           {
             "apiKey": []
@@ -83241,8 +83299,8 @@
                             },
                             "forecast": {
                               "type": "string",
-                              "example": "The Personal Year 4 introduces the most demanding work period of the cycle. After three years of initiation, cooperation, and expression, the numerological current now insists on structure, discipline, and the unglamorous labor of building something durable. This is the year to construct foundations, not to celebrate outcomes. Practical concerns move to the foreground: health systems, financial structures, professional organization, and the slow consolidation of what has been started. Shortcuts taken in this year tend to compound into problems in subsequent cycles, so the standard of care matters considerably. The 4 vibration is resistant to impulsiveness and rewards those who can sustain effort across long periods without visible reward. Physical discipline, routine, and systematic attention to detail are the signature strengths of this year. Energy may feel heavier than in the preceding years; this is appropriate rather than problematic. Not every year in a nine-year cycle is meant for outward expansion. The work of Year 4 is interior as much as exterior: clarifying priorities, eliminating waste, and strengthening the personal and professional architecture that must support the activity of Years 5 through 9. Professionally, this is a year to deepen competence rather than widen scope. Taking on responsibilities you can sustain outweighs chasing novelty. In relationships, reliability and consistency matter more than grand gestures. Show up steadily and mean what you commit to. Financial decisions made in this year benefit from conservative appraisal and thorough due diligence. This is a year to test what has been built and reinforce what holds.",
-                              "description": "Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points."
+                              "example": "Under the Pythagorean count, 2025 is your Personal Year 4: foundation work may feel slow, yet methodical progress holds; your Birth Day 6 meets it with a talent, since making others feel looked after may come naturally to you.",
+                              "description": "The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint."
                             },
                             "opportunities": {
                               "type": "array",
@@ -83272,8 +83330,8 @@
                             },
                             "advice": {
                               "type": "string",
-                              "example": "Commit to the unglamorous work of building. Systems, routines, and disciplined follow-through are not merely means to an end this year; they are the primary product of the year. Do not mistake slowness for failure. Consistent effort in a 4 year compounds in ways that are not visible until the later years of the cycle.",
-                              "description": "Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy."
+                              "example": "Should Personal Year 4 ask for more than expected, start where a Birth Day 6 is already strong: work and foundations take center stage, giving recent ideas practical form.",
+                              "description": "An invitation for the Personal Year, offered as a possibility and tied to the Birth Day."
                             },
                             "personalMonth": {
                               "type": "object",
@@ -83851,6 +83909,26 @@
                       "type": "string",
                       "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. Karmic lessons carried by the name: 1. Each points to an area of underdeveloped experience that holds growth potential in this lifetime. Karmic debt 14, 16 is present in the chart and warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
                       "description": "AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews."
+                    },
+                    "interpretation": {
+                      "type": "object",
+                      "properties": {
+                        "summary": {
+                          "type": "string",
+                          "example": "In the modern Pythagorean system, after Juno Jordan, your Life Path 5 is the road and your Expression 6 the one who walks it: freedom may be the theme life returns to, learning by trying many things and moving on once the point is learned, and caring work, teaching, advising or making a space beautiful likely suits your talent. The vowels of your name give a Soul Urge 7, the consonants a Personality 8, and the gap between them is worth reading: a quiet place and good books could be the private longing, but authority often shows in your manner, polished and efficient.",
+                          "description": "The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang."
+                        },
+                        "detailed": {
+                          "type": "string",
+                          "example": "Much of what recurs in your life belongs to the Life Path 5: your path often runs through the unexpected, where a quick mind can adapt and progress; alongside it, a gift for languages, people and new places likely comes easily. Counted from every letter of your name, an Expression 6 describes what you are equipped to do: taking responsibility for others and making an arrangement fair may suit you well, and yet carrying the troubles of others can weigh on you, and letting someone handle their own often frees both.\n\nBorn on a day that reads as 6, you carry a talent that serves the Life Path 5: making others feel looked after may come naturally to you. Add the Life Path 5 to the Expression 6 and you reach a Maturity 11, an aim that tends to sharpen from the mid thirties on: teaching what intuition has shown you could become the later calling.\n\nMaster intensity marks Maturity 11: added weight rather than standing, with the plain digit beneath it as the everyday mode. The reduction behind your Life Path shows karmic debt at 14, settling on 5, and it is not a fault to atone for: balance is what this asks, enjoying change without letting it pull you off course. Alongside it, 16 settles on 7 within your Soul Urge: humility and openness are what it seeks, since a structure built on pride may give way to firmer inner footing. No letter in your name carries the value 7, which places it among your karmic lessons: questioning before concluding may take practice, and research repays the patience.\n\nAcross 2025, a Personal Year 4 sets the tone: work and foundations take center stage, giving recent ideas practical form. Whenever a choice feels unclear, asking what a Life Path 5 and an Expression 6 would each prefer may show the way through.",
+                          "description": "The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n)."
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "description": "A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text."
                     }
                   },
                   "required": [
@@ -83858,7 +83936,8 @@
                     "coreNumbers",
                     "additionalInsights",
                     "maturityStatus",
-                    "summary"
+                    "summary",
+                    "interpretation"
                   ]
                 }
               }
@@ -85276,8 +85355,8 @@
                     },
                     "note": {
                       "type": "string",
-                      "example": "The two systems diverge for this name: Pythagorean points to 22 while Chaldean points to 7.",
-                      "description": "Plain-language comparison of the two systems for this name."
+                      "example": "Your 22 in Pythagorean numbering sits beside 7 on the Chaldean table, and the gap is the interesting part: large-scale building likely suits you, turning an ideal into a working structure, against a reflective, philosophical depth with a hint of mystery on the Chaldean side.",
+                      "description": "What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers."
                     }
                   },
                   "required": [
@@ -85479,8 +85558,8 @@
                     },
                     "guidance": {
                       "type": "string",
-                      "example": "An expansive vibration ruled by Jupiter. Excellent for growth, communication and creativity, favoring brands built on expertise, advice and reputation.",
-                      "description": "Plain-language guidance for using this number as a brand."
+                      "example": "If the aim is dignity and quiet ambition that people take seriously, the rating rests on the root 3, which fits that image, and the compound 21 tints it with honor reached through persistence and patient trial.",
+                      "description": "A conditional note on the kind of offer the root suits, read with the compound beside it."
                     },
                     "calculation": {
                       "type": "string",
@@ -85537,8 +85616,8 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "Ford has a Chaldean business root of 3 (excellent). An expansive vibration ruled by Jupiter. Excellent for growth, communication and creativity, favoring brands built on expertise, advice and reputation.",
-                      "description": "One-line plain-language verdict for the business name."
+                      "example": "Ford settles on the root 3, which Cheiro judges an excellent root for a name when each word is summed on its own in Chaldean numerology; the compound 21 beside it brings the crown of the Magi, an image of advancement after long tests, and the root points to dignity, poise and a measured, ambitious bearing.",
+                      "description": "The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave."
                     }
                   },
                   "required": [

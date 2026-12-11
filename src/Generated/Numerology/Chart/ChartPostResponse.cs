@@ -38,6 +38,14 @@ namespace RoxyApi.Numerology.Chart
 #else
         public global::RoxyApi.Numerology.Chart.ChartPostResponse_coreNumbers CoreNumbers { get; set; }
 #endif
+        /// <summary>A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Numerology.Chart.ChartPostResponse_interpretation? Interpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Numerology.Chart.ChartPostResponse_interpretation Interpretation { get; set; }
+#endif
         /// <summary>Lucky associations based on Life Path number: colors, gemstones, day, element, planet, and compatibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -98,6 +106,7 @@ namespace RoxyApi.Numerology.Chart
                 { "additionalInsights", n => { AdditionalInsights = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_additionalInsights>(global::RoxyApi.Numerology.Chart.ChartPostResponse_additionalInsights.CreateFromDiscriminatorValue); } },
                 { "birthDayProfile", n => { BirthDayProfile = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_birthDayProfile>(global::RoxyApi.Numerology.Chart.ChartPostResponse_birthDayProfile.CreateFromDiscriminatorValue); } },
                 { "coreNumbers", n => { CoreNumbers = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_coreNumbers>(global::RoxyApi.Numerology.Chart.ChartPostResponse_coreNumbers.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_interpretation>(global::RoxyApi.Numerology.Chart.ChartPostResponse_interpretation.CreateFromDiscriminatorValue); } },
                 { "luckyAssociations", n => { LuckyAssociations = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_luckyAssociations>(global::RoxyApi.Numerology.Chart.ChartPostResponse_luckyAssociations.CreateFromDiscriminatorValue); } },
                 { "maturityStatus", n => { MaturityStatus = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_maturityStatus>(global::RoxyApi.Numerology.Chart.ChartPostResponse_maturityStatus.CreateFromDiscriminatorValue); } },
                 { "profile", n => { Profile = n.GetObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_profile>(global::RoxyApi.Numerology.Chart.ChartPostResponse_profile.CreateFromDiscriminatorValue); } },
@@ -114,6 +123,7 @@ namespace RoxyApi.Numerology.Chart
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_additionalInsights>("additionalInsights", AdditionalInsights);
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_birthDayProfile>("birthDayProfile", BirthDayProfile);
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_coreNumbers>("coreNumbers", CoreNumbers);
+            writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_interpretation>("interpretation", Interpretation);
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_luckyAssociations>("luckyAssociations", LuckyAssociations);
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_maturityStatus>("maturityStatus", MaturityStatus);
             writer.WriteObjectValue<global::RoxyApi.Numerology.Chart.ChartPostResponse_profile>("profile", Profile);

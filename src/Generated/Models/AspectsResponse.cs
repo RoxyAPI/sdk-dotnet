@@ -24,6 +24,14 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Total number of aspects found after any filters applied.</summary>
         public double? AspectsFound { get; set; }
+        /// <summary>Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::RoxyApi.Models.AspectsResponse_aspectsInterpretation? AspectsInterpretation { get; set; }
+#nullable restore
+#else
+        public global::RoxyApi.Models.AspectsResponse_aspectsInterpretation AspectsInterpretation { get; set; }
+#endif
         /// <summary>Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +93,7 @@ namespace RoxyApi.Models
             {
                 { "aspects", n => { Aspects = n.GetCollectionOfObjectValues<global::RoxyApi.Models.AspectsResponse_aspects>(global::RoxyApi.Models.AspectsResponse_aspects.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "aspectsFound", n => { AspectsFound = n.GetDoubleValue(); } },
+                { "aspectsInterpretation", n => { AspectsInterpretation = n.GetObjectValue<global::RoxyApi.Models.AspectsResponse_aspectsInterpretation>(global::RoxyApi.Models.AspectsResponse_aspectsInterpretation.CreateFromDiscriminatorValue); } },
                 { "date", n => { Date = n.GetStringValue(); } },
                 { "patterns", n => { Patterns = n.GetCollectionOfObjectValues<global::RoxyApi.Models.AspectsResponse_patterns>(global::RoxyApi.Models.AspectsResponse_patterns.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "summary", n => { Summary = n.GetObjectValue<global::RoxyApi.Models.AspectsResponse_summary>(global::RoxyApi.Models.AspectsResponse_summary.CreateFromDiscriminatorValue); } },
@@ -101,6 +110,7 @@ namespace RoxyApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.AspectsResponse_aspects>("aspects", Aspects);
             writer.WriteDoubleValue("aspectsFound", AspectsFound);
+            writer.WriteObjectValue<global::RoxyApi.Models.AspectsResponse_aspectsInterpretation>("aspectsInterpretation", AspectsInterpretation);
             writer.WriteStringValue("date", Date);
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.AspectsResponse_patterns>("patterns", Patterns);
             writer.WriteObjectValue<global::RoxyApi.Models.AspectsResponse_summary>("summary", Summary);

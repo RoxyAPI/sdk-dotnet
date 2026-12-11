@@ -32,7 +32,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Chart sect that selected each formula. Day (diurnal) when the Sun is above the horizon, night (nocturnal) when below. Every lot swaps its two non-Ascendant terms between day and night.</summary>
         public global::RoxyApi.Models.ArabicLotsResponse_sect? Sect { get; set; }
-        /// <summary>Short overview of the lot set for previews and report intros.</summary>
+        /// <summary>Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

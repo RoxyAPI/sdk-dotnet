@@ -15,7 +15,7 @@ namespace RoxyApi.Numerology.Chart
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.</summary>
+        /// <summary>An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Advice { get; set; }
@@ -39,7 +39,7 @@ namespace RoxyApi.Numerology.Chart
 #else
         public string Cycle { get; set; }
 #endif
-        /// <summary>Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.</summary>
+        /// <summary>The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Forecast { get; set; }

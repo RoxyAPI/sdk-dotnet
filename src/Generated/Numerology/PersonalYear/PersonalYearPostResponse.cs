@@ -14,7 +14,7 @@ namespace RoxyApi.Numerology.PersonalYear
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Practical guidance for navigating the year</summary>
+        /// <summary>An invitation for the year, offered as a possibility and tied to the Birth Day.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Advice { get; set; }
@@ -38,7 +38,7 @@ namespace RoxyApi.Numerology.PersonalYear
 #else
         public string Cycle { get; set; }
 #endif
-        /// <summary>Detailed year forecast (200-300 words)</summary>
+        /// <summary>The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Forecast { get; set; }

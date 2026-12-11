@@ -25,6 +25,10 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Date in YYYY-MM-DD format</summary>
         public Date? Date { get; set; }
+        /// <summary>Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it.</summary>
+        public double? Latitude { get; set; }
+        /// <summary>Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth.</summary>
+        public double? Longitude { get; set; }
         /// <summary>Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -70,6 +74,8 @@ namespace RoxyApi.Models
             {
                 { "aspectTypes", n => { AspectTypes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "date", n => { Date = n.GetDateValue(); } },
+                { "latitude", n => { Latitude = n.GetDoubleValue(); } },
+                { "longitude", n => { Longitude = n.GetDoubleValue(); } },
                 { "planets", n => { Planets = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "time", n => { Time = n.GetTimeValue(); } },
                 { "timezone", n => { Timezone = n.GetObjectValue<global::RoxyApi.Models.AspectsRequest.AspectsRequest_timezone>(global::RoxyApi.Models.AspectsRequest.AspectsRequest_timezone.CreateFromDiscriminatorValue); } },
@@ -84,6 +90,8 @@ namespace RoxyApi.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("aspectTypes", AspectTypes);
             writer.WriteDateValue("date", Date);
+            writer.WriteDoubleValue("latitude", Latitude);
+            writer.WriteDoubleValue("longitude", Longitude);
             writer.WriteCollectionOfPrimitiveValues<string>("planets", Planets);
             writer.WriteTimeValue("time", Time);
             writer.WriteObjectValue<global::RoxyApi.Models.AspectsRequest.AspectsRequest_timezone>("timezone", Timezone);

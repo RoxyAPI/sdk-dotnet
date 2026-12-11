@@ -34,7 +34,7 @@ namespace RoxyApi.Astrology.Lilith
         {
         }
         /// <summary>
-        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Models.LilithResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.Astrology.Lilith
             return await RequestAdapter.SendAsync<global::RoxyApi.Models.LilithResponse>(requestInfo, global::RoxyApi.Models.LilithResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -98,7 +98,7 @@ namespace RoxyApi.Astrology.Lilith
             return new global::RoxyApi.Astrology.Lilith.LilithRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+        /// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class LilithRequestBuilderPostQueryParameters 

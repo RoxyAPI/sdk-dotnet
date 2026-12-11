@@ -32,7 +32,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>House system actually used to place the asteroids, after any polar fallback to Whole Sign.</summary>
         public global::RoxyApi.Models.AsteroidsResponse_houseSystem? HouseSystem { get; set; }
-        /// <summary>Short overview of the asteroid set for previews and report intros.</summary>
+        /// <summary>The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

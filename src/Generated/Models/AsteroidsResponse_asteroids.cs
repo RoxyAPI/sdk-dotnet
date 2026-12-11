@@ -18,7 +18,7 @@ namespace RoxyApi.Models
         public double? Degree { get; set; }
         /// <summary>Natal house placement (1 to 12) from the selected house system and birth location.</summary>
         public int? House { get; set; }
-        /// <summary>Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language.</summary>
+        /// <summary>Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

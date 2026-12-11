@@ -32,7 +32,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.LilithResponse_lilith> Lilith { get; set; }
 #endif
-        /// <summary>Short overview of both variants for previews and report intros.</summary>
+        /// <summary>Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

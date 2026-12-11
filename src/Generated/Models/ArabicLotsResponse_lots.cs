@@ -32,7 +32,7 @@ namespace RoxyApi.Models
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language.</summary>
+        /// <summary>One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

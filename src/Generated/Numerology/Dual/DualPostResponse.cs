@@ -32,7 +32,7 @@ namespace RoxyApi.Numerology.Dual
 #else
         public string Name { get; set; }
 #endif
-        /// <summary>Plain-language comparison of the two systems for this name.</summary>
+        /// <summary>What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get; set; }

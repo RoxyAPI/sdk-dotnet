@@ -18,7 +18,7 @@ namespace RoxyApi.Models
         public double? Degree { get; set; }
         /// <summary>House placement (1 to 12) in the selected house system, the area of life where the Lilith theme plays out.</summary>
         public int? House { get; set; }
-        /// <summary>Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language.</summary>
+        /// <summary>Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

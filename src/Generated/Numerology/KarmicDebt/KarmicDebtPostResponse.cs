@@ -32,7 +32,7 @@ namespace RoxyApi.Numerology.KarmicDebt
 #else
         public List<global::RoxyApi.Numerology.KarmicDebt.KarmicDebtPostResponse_meanings> Meanings { get; set; }
 #endif
-        /// <summary>Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.</summary>
+        /// <summary>A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Message { get; set; }

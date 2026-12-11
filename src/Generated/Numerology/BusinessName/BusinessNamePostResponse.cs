@@ -34,7 +34,7 @@ namespace RoxyApi.Numerology.BusinessName
 #endif
         /// <summary>True when the compound number is one of Cheiro fortunate compounds, an extra positive signal layered over the root rating.</summary>
         public bool? FavorableCompound { get; set; }
-        /// <summary>Plain-language guidance for using this number as a brand.</summary>
+        /// <summary>A conditional note on the kind of offer the root suits, read with the compound beside it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Guidance { get; set; }
@@ -70,7 +70,7 @@ namespace RoxyApi.Numerology.BusinessName
         public global::RoxyApi.Numerology.BusinessName.BusinessNamePostResponse_rating? Rating { get; set; }
         /// <summary>Single-digit business root (1 to 9), the outward commercial expression.</summary>
         public double? Root { get; set; }
-        /// <summary>One-line plain-language verdict for the business name.</summary>
+        /// <summary>The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

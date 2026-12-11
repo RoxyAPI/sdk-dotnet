@@ -14,7 +14,7 @@ namespace RoxyApi.Numerology.Compatibility
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Practical relationship advice</summary>
+        /// <summary>The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Advice { get; set; }
@@ -22,7 +22,7 @@ namespace RoxyApi.Numerology.Compatibility
 #else
         public string Advice { get; set; }
 #endif
-        /// <summary>Potential relationship challenges</summary>
+        /// <summary>Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Challenges { get; set; }
@@ -64,7 +64,7 @@ namespace RoxyApi.Numerology.Compatibility
 #else
         public global::RoxyApi.Numerology.Compatibility.CompatibilityPostResponse_soulUrge SoulUrge { get; set; }
 #endif
-        /// <summary>Key relationship strengths</summary>
+        /// <summary>What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Strengths { get; set; }
