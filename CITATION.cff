@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "RoxyAPI .NET SDK"
-abstract: "Official .NET SDK for RoxyAPI. Astrology, Vedic astrology, numerology, tarot, and more across multiple spiritual intelligence domains behind one API key. Fully typed, MCP ready."
+abstract: "Astrology API SDK for C# and .NET: 261+ endpoints across 18+ insight domains on one key, verified against NASA JPL Horizons. Typed, MCP ready."
 authors:
   - name: "RoxyAPI"
 url: "https://github.com/RoxyAPI/sdk-dotnet"

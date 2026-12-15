@@ -16,14 +16,14 @@
     <Authors>RoxyAPI</Authors>
     <Company>RoxyAPI</Company>
     <Product>RoxyAPI .NET SDK</Product>
-    <Description>Official .NET SDK for RoxyAPI. Astrology, Vedic astrology, numerology, tarot, and more across multiple spiritual intelligence domains behind one API key. Fully typed, generated from the OpenAPI spec, MCP ready. Add natal charts, kundli, horoscopes, and tarot to .NET apps and AI agents.</Description>
+    <Description>Astrology API SDK for C# and .NET: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Typed, MCP ready.</Description>
     <PackageProjectUrl>https://roxyapi.com/docs/sdk</PackageProjectUrl>
     <RepositoryUrl>https://github.com/RoxyAPI/sdk-dotnet</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
-    <PackageTags>astrology;vedic-astrology;tarot;numerology;horoscope;kundli;birth-chart;natal-chart;iching;crystals;dreams;biorhythm;human-design;spiritual;api;sdk;openapi;mcp;ai-agent;roxy</PackageTags>
+    <PackageTags>astrology;vedic;vedic-astrology;tarot;numerology;horoscope;kundli;birth-chart;natal-chart;iching;crystals;dreams;biorhythm;human-design;spiritual;api;sdk;openapi;mcp;ai-agent;roxy</PackageTags>
   </PropertyGroup>
 
   <PropertyGroup Label="Reproducible build">

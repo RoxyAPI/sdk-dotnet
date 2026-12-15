@@ -7,11 +7,13 @@
 [![API Reference](https://img.shields.io/badge/api%20reference-roxyapi.com-blue)](https://roxyapi.com/api-reference)
 [![Pricing](https://img.shields.io/badge/pricing-roxyapi.com-blue)](https://roxyapi.com/pricing)
 
-The .NET SDK for astrology, Vedic astrology, numerology, tarot, and more.
+Astrology API SDK for C# and .NET: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Typed, MCP ready.
 
-One API key. Fully typed. Verified against NASA JPL Horizons.
+[RoxyAPI](https://roxyapi.com) is the data layer for insight, belief and prediction products, built for C# and .NET apps, backends and AI agents: 261+ endpoints across 18+ domains on one key, interpretations in 10+ languages.
 
-The fastest way to add natal charts, daily horoscopes, synastry, Vedic kundli, tarot spreads, numerology, human design bodygraphs, and transit forecasts to ASP.NET Core, Blazor, MAUI, Unity, and AI agents. 18+ domains behind a single [Roxy](https://roxyapi.com) subscription, interpretations in 10+ languages, generated from the OpenAPI spec so new endpoints appear the day they ship.
+231 of 231 planet positions verified against NASA JPL Horizons in the [open benchmark](https://roxyapi.github.io/astrology-api-benchmark/).
+
+A free daily allowance, no account needed; plans from $39 a month for every domain. [Pricing](https://roxyapi.com/pricing).
 
 ## Install
 
@@ -481,7 +483,7 @@ var birthstone = await roxy.Crystals.Birthstone[1].GetAsync();
 
 ### 16. Dream interpretation API (symbol dictionary, search)
 
-A 2,000+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
+A 2,200+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
 
 ```csharp
 // Symbol detail. Every "what does it mean to dream about X" page lands here.
@@ -546,7 +548,7 @@ var roxy = new RoxyClient(adapter);
 
 ## Multi-language responses
 
-Interpretations and editorial text are available in 10 languages: English (`en`), Turkish (`tr`), German (`de`), Spanish (`es`), French (`fr`), Hindi (`hi`), Portuguese (`pt`), Russian (`ru`), Chinese Simplified (`zh-Hans`), Chinese Traditional (`zh-Hant`). Pass `Lang` on any supported endpoint through the query configuration:
+Interpretations and editorial text are available in 10+ languages: English (`en`), Turkish (`tr`), German (`de`), Spanish (`es`), French (`fr`), Hindi (`hi`), Portuguese (`pt`), Russian (`ru`), Chinese Simplified (`zh-Hans`), Chinese Traditional (`zh-Hant`). Pass `Lang` on any supported endpoint through the query configuration:
 
 ```csharp
 // Lang is a generated enum scoped to its own endpoint: using RoxyApi.Tarot.Daily;
