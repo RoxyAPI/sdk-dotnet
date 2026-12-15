@@ -23,7 +23,7 @@ namespace RoxyApi.Models
         public Time? BirthTime { get; set; }
         /// <summary>Civil date to read, YYYY-MM-DD in the request timezone. Defaults to today (UTC). The Moon windows cover this date from midnight to midnight.</summary>
         public Date? Date { get; set; }
-        /// <summary>Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Override it to run your own school: the two lists may not share a house.</summary>
+        /// <summary>Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? GainHouses { get; set; }
@@ -35,7 +35,7 @@ namespace RoxyApi.Models
         public double? Latitude { get; set; }
         /// <summary>Birth longitude in decimal degrees, east positive.</summary>
         public double? Longitude { get; set; }
-        /// <summary>Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6 and 8 and 12. Override it to run your own school: the two lists may not share a house.</summary>
+        /// <summary>Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6, 8, and 12. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? LossHouses { get; set; }

@@ -14,7 +14,7 @@ namespace RoxyApi.Kabbalah.Compatibility
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Which band the composite falls in: high, moderate or low. Derived from the score, always English.</summary>
+        /// <summary>Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Band { get; set; }
@@ -54,7 +54,7 @@ namespace RoxyApi.Kabbalah.Compatibility
 #else
         public string Reading { get; set; }
 #endif
-        /// <summary>The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.</summary>
+        /// <summary>The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.</summary>
         public double? Score { get; set; }
         /// <summary>The second property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

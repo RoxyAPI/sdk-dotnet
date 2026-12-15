@@ -14,7 +14,7 @@ namespace RoxyApi.Kabbalah.Compatibility
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Machine identifier of the component.</summary>
+        /// <summary>Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -22,11 +22,11 @@ namespace RoxyApi.Kabbalah.Compatibility
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>Whether the component found anything at all.</summary>
+        /// <summary>Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.</summary>
         public bool? Matched { get; set; }
-        /// <summary>The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.</summary>
+        /// <summary>The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.</summary>
         public double? Maximum { get; set; }
-        /// <summary>What this component contributed.</summary>
+        /// <summary>What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.</summary>
         public double? Points { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::RoxyApi.Kabbalah.Compatibility.CompatibilityPostResponse_components"/> and sets the default values.

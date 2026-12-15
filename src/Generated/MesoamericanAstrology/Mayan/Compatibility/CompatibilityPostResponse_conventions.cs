@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 {
     /// <summary>
-    /// The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+    /// The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CompatibilityPostResponse_conventions : IAdditionalDataHolder, IParsable

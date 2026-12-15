@@ -34,7 +34,7 @@ namespace RoxyApi.Kabbalah.Compatibility
         {
         }
         /// <summary>
-        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Kabbalah.Compatibility.CompatibilityPostResponse"/></returns>
         /// <param name="body">The two names to compare. Each side takes the Latin field or the Hebrew one, never both: which one you send decides whether a transliteration step runs for that side.</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.Kabbalah.Compatibility
             return await RequestAdapter.SendAsync<global::RoxyApi.Kabbalah.Compatibility.CompatibilityPostResponse>(requestInfo, global::RoxyApi.Kabbalah.Compatibility.CompatibilityPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The two names to compare. Each side takes the Latin field or the Hebrew one, never both: which one you send decides whether a transliteration step runs for that side.</param>
@@ -98,7 +98,7 @@ namespace RoxyApi.Kabbalah.Compatibility
             return new global::RoxyApi.Kabbalah.Compatibility.CompatibilityRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+        /// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CompatibilityRequestBuilderPostQueryParameters 

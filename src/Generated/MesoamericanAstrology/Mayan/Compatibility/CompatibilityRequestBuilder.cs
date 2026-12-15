@@ -34,7 +34,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
         {
         }
         /// <summary>
-        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -67,7 +67,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
             return await RequestAdapter.SendAsync<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse>(requestInfo, global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -98,7 +98,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
             return new global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+        /// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class CompatibilityRequestBuilderPostQueryParameters 

@@ -30,7 +30,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_aspectBreakdown AspectBreakdown { get; set; }
 #endif
-        /// <summary>Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.</summary>
+        /// <summary>Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_categories? Categories { get; set; }
@@ -70,7 +70,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public List<global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_keyAspects> KeyAspects { get; set; }
 #endif
-        /// <summary>Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.</summary>
+        /// <summary>Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.</summary>
         public double? OverallScore { get; set; }
         /// <summary>Summary of key planetary positions for both people. Includes the four planets most relevant to relationship compatibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

@@ -72,7 +72,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.AnnualForecast
 #else
         public string Quality { get; set; }
 #endif
-        /// <summary>Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.</summary>
+        /// <summary>Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TransformsTo { get; set; }
@@ -80,7 +80,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.AnnualForecast
 #else
         public string TransformsTo { get; set; }
 #endif
-        /// <summary>Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.</summary>
+        /// <summary>Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }

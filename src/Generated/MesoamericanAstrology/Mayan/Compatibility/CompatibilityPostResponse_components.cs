@@ -14,9 +14,9 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.</summary>
+        /// <summary>Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.</summary>
         public bool? Holds { get; set; }
-        /// <summary>Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.</summary>
+        /// <summary>Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Id { get; set; }
@@ -24,7 +24,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #else
         public string Id { get; set; }
 #endif
-        /// <summary>One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.</summary>
+        /// <summary>One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Reading { get; set; }
@@ -32,7 +32,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #else
         public string Reading { get; set; }
 #endif
-        /// <summary>Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.</summary>
+        /// <summary>Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.</summary>
         public double? Weight { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components"/> and sets the default values.

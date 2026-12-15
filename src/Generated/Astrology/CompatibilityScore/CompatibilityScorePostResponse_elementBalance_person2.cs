@@ -8,20 +8,20 @@ using System;
 namespace RoxyApi.Astrology.CompatibilityScore
 {
     /// <summary>
-    /// Element distribution across person 2 natal planets.
+    /// Element distribution of person 2, the same counts as elementDistribution on natal-chart.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CompatibilityScorePostResponse_elementBalance_person2 : IAdditionalDataHolder, IParsable
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Count of planets in air signs (Gemini, Libra, Aquarius).</summary>
+        /// <summary>Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).</summary>
         public double? Air { get; set; }
-        /// <summary>Count of planets in earth signs (Taurus, Virgo, Capricorn).</summary>
+        /// <summary>Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).</summary>
         public double? Earth { get; set; }
-        /// <summary>Count of planets in fire signs (Aries, Leo, Sagittarius).</summary>
+        /// <summary>Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).</summary>
         public double? Fire { get; set; }
-        /// <summary>Count of planets in water signs (Cancer, Scorpio, Pisces).</summary>
+        /// <summary>Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).</summary>
         public double? Water { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_elementBalance_person2"/> and sets the default values.

@@ -14,7 +14,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.</summary>
+        /// <summary>The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components>? Components { get; set; }
@@ -22,7 +22,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #else
         public List<global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_components> Components { get; set; }
 #endif
-        /// <summary>The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.</summary>
+        /// <summary>The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_conventions? Conventions { get; set; }
@@ -56,7 +56,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #else
         public global::RoxyApi.MesoamericanAstrology.Mayan.Compatibility.CompatibilityPostResponse_personB PersonB { get; set; }
 #endif
-        /// <summary>A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.</summary>
+        /// <summary>A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.</summary>
         public double? Score { get; set; }
         /// <summary>One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -66,7 +66,7 @@ namespace RoxyApi.MesoamericanAstrology.Mayan.Compatibility
 #else
         public string Summary { get; set; }
 #endif
-        /// <summary>Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.</summary>
+        /// <summary>Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Verdict { get; set; }

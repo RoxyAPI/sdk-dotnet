@@ -22,7 +22,7 @@ namespace RoxyApi.Astrology.Synastry
 #else
         public global::RoxyApi.Astrology.Synastry.SynastryPostResponse_analysis Analysis { get; set; }
 #endif
-        /// <summary>Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.</summary>
+        /// <summary>Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.</summary>
         public double? CompatibilityScore { get; set; }
         /// <summary>All inter-chart (synastry) aspects between person 1 and person 2 planets. Each aspect reveals a specific dynamic in the relationship.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

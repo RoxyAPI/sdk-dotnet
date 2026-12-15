@@ -26,7 +26,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.Compatibility
 #endif
         /// <summary>How many of the interactions bind the two charts together.</summary>
         public double? HarmoniousCount { get; set; }
-        /// <summary>Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.</summary>
+        /// <summary>Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::RoxyApi.ChineseAstrology.Bazi.Compatibility.CompatibilityPostResponse_interactions>? Interactions { get; set; }
@@ -50,7 +50,7 @@ namespace RoxyApi.ChineseAstrology.Bazi.Compatibility
 #else
         public global::RoxyApi.ChineseAstrology.Bazi.Compatibility.CompatibilityPostResponse_personB PersonB { get; set; }
 #endif
-        /// <summary>Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.</summary>
+        /// <summary>Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.</summary>
         public double? Score { get; set; }
         /// <summary>The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

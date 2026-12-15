@@ -23,7 +23,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public string Description { get; set; }
 #endif
-        /// <summary>Element distribution across person 1 natal planets.</summary>
+        /// <summary>Element distribution of person 1, the same counts as elementDistribution on natal-chart.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_elementBalance_person1? Person1 { get; set; }
@@ -31,7 +31,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_elementBalance_person1 Person1 { get; set; }
 #endif
-        /// <summary>Element distribution across person 2 natal planets.</summary>
+        /// <summary>Element distribution of person 2, the same counts as elementDistribution on natal-chart.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_elementBalance_person2? Person2 { get; set; }

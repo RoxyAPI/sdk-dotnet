@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.Astrology.CompatibilityScore
 {
     /// <summary>
-    /// Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+    /// Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CompatibilityScorePostResponse_categories : IAdditionalDataHolder, IParsable
