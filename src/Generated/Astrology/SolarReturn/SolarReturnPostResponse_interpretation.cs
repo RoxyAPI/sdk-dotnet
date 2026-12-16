@@ -15,6 +15,14 @@ namespace RoxyApi.Astrology.SolarReturn
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The full reading of the year: the rising sign and its traditional ruler with the house it sits in, the house of the Sun, the sign and house of the Moon, and the planets on the angles. Every sign, house and planet it names is one this response returns; one birth and one return year read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Detailed { get; set; }
+#nullable restore
+#else
+        public string Detailed { get; set; }
+#endif
         /// <summary>Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,7 +39,7 @@ namespace RoxyApi.Astrology.SolarReturn
 #else
         public string Purpose { get; set; }
 #endif
-        /// <summary>Narrative overview of the solar return year themes and energy.</summary>
+        /// <summary>The year in two sentences: the return date, the rising sign and the house of the Sun, then what each brings to the months until the next birthday.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }
@@ -64,6 +72,7 @@ namespace RoxyApi.Astrology.SolarReturn
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "detailed", n => { Detailed = n.GetStringValue(); } },
                 { "keyThemes", n => { KeyThemes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "purpose", n => { Purpose = n.GetStringValue(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
@@ -76,6 +85,7 @@ namespace RoxyApi.Astrology.SolarReturn
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("detailed", Detailed);
             writer.WriteCollectionOfPrimitiveValues<string>("keyThemes", KeyThemes);
             writer.WriteStringValue("purpose", Purpose);
             writer.WriteStringValue("summary", Summary);

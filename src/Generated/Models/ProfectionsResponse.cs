@@ -25,7 +25,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.ProfectionsResponse_birthDetails BirthDetails { get; set; }
 #endif
-        /// <summary>Plain language reading of the profection year, combining the profected house theme, the profected sign, and the lord of the year. Localized to the requested language.</summary>
+        /// <summary>A reading of the profection year written to you: the house the year falls on and its sign, what that house and the lord of the year bring, the natal house the lord sits in, and its dignity there or the manner of its sign. Every sign, house and planet it names is one this response returns; one birth reads one text through the whole profection year.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

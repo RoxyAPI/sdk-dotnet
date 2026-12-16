@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace RoxyApi.Astrology.PlanetaryReturns
 {
-    /// <summary>Planet for the return calculation. Supports Mercury (~88 days), Venus (~225 days), Mars (~687 days), Jupiter (~12 years), and Saturn (~29 years). Saturn return is a major life milestone in Western astrology.</summary>
+    /// <summary>Planet for the return calculation. Time between returns as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Saturn return is a major life milestone in Western astrology.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PlanetaryReturnsPostRequestBody_planet
     {

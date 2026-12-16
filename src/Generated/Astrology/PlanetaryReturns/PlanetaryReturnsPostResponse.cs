@@ -14,7 +14,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Approximate orbital period for this planet. Mercury ~88 days, Venus ~225 days, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years.</summary>
+        /// <summary>Approximate time between two returns of this planet as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Around a retrograde the planet can cross its natal degree up to three times within weeks, and those crossings count as one return.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ApproximateCycle { get; set; }
@@ -62,7 +62,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
 #else
         public global::RoxyApi.Astrology.PlanetaryReturns.PlanetaryReturnsPostResponse_natalPlanetPosition NatalPlanetPosition { get; set; }
 #endif
-        /// <summary>Planet whose return was calculated. Each planet has a different orbital period and return significance.</summary>
+        /// <summary>Planet whose return was calculated. Each planet returns on its own cycle and carries its own significance.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Planet { get; set; }

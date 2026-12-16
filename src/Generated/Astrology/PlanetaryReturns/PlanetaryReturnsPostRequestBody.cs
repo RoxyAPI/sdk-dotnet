@@ -27,7 +27,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
         public double? Latitude { get; set; }
         /// <summary>Longitude of the return location in decimal degrees (-180 to 180).</summary>
         public double? Longitude { get; set; }
-        /// <summary>Planet for the return calculation. Supports Mercury (~88 days), Venus (~225 days), Mars (~687 days), Jupiter (~12 years), and Saturn (~29 years). Saturn return is a major life milestone in Western astrology.</summary>
+        /// <summary>Planet for the return calculation. Time between returns as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Saturn return is a major life milestone in Western astrology.</summary>
         public global::RoxyApi.Astrology.PlanetaryReturns.PlanetaryReturnsPostRequestBody_planet? Planet { get; set; }
         /// <summary>Decimal hours from UTC OR IANA name (e.g. &quot;America/New_York&quot;). IANA resolved to the DST-correct offset for the birthDate. Output datetime is adjusted to this timezone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER

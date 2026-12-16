@@ -15,6 +15,14 @@ namespace RoxyApi.Astrology.PlanetaryReturns
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The full reading of the cycle: what the planet renews and where its house in the return chart focuses it, an inward turn when it is retrograde at the return, and for Jupiter and Saturn which return this is, counted from the dates, and the life stage it opens. Every sign, house and planet it names is one this response returns; one birth and one return read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Detailed { get; set; }
+#nullable restore
+#else
+        public string Detailed { get; set; }
+#endif
         /// <summary>Key life themes activated during this return cycle. Focus areas vary by planet: Jupiter brings expansion, Saturn brings structure and responsibility.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -23,7 +31,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
 #else
         public List<string> KeyThemes { get; set; }
 #endif
-        /// <summary>Narrative overview of this planetary return cycle and its significance for personal development.</summary>
+        /// <summary>The cycle in two sentences: the return date, the sign the planet comes back to and its house in the return chart, then what the new cycle renews there.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }
@@ -56,6 +64,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "detailed", n => { Detailed = n.GetStringValue(); } },
                 { "keyThemes", n => { KeyThemes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
             };
@@ -67,6 +76,7 @@ namespace RoxyApi.Astrology.PlanetaryReturns
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("detailed", Detailed);
             writer.WriteCollectionOfPrimitiveValues<string>("keyThemes", KeyThemes);
             writer.WriteStringValue("summary", Summary);
             writer.WriteAdditionalData(AdditionalData);

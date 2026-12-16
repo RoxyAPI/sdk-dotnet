@@ -15,6 +15,14 @@ namespace RoxyApi.Astrology.LunarReturn
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The full reading of the month: the house of the Moon, read first, with its weight when that house is an angle, then the rising sign as the manner you meet the weeks with. Every sign and house it names is one this response returns; one birth and one return read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\n\n).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Detailed { get; set; }
+#nullable restore
+#else
+        public string Detailed { get; set; }
+#endif
         /// <summary>Key emotional patterns, domestic themes, and self-care priorities for this lunar month.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -31,7 +39,7 @@ namespace RoxyApi.Astrology.LunarReturn
 #else
         public string Purpose { get; set; }
 #endif
-        /// <summary>Narrative overview of the monthly emotional themes and lunar cycle focus areas.</summary>
+        /// <summary>The month in two sentences: the return date, the house of the Moon and the rising sign, then what each brings to the weeks until the next lunar return.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }
@@ -64,6 +72,7 @@ namespace RoxyApi.Astrology.LunarReturn
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "detailed", n => { Detailed = n.GetStringValue(); } },
                 { "keyThemes", n => { KeyThemes = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "purpose", n => { Purpose = n.GetStringValue(); } },
                 { "summary", n => { Summary = n.GetStringValue(); } },
@@ -76,6 +85,7 @@ namespace RoxyApi.Astrology.LunarReturn
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("detailed", Detailed);
             writer.WriteCollectionOfPrimitiveValues<string>("keyThemes", KeyThemes);
             writer.WriteStringValue("purpose", Purpose);
             writer.WriteStringValue("summary", Summary);
