@@ -30,7 +30,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.AstrocartographyResponse_lines> Lines { get; set; }
 #endif
-        /// <summary>Short overview of the astrocartography map for previews and report intros.</summary>
+        /// <summary>Overview of the astrocartography map for previews and report intros: the Midheaven lines that run together (else the Sun and the Moon on their own meridians) with what each of those bodies brings, any extra bodies, and one line to try first.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

@@ -30,7 +30,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.LocalSpaceResponse_bodies> Bodies { get; set; }
 #endif
-        /// <summary>One-line overview of the local space map.</summary>
+        /// <summary>Overview of the local space map: the busiest bearing with every body on it, the body nearest the horizon at birth, and one bearing to try.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

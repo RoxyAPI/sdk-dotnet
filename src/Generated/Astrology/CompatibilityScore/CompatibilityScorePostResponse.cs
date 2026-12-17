@@ -54,7 +54,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public global::RoxyApi.Astrology.CompatibilityScore.CompatibilityScorePostResponse_elementBalance ElementBalance { get; set; }
 #endif
-        /// <summary>Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.</summary>
+        /// <summary>The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }
@@ -96,7 +96,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
 #else
         public List<string> Strengths { get; set; }
 #endif
-        /// <summary>Narrative overview of the relationship compatibility, highlighting the dominant themes.</summary>
+        /// <summary>Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Summary { get; set; }

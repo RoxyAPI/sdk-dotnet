@@ -28,7 +28,7 @@ namespace RoxyApi.Models
 #else
         public string CompassDirection { get; set; }
 #endif
-        /// <summary>Plain-language reading of what travelling or facing along this body line tends to emphasize. Localized when a translation exists.</summary>
+        /// <summary>Plain-language reading of this body line: what the body carries along its compass point and one thing to try that way, with its height at birth when notable. Localized when a translation exists.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Interpretation { get; set; }

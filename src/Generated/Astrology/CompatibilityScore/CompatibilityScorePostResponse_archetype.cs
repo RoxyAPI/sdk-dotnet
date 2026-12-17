@@ -15,7 +15,7 @@ namespace RoxyApi.Astrology.CompatibilityScore
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Narrative description of the relationship archetype and what it means.</summary>
+        /// <summary>The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }

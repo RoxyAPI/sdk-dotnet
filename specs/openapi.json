@@ -2612,7 +2612,7 @@
                     },
                     "interpretation": {
                       "type": "string",
-                      "example": "Your Sun Midheaven line (self-awareness and ego) runs through places where these themes come forward in your public life, career, and reputation. Living or working along this line tends to push this part of you into the spotlight.",
+                      "example": "The Sun fills your Midheaven all along 96 degrees west, hinting that the work you want to be known for may find a wider, readier audience.",
                       "description": "Plain language meaning of this Midheaven planetary line for relocation, suitable for chart reports and AI agents."
                     }
                   },
@@ -2632,7 +2632,7 @@
                     },
                     "interpretation": {
                       "type": "string",
-                      "example": "Your Sun Imum Coeli line (self-awareness and ego) runs through places where these themes settle into your home, family, and inner foundations. This line deepens your sense of roots and private life.",
+                      "example": "Track the IC of the Sun along 84 degrees east, and here self-respect can deepen through tending the space you return to each night.",
                       "description": "Plain language meaning of this Imum Coeli planetary line for relocation, suitable for chart reports and AI agents."
                     }
                   },
@@ -2678,7 +2678,7 @@
                     },
                     "interpretation": {
                       "type": "string",
-                      "example": "Your Sun Ascendant line (self-awareness and ego) runs through places where these themes color your identity, vitality, and how you first come across to others. This part of you feels switched on here.",
+                      "example": "The Sun on this Ascendant hints that a playful, generous presence could make others glad you arrived. Beyond roughly 69 degrees north or south, it stops.",
                       "description": "Plain language meaning of this rising (Ascendant) planetary line for relocation, suitable for chart reports and AI agents."
                     }
                   },
@@ -2725,7 +2725,7 @@
                     },
                     "interpretation": {
                       "type": "string",
-                      "example": "Your Sun Descendant line (self-awareness and ego) runs through places where these themes shape your close relationships, partnerships, and the people you attract. Connection themes stand out along this line.",
+                      "example": "Here the Sun occupies your Descendant: one-to-one bonds tend to bring out your self-belief, often through people who shine.",
                       "description": "Plain language meaning of this setting (Descendant) planetary line for relocation, suitable for chart reports and AI agents."
                     }
                   },
@@ -2751,8 +2751,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Astrocartography lines for 1990-07-15. 10 bodies, each with Midheaven, Imum Coeli, Ascendant, and Descendant lines mapping where their themes turn angular worldwide for relocation planning.",
-            "description": "Short overview of the astrocartography map for previews and report intros."
+            "example": "Near 96 degrees west, Jupiter joins the Sun on your Midheaven, a stirring pair. Jupiter suggests that faith in good outcomes may lift everyone around you, and the Sun adds that creative courage might ask for a canvas to show what you make. Let Mercury near 81 degrees west be your first Midheaven pin.",
+            "description": "Overview of the astrocartography map for previews and report intros: the Midheaven lines that run together (else the Sun and the Moon on their own meridians) with what each of those bodies brings, any extra bodies, and one line to try first."
           }
         },
         "required": [
@@ -3411,8 +3411,8 @@
                 },
                 "interpretation": {
                   "type": "string",
-                  "example": "Your Sun line points southeast from your birthplace. Travelling or facing this direction tends to emphasize Self-awareness and ego in your daily experience.",
-                  "description": "Plain-language reading of what travelling or facing along this body line tends to emphasize. Localized when a translation exists."
+                  "example": "The Sun sets your urge to lead the way on the southwest bearing; a day spent somewhere in that quarter may remind you what you hope to build. At the hour of birth, the Sun was lifted well clear of the earth, lending its concerns a confident voice.",
+                  "description": "Plain-language reading of this body line: what the body carries along its compass point and one thing to try that way, with its height at birth when notable. Localized when a translation exists."
                 }
               },
               "required": [
@@ -3429,8 +3429,8 @@
           },
           "summary": {
             "type": "string",
-            "example": "Local space directional map of 10 celestial bodies seen from latitude 40.7128, longitude -74.006. 6 of them sit above the horizon at the birth moment.",
-            "description": "One-line overview of the local space map."
+            "example": "Your lead is split: Uranus and Neptune to the east-northeast; the Sun and Jupiter to the southwest; the Moon and Mars to the west-northwest. Uppermost at your birth rode Mercury, giving those themes a public stage. If a free afternoon opens up, wander east-northeast and let curiosity steer.",
+            "description": "Overview of the local space map: the busiest bearing with every body on it, the body nearest the horizon at birth, and one bearing to try."
           }
         },
         "required": [
@@ -4934,7 +4934,7 @@
           },
           "summary": {
             "type": "string",
-            "example": "At age 35, the annual profection activates house 12 in Libra, making Venus the lord of the year for 2025-08-04.",
+            "example": "On August 4, 2025, at age 35, the annual profection activates your twelfth house in Libra, and Venus is the lord of the year.",
             "description": "Short overview of the profection year for previews and report intros."
           }
         },
@@ -8239,7 +8239,7 @@
           },
           "total": {
             "type": "number",
-            "example": 24.5,
+            "example": 17,
             "description": "Total Ashtakoot Gun Milan score out of 36. Scores above 18 are considered compatible for marriage. Higher scores indicate stronger marital harmony."
           },
           "maxScore": {
@@ -8249,25 +8249,33 @@
           },
           "percentage": {
             "type": "number",
-            "example": 68.1,
+            "example": 47.22222222222222,
             "description": "Compatibility percentage derived from total/maxScore. Above 50% (18/36) is the traditional minimum threshold for marriage compatibility."
           },
           "isCompatible": {
             "type": "boolean",
-            "example": true,
+            "example": false,
             "description": "True when percentage \u003E= 50% (18/36 minimum). Based on the traditional Ashtakoot Gun Milan threshold used by Vedic astrologers for kundli matching."
           },
           "recommendation": {
             "type": "string",
-            "example": "Union is recommended",
-            "description": "Human-readable marriage recommendation based on overall score and dosha analysis. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score)."
+            "example": "Union is not recommended due to Nadi Dosha and Bhakoot Dosha",
+            "description": "Short marriage verdict based on overall score and dosha analysis, sized for a badge. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score)."
+          },
+          "interpretation": {
+            "type": "string",
+            "example": "The clearest strength of the sheet lies in Gana, where you share a soft touch, preferring patience to force. Your total reaches 17 of 36, below the halfway line Gun Milan sets. Your stars meet in the Madhya nadi, which raises a Nadi Dosha that none of its exceptions removes. The count between Vrishchika and Karka forms a Bhakoot Dosha, a caution tradition asks you to weigh, and nothing in the sign lords lifts it. Yoni gives 2 of 4, and learning how the other likes to be cared for closes much of the gap. A standing dosha weighs more than any total, so matchmakers turn to both full charts before saying more.",
+            "description": "Whole-match Gun Milan reading in one paragraph, addressed to the couple: the score band, the kootas at full marks and what the heaviest of them carries, each Nadi or Bhakoot dosha with the classical rule that cancels it, the koota furthest from full, and a closing note that follows the verdict. Deterministic: the same two births always read the same text."
           },
           "doshas": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "example": [],
+            "example": [
+              "Nadi Dosha",
+              "Bhakoot Dosha"
+            ],
             "description": "List of active (uncancelled) doshas in the matching. Doshas that meet classical cancellation conditions from Muhurta Martanda or BPHS are excluded from this array and appear in doshaCancellations instead. Common doshas: Nadi Dosha (same Nadi type, 0/8 points), Bhakoot Dosha (inauspicious Moon sign distance, 0/7 points). Empty array when no doshas are present or all detected doshas are cancelled."
           },
           "doshaCancellations": {
@@ -8315,18 +8323,18 @@
                 },
                 "person1": {
                   "type": "string",
-                  "example": "Vaishya",
+                  "example": "Brahmin",
                   "description": "Classification of person 1 for this koota (e.g. Vaishya for Varna, Chatushpada for Vashya, Sheep for Yoni)."
                 },
                 "person2": {
                   "type": "string",
-                  "example": "Shudra",
+                  "example": "Brahmin",
                   "description": "Classification of person 2 for this koota."
                 },
                 "description": {
                   "type": "string",
-                  "example": "Spiritual compatibility and mutual respect",
-                  "description": "Human-readable explanation of what this koota category evaluates."
+                  "example": "With Brahmin as the varna you share, your inner callings run along matching lines, worth the only point this measure holds.",
+                  "description": "Reading of this koota for the couple: both classes (person1 and person2) named, how the tradition relates them, and what the points they earn mean in daily life. Directional kootas count from the first or second birth star."
                 }
               },
               "required": [
@@ -8338,7 +8346,7 @@
                 "description"
               ]
             },
-            "description": "Detailed breakdown of compatibility scores across all 8 Ashtakoot kootas. Each category evaluates a different aspect of marital compatibility: temperament, physical, mental, financial, and health."
+            "description": "Breakdown of all 8 Ashtakoot kootas in sheet order, each scored and read for the couple. Each koota weighs a different side of the match: shared purpose, mutual influence, daily rhythm, instinct, outlook, temperament, the shared home, and the nadi channel."
           }
         },
         "required": [
@@ -8348,6 +8356,7 @@
           "percentage",
           "isCompatible",
           "recommendation",
+          "interpretation",
           "doshas",
           "doshaCancellations",
           "breakdown"
@@ -27882,18 +27891,18 @@
                           "properties": {
                             "person1Sign": {
                               "type": "string",
-                              "example": "Taurus",
+                              "example": "Cancer",
                               "description": "Person 1 sign for this planet."
                             },
                             "person2Sign": {
                               "type": "string",
-                              "example": "Scorpio",
+                              "example": "Aries",
                               "description": "Person 2 sign for this planet."
                             },
                             "description": {
                               "type": "string",
-                              "example": "Taurus and Scorpio combine earth and water core energy. Naturally nurturing and fertile. Water nourishes steady growth while Earth provides a stable container. This combination creates deep security and emotional safety. Your modalities (fixed and fixed) add another layer: Deeply committed and determined. Shared resolve can move mountains, though finding room for compromise keeps the relationship from becoming a standoff.",
-                              "description": "Narrative analysis of how these two signs interact through this planet."
+                              "example": "Compare your Sun in Cancer with their Sun in Aries: your quiet intuition often sees where their enthusiasm is heading before they do.",
+                              "description": "How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets."
                             }
                           },
                           "required": [
@@ -27908,18 +27917,18 @@
                           "properties": {
                             "person1Sign": {
                               "type": "string",
-                              "example": "Aquarius",
+                              "example": "Aries",
                               "description": "Person 1 sign for this planet."
                             },
                             "person2Sign": {
                               "type": "string",
-                              "example": "Pisces",
+                              "example": "Libra",
                               "description": "Person 2 sign for this planet."
                             },
                             "description": {
                               "type": "string",
-                              "example": "Aquarius Moon and Pisces Moon bring together air and water emotional natures. Thought meets feeling. Air brings objectivity and perspective while Water brings emotional depth and intuition. Honoring both rational and emotional ways of knowing strengthens this bond.",
-                              "description": "Narrative analysis of how these two signs interact through this planet."
+                              "example": "Your Moon sits in Aries and their Moon in Libra: you lend their feelings warmth and urgency, and they give yours room to breathe.",
+                              "description": "How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets."
                             }
                           },
                           "required": [
@@ -27934,18 +27943,18 @@
                           "properties": {
                             "person1Sign": {
                               "type": "string",
-                              "example": "Aries",
+                              "example": "Gemini",
                               "description": "Person 1 sign for this planet."
                             },
                             "person2Sign": {
                               "type": "string",
-                              "example": "Scorpio",
+                              "example": "Pisces",
                               "description": "Person 2 sign for this planet."
                             },
                             "description": {
                               "type": "string",
-                              "example": "Venus in Aries and Venus in Scorpio blend fire and water love styles. Passion meets emotional depth. This powerful chemistry creates transformation when balanced. Directness and sensitivity learn from each other, forging a connection that is both warm and soulful.",
-                              "description": "Narrative analysis of how these two signs interact through this planet."
+                              "example": "Here your Venus is in Gemini and their Venus in Pisces: your lightness eases their intensity, and their devotion gives your affection more weight.",
+                              "description": "How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets."
                             }
                           },
                           "required": [
@@ -27960,18 +27969,18 @@
                           "properties": {
                             "person1Sign": {
                               "type": "string",
-                              "example": "Gemini",
+                              "example": "Taurus",
                               "description": "Person 1 sign for this planet."
                             },
                             "person2Sign": {
                               "type": "string",
-                              "example": "Sagittarius",
+                              "example": "Aquarius",
                               "description": "Person 2 sign for this planet."
                             },
                             "description": {
                               "type": "string",
-                              "example": "Mars in Gemini and Mars in Sagittarius combine air and fire approaches to desire and conflict. Highly energizing and dynamic. Air fuels Fire with ideas and enthusiasm, creating an intellectually stimulating and active connection full of momentum.",
-                              "description": "Narrative analysis of how these two signs interact through this planet."
+                              "example": "Set your Mars in Taurus against their Mars in Aquarius: you argue from facts and they from principles, so a shared goal settles most disputes.",
+                              "description": "How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets."
                             }
                           },
                           "required": [
@@ -28062,13 +28071,13 @@
                             "string",
                             "null"
                           ],
-                          "example": "water",
+                          "example": null,
                           "description": "Dominant element shared by both charts, or null if dominant elements differ."
                         },
                         "description": {
                           "type": "string",
-                          "example": "Both charts share a dominant water element, creating natural resonance and instinctive understanding in how you approach life together.",
-                          "description": "How the elemental balance between charts shapes the relationship dynamic."
+                          "example": "Beyond any single placement, earth prevails in yours and air in theirs: your practical outlook and their curious one want different things, results against possibilities.",
+                          "description": "How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they."
                         }
                       },
                       "required": [
@@ -28084,13 +28093,13 @@
                       "properties": {
                         "label": {
                           "type": "string",
-                          "example": "Kindred Spirits",
+                          "example": "Opposites Attract",
                           "description": "Relationship archetype label. A headline-friendly label for the dynamic."
                         },
                         "description": {
                           "type": "string",
-                          "example": "A natural understanding flows between you. Similar values and rhythms create a relationship that feels effortless and deeply familiar.",
-                          "description": "Narrative description of the relationship archetype and what it means."
+                          "example": "Your unlike natures feed the bond, each of you supplying an absent piece, but attraction asks for the most care, so naming what draws you keeps it warm.",
+                          "description": "The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ."
                         }
                       },
                       "required": [
@@ -28127,13 +28136,13 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "Compatibility score: 59/100 (good). The 93 aspects between your charts reveal 26 harmonious connections and 44 challenging dynamics.",
-                      "description": "Narrative overview of the relationship compatibility, highlighting the dominant themes."
+                      "example": "You feel heard when you share an idea with them, and overall your bond proves a good one when counted in full.",
+                      "description": "Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ."
                     },
                     "interpretation": {
                       "type": "string",
-                      "example": "This pairing has solid compatibility with a productive balance of harmony and creative tension. The relationship requires active effort in some areas but rewards that investment generously. Strengths in certain categories compensate for friction in others, creating a dynamic that keeps both partners engaged and growing.",
-                      "description": "Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts."
+                      "example": "The pull between you gathers where your Moon opposes their Moon: one of you feels out loud and the other in private, and you may find the other style grating before it grows dear. Comfort arrives from another direction, as your Venus trines their Moon: they feel at home in your affection, and you enjoy being their comfort. Overall the fit gives you solid ground to build on.",
+                      "description": "The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple."
                     },
                     "aspectBreakdown": {
                       "type": "object",
@@ -29640,7 +29649,7 @@
                     },
                     "love": {
                       "type": "string",
-                      "example": "An honest reflection in another face might stir both fear and longing when your sector of partnership hosts the Full Moon on April 2. Vows, spoken or silent, could carry a sultry and solemn weight, bold-spirited rams. On April 9, your ruler Mars passes into Aries, your realm of identity and presence; in effect, a bit of swagger in your stride could be oddly mesmerizing. Jupiter in your home domain links in sextile with charming Venus April 13. Lavish affection may bring more closeness than any careful plan could ever arrange. On April 15, chatty Mercury passes into Aries, your identity sector; personally, wanting to be noticed may open your eyes to someone nearby. In your identity zone, the New Moon sits April 17, so for anyone single, an unguarded grin might draw curious glances. Original Uranus swings into conjunction with Venus in your realm of money and personal worth on April 24. A hunger for freedom might mingle with tenderness, lending closeness a livelier, more original shape. After Venus settles into Gemini, your realm of conversation and daily learning, on April 24 (until May 19), flirtatious wit may turn a short stroll into something charged. In your identity domain, visionary Neptune steps into sextile with Venus on April 26. Romantic imagination may flow freely, offering a soft, spacious tenderness worth stepping into. Whenever a close friendship is starting to feel romantic, you can chase the spark. You grow lovelier each time you stay kind.",
+                      "example": "An honest reflection in another face might stir both fear and longing when your sector of partnership hosts the Full Moon on April 2. Promises, spoken or silent, could carry a sultry and solemn weight, bold-spirited rams. On April 9, your ruler Mars passes into Aries, your realm of identity and presence; in effect, a bit of swagger in your stride could be oddly mesmerizing. Jupiter in your home domain links in sextile with charming Venus April 13. Lavish affection may bring more closeness than any careful plan could ever arrange. On April 15, chatty Mercury passes into Aries, your identity sector; personally, wanting to be noticed may open your eyes to someone nearby. In your identity zone, the New Moon sits April 17, so for anyone single, an unguarded grin might draw curious glances. Original Uranus swings into conjunction with Venus in your realm of money and personal worth on April 24. A hunger for freedom might mingle with tenderness, lending closeness a livelier, more original shape. After Venus settles into Gemini, your realm of conversation and daily learning, on April 24 (until May 19), flirtatious wit may turn a short stroll into something charged. In your identity domain, visionary Neptune steps into sextile with Venus on April 26. Romantic imagination may flow freely, offering a soft, spacious tenderness worth stepping into. Whenever a close friendship is starting to feel romantic, you can chase the spark. You grow lovelier each time you stay kind.",
                       "description": "Monthly love and relationship forecast, read into the whole-sign houses of this sign. It is the love monthly, a full piece that reads every transit of the month that reaches romance and partnership through love, in date order, each dated, then a close. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries romance and partnership; the aggregate event house remains the leading body house. Typically 180 to 250 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "career": {
@@ -31860,10 +31869,10 @@
             "schema": {
               "type": "string",
               "example": "chiron",
-              "description": "Optional comma separated list of extra bodies to plot beyond the ten classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none."
+              "description": "Optional comma separated list of extra bodies to plot beyond the ten planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none."
             },
             "required": false,
-            "description": "Optional comma separated list of extra bodies to plot beyond the ten classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.",
+            "description": "Optional comma separated list of extra bodies to plot beyond the ten planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.",
             "name": "include",
             "in": "query"
           }
@@ -32170,10 +32179,10 @@
             "schema": {
               "type": "string",
               "example": "chiron,lilith",
-              "description": "Optional comma-separated extra bodies to add beyond the 10 classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 classical planets only."
+              "description": "Optional comma-separated extra bodies to add beyond the 10 planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 planets only."
             },
             "required": false,
-            "description": "Optional comma-separated extra bodies to add beyond the 10 classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 classical planets only.",
+            "description": "Optional comma-separated extra bodies to add beyond the 10 planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 planets only.",
             "name": "include",
             "in": "query"
           }
@@ -33604,7 +33613,7 @@
           "Vedic Astrology"
         ],
         "summary": "Calculate compatibility score - Gun Milan API (Ashtakoot Matching)",
-        "description": "Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.",
+        "description": "Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.",
         "security": [
           {
             "apiKey": []
@@ -33647,7 +33656,7 @@
         },
         "responses": {
           "200": {
-            "description": "Ashtakoot Gun Milan result with total score out of 36, percentage, compatibility verdict, detected doshas (Nadi/Bhakoot) with cancellation analysis, dosha cancellation reasons when applicable, recommendation, and detailed breakdown of all 8 kootas.",
+            "description": "Ashtakoot Gun Milan result with total score out of 36, percentage, compatibility verdict, recommendation, whole-match interpretation, detected doshas (Nadi/Bhakoot) with cancellation analysis, dosha cancellation reasons when applicable, and a breakdown of all 8 kootas, each read for the couple.",
             "content": {
               "application/json": {
                 "schema": {
@@ -53583,7 +53592,7 @@
                           },
                           "lineMeaning": {
                             "type": "string",
-                            "example": "You put a fact forward, correct it, and try once more. Every detail that turned out wrong sharpens the next, and boredom with the small thing is what causes your miss.",
+                            "example": "You read closely where others only skim and find the small fact that changes the larger picture. Unusual details become useful to you in new ways, and you raise the discovery plainly, once.",
                             "description": "Meaning of this gate at this specific line, one of 384. The finest interpretive layer in the chart and the one that makes a reading specific rather than generic. This is not the six abstract line archetypes: gate 41 line 3 carries its own meaning that neither the gate keynote nor the line-3 archetype holds alone. When an earlier activation already sits on the same gate and line, this says so in one line instead of printing the meaning twice."
                           },
                           "planetDescription": {
@@ -55519,7 +55528,7 @@
                           },
                           "lineMeaning": {
                             "type": "string",
-                            "example": "You put a fact forward, correct it, and try once more. Every detail that turned out wrong sharpens the next, and boredom with the small thing is what causes your miss.",
+                            "example": "You read closely where others only skim and find the small fact that changes the larger picture. Unusual details become useful to you in new ways, and you raise the discovery plainly, once.",
                             "description": "Meaning of this gate at this specific line, one of 384. The finest interpretive layer in the chart and the one that makes a reading specific rather than generic. This is not the six abstract line archetypes: gate 41 line 3 carries its own meaning that neither the gate keynote nor the line-3 archetype holds alone. When an earlier activation already sits on the same gate and line, this says so in one line instead of printing the meaning twice."
                           },
                           "planetDescription": {
@@ -55614,7 +55623,7 @@
                           },
                           "lineMeaning": {
                             "type": "string",
-                            "example": "You put a fact forward, correct it, and try once more. Every detail that turned out wrong sharpens the next, and boredom with the small thing is what causes your miss.",
+                            "example": "You read closely where others only skim and find the small fact that changes the larger picture. Unusual details become useful to you in new ways, and you raise the discovery plainly, once.",
                             "description": "Meaning of this gate at this specific line, one of 384. The finest interpretive layer in the chart and the one that makes a reading specific rather than generic. This is not the six abstract line archetypes: gate 41 line 3 carries its own meaning that neither the gate keynote nor the line-3 archetype holds alone. When an earlier activation already sits on the same gate and line, this says so in one line instead of printing the meaning twice."
                           },
                           "planetDescription": {

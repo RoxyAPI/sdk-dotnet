@@ -22,7 +22,7 @@ namespace RoxyApi.Models
 #else
         public string Category { get; set; }
 #endif
-        /// <summary>Human-readable explanation of what this koota category evaluates.</summary>
+        /// <summary>Reading of this koota for the couple: both classes (person1 and person2) named, how the tradition relates them, and what the points they earn mean in daily life. Directional kootas count from the first or second birth star.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Description { get; set; }

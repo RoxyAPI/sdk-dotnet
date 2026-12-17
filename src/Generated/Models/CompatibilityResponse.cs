@@ -14,7 +14,7 @@ namespace RoxyApi.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Detailed breakdown of compatibility scores across all 8 Ashtakoot kootas. Each category evaluates a different aspect of marital compatibility: temperament, physical, mental, financial, and health.</summary>
+        /// <summary>Breakdown of all 8 Ashtakoot kootas in sheet order, each scored and read for the couple. Each koota weighs a different side of the match: shared purpose, mutual influence, daily rhythm, instinct, outlook, temperament, the shared home, and the nadi channel.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::RoxyApi.Models.CompatibilityResponse_breakdown>? Breakdown { get; set; }
@@ -46,13 +46,21 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.CompatibilityResponse_frame Frame { get; set; }
 #endif
+        /// <summary>Whole-match Gun Milan reading in one paragraph, addressed to the couple: the score band, the kootas at full marks and what the heaviest of them carries, each Nadi or Bhakoot dosha with the classical rule that cancels it, the koota furthest from full, and a closing note that follows the verdict. Deterministic: the same two births always read the same text.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Interpretation { get; set; }
+#nullable restore
+#else
+        public string Interpretation { get; set; }
+#endif
         /// <summary>True when percentage &gt;= 50% (18/36 minimum). Based on the traditional Ashtakoot Gun Milan threshold used by Vedic astrologers for kundli matching.</summary>
         public bool? IsCompatible { get; set; }
         /// <summary>Maximum possible Guna Milan score (always 36). The 36 points are distributed across 8 kootas (matching categories).</summary>
         public double? MaxScore { get; set; }
         /// <summary>Compatibility percentage derived from total/maxScore. Above 50% (18/36) is the traditional minimum threshold for marriage compatibility.</summary>
         public double? Percentage { get; set; }
-        /// <summary>Human-readable marriage recommendation based on overall score and dosha analysis. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).</summary>
+        /// <summary>Short marriage verdict based on overall score and dosha analysis, sized for a badge. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Recommendation { get; set; }
@@ -91,6 +99,7 @@ namespace RoxyApi.Models
                 { "doshaCancellations", n => { DoshaCancellations = n.GetCollectionOfObjectValues<global::RoxyApi.Models.CompatibilityResponse_doshaCancellations>(global::RoxyApi.Models.CompatibilityResponse_doshaCancellations.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "doshas", n => { Doshas = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "frame", n => { Frame = n.GetObjectValue<global::RoxyApi.Models.CompatibilityResponse_frame>(global::RoxyApi.Models.CompatibilityResponse_frame.CreateFromDiscriminatorValue); } },
+                { "interpretation", n => { Interpretation = n.GetStringValue(); } },
                 { "isCompatible", n => { IsCompatible = n.GetBoolValue(); } },
                 { "maxScore", n => { MaxScore = n.GetDoubleValue(); } },
                 { "percentage", n => { Percentage = n.GetDoubleValue(); } },
@@ -109,6 +118,7 @@ namespace RoxyApi.Models
             writer.WriteCollectionOfObjectValues<global::RoxyApi.Models.CompatibilityResponse_doshaCancellations>("doshaCancellations", DoshaCancellations);
             writer.WriteCollectionOfPrimitiveValues<string>("doshas", Doshas);
             writer.WriteObjectValue<global::RoxyApi.Models.CompatibilityResponse_frame>("frame", Frame);
+            writer.WriteStringValue("interpretation", Interpretation);
             writer.WriteBoolValue("isCompatible", IsCompatible);
             writer.WriteDoubleValue("maxScore", MaxScore);
             writer.WriteDoubleValue("percentage", Percentage);
