@@ -9440,14 +9440,14 @@
           "description": {
             "type": "string",
             "description": "The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth",
-            "example": "In the classical reading, Mars in your fourth house, the house of home and inner peace, forms a moderate Manglik placement, middle of three grades. You want a home of your own and put real work into making it. If the household feels tense, physical work on the space itself settles it better than argument."
+            "example": "In the traditional reading, Mars in your fourth house, the house of home and inner peace, forms the dosha, scored here as a moderate Manglik placement, middle of three grades. You want a home of your own and put real work into making it. If the household feels tense, physical work on the space itself settles it better than argument."
           },
           "exceptions": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade",
+            "description": "Traditional mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade",
             "example": [
               "Mars in own sign (traditional mitigating factor)"
             ]
@@ -9618,7 +9618,7 @@
           "description": {
             "type": "string",
             "description": "The Kalsarpa reading: when present, the type and the Rahu and Ketu houses named once, then the axis read for this birth; when absent, the planets outside the arc named",
-            "example": "Rahu holds your first house and Ketu your seventh, and with every planet enclosed between them, the classical name is Ananta Kalsarpa dosha. Ambition for who you are becoming leads the chart, and close partnership is where you learn patience. Checking less on how you come across frees attention for the people beside you."
+            "example": "Rahu holds your first house and Ketu your seventh, and with every planet enclosed between them, the traditional name is Ananta Kalsarpa dosha. Ambition for who you are becoming leads the chart, and close partnership is where you learn patience. Checking less on how you come across frees attention for the people beside you."
           },
           "remedies": {
             "type": "array",
@@ -9647,7 +9647,7 @@
               "health": {
                 "type": "string",
                 "description": "What tradition advises attending to: routine, rest and pace",
-                "example": "Classical counsel for this pattern is moderation, a settled routine and care with impulsive ventures during node periods."
+                "example": "Jyotish counsel for this pattern is moderation, a settled routine and care with impulsive ventures during node periods."
               },
               "relationships": {
                 "type": "string",
@@ -9662,7 +9662,7 @@
               "positive": {
                 "type": "string",
                 "description": "The strength tradition credits to this Kalsarpa type",
-                "example": "Classical readers credit you here with magnetism and the nerve to reinvent yourself."
+                "example": "Astrologers credit you here with magnetism and the nerve to reinvent yourself."
               }
             },
             "required": [
@@ -9798,7 +9798,7 @@
           "description": {
             "type": "string",
             "description": "The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon",
-            "example": "At its center now, your Sade Sati has Saturn crossing the very sign of your Moon, Meena, about two and a half years that the classical rule grades Severe. Restructuring defines the peak for classical astrologers, as what was built well holds and the rest asks to be simplified. Your imaginative, devoted heart feels everything, and music or art gives it shelter now."
+            "example": "At its center now, your Sade Sati has Saturn crossing the very sign of your Moon, Meena, about two and a half years that tradition calls the peak and this reading grades Severe. Restructuring defines the peak, as what was built well holds and the rest asks to be simplified. Your imaginative, devoted heart feels everything, and music or art gives it shelter now."
           },
           "remedies": {
             "type": "array",
@@ -9824,11 +9824,11 @@
                 "additionalProperties": {
                   "type": "string",
                   "description": "How tradition reads this Sadhesati phase, keyed by the phase the transit is in. Only the phase the chart is currently in is present, so a client renders it without choosing between three.",
-                  "example": "Dropping commitments that were never yours is the classical counsel for the peak."
+                  "example": "Dropping commitments that were never yours is the counsel jyotish gives for the peak."
                 },
                 "description": "Phase-specific effects for the current Sadhesati stage (Rising/Peak/Setting)",
                 "example": {
-                  "Peak phase (1st house)": "Dropping commitments that were never yours is the classical counsel for the peak."
+                  "Peak phase (1st house)": "Dropping commitments that were never yours is the counsel jyotish gives for the peak."
                 }
               }
             },
@@ -29654,22 +29654,22 @@
                     },
                     "career": {
                       "type": "string",
-                      "example": "If advancement has been heavy on your thoughts, you might find it worthwhile to map your next move. An urge to lead comes naturally as your sign ruler Mars in your identity house sextiles Pluto on April 16 and opens a chance worth taking. Bold-spirited rams, a promising opportunity may come into view.",
+                      "example": "If advancement has been heavy on your thoughts, you might find it worthwhile to map your next move. Since patient Saturn drifts through your identity house until 2028, a little discipline sparks fresh motivation. Alongside that, your own preferences may speak up louder than outside opinions. Bold-spirited rams, a promising opportunity may come into view.",
                       "description": "Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "health": {
                       "type": "string",
-                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Training brings out your brave side once your ruler Mars in your identity domain moves into conjunction with Neptune on April 13: a promising first step. A brighter mood follows a well-tended body. If sleep has been shorter than your body wants, you could quietly dim the lamps.",
+                      "example": "Skipping meals can become a habit if the schedule stays crowded for too long, yet balanced meals can steady your whole month. Your identity domain holds otherworldly Neptune for about twelve years to come, blurring the edge of a tired mood. Alongside that, how you introduce yourself might slowly shed an old, tired script. A brighter mood follows well-tended days. If sleep has been shorter than you need, you could quietly dim the lamps.",
                       "description": "Monthly health and wellness guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches health, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "Plans move ahead with happy ease as your sign ruler Mars reaches conjunction with Saturn in your identity zone April 19: a new start to savor. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
+                      "example": "You\u0027re hoping to feel well off as the big-hearted Sun in your identity zone lines up square with Jupiter April 5 and brings on friction that fires you up. If your resources have felt stretched for some time, why not cut one fee or skip one indulgence? Most of all, a clearer picture can make decisions easier.",
                       "description": "Monthly financial outlook and guidance, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches finance, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 50 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
                       "type": "string",
-                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Direct talk stirs a joyful thrill when your ruler Mars comes into conjunction with Mercury in your domain of identity and presence April 20: a blending of strengths. A warm exchange could brighten your day.",
+                      "example": "If a big question about life keeps circling, you are welcome to sit quietly with it. Maverick Uranus crosses into Gemini, your domain of conversation and daily learning, April 26, inviting an excited, honest opinion. A clumsy phrase blurted in a rush can haunt you more than it should; still, a quick, warm follow-up can fix it. A warm exchange could brighten your day.",
                       "description": "The single actionable takeaway of the period. It opens on the event of the month that most reaches travel, belief, conversation and daily learning, or on a quiet month a standing planet, naming the bodies, the aspect and the life area, then a situation with a way through it, a conditional with a few options, and a close, in the shape of the five fields beside it. Deterministic: the same sign and period always returns the same text."
                     },
                     "column": {
@@ -30030,8 +30030,8 @@
                         },
                         {
                           "week": 4,
-                          "focus": "identity and self-expression",
-                          "advice": "Stand by the window with your coffee and decide what you\u0027d do if nobody needed you."
+                          "focus": "communication and learning",
+                          "advice": "Say what you mean in plain words, then cut every sentence that\u0027s only there to sound polite."
                         },
                         {
                           "week": 5,
@@ -30073,7 +30073,7 @@
                         },
                         {
                           "date": "2026-04-17",
-                          "event": "New Moon in Aries, your house of identity and presence."
+                          "event": "New Moon in Aries, your zone of identity and presence."
                         },
                         {
                           "date": "2026-04-24",
@@ -30081,7 +30081,7 @@
                         },
                         {
                           "date": "2026-04-26",
-                          "event": "Uranus enters Gemini, your house of conversation and daily learning."
+                          "event": "Uranus enters Gemini, your conversation domain."
                         }
                       ],
                       "description": "The dates to circle this month, earliest first: every lunation and eclipse of the month, plus the headline movements the reading is built on, which are the sign changes of the slower planets and every station with the direction it turns. Each is placed in the whole-sign house it reaches for this sign. Every row is an instant the ephemeris gives, checkable against NASA JPL Horizons or the US Naval Observatory, and every row is also a row of events[], so the list cannot contradict the reading beside it."
@@ -30309,27 +30309,27 @@
                     },
                     "overview": {
                       "type": "string",
-                      "example": "If your decor has felt rather dull of late, you might swap the artwork. Gratitude might color your whole mood while wise Jupiter leaves retrograde in your realm of home and roots on March 11, the freedom to use what it taught. Cheerful company could brighten your whole year.",
+                      "example": "If your decor has felt rather dull of late, you might swap the artwork. Gratitude might color your whole mood while wise Jupiter leaves retrograde in your realm of home and roots on March 11, the freedom to use what it taught. Here, stories from your elders may explain some of your quirks. Cheerful company could brighten your whole year.",
                       "description": "The event of the year that most reaches home, roots and the self, or on a quiet year a standing planet, written as the five topic fields are and opening on the lead of column whenever focus is overview. Typically 35 to 90 words. Join it with love, career, health and finance for a general reading built from the six sections. Deterministic: the same sign and period always returns the same text."
                     },
                     "love": {
                       "type": "string",
-                      "example": "You need playfulness and lightness while expansive Jupiter eases into retrograde in your realm of romance December 13, a window for edits and reconnections. If dating has felt tiring for some time, try to take a gentle break or meet in daylight. You deserve an easy and happy courtship.",
+                      "example": "Your sign ruler Mars edges into Leo, your realm of romance, September 28, heating a daring wish for closeness. If dating has felt tiring for some time, try to take a gentle break or meet in daylight. You deserve an easy and happy courtship.",
                       "description": "Yearly love and relationship outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches romance and partnership, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries romance and partnership; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "career": {
                       "type": "string",
-                      "example": "Waiting on news of advancement may leave you feeling fragile and unsure, but your growth keeps its own timetable. Proven methods inspire real confidence when disciplined Saturn in your zone of identity and presence enters its retrograde July 26, a phase to look back and rethink. Plainly put, decision makers can notice your true worth. If you are flirting with a switch of fields, feel free to try a short course.",
+                      "example": "Waiting on news of advancement may leave you feeling fragile and unsure, but your growth keeps its own timetable. Your sign ruler Mars sweeps into Virgo in your zone of work and health November 25, likely fueling a hungry edge for big goals. Here, your schedule may settle on a tempo that suits you. Plainly put, decision makers can notice your true worth. If you are flirting with a switch of fields, feel free to try a short course.",
                       "description": "Yearly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches career, work and reputation, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "health": {
                       "type": "string",
-                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, steadily stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating your body well pays off.",
+                      "example": "Your ruler Mars steps into Aries, your zone of identity, April 9, steadily stoking an eager drive for exercise. If your hunger for wholesome meals keeps shifting, try to eat at set times. Treating yourself well truly pays off.",
                       "description": "Yearly health, energy, and wellness outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches health, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries health; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "finance": {
                       "type": "string",
-                      "example": "If a glossy sale keeps luring your eye, a smart move might be to pause before buying. Your ruler Mars glides into Taurus in your money realm May 18, quietly sparking pride in resourceful choices. Aries, your careful approach is paying off.",
+                      "example": "If a glossy sale keeps luring your eye, a smart move might be to pause before buying. Your ruler Mars glides into Taurus in your money realm May 18, quietly sparking pride in resourceful choices. Here, what you charge for your craft may climb to fit it. Aries, your careful approach is paying off.",
                       "description": "Yearly financial outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches finance, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries finance; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text."
                     },
                     "advice": {
@@ -30339,7 +30339,7 @@
                     },
                     "column": {
                       "type": "string",
-                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward goals you crave. A community group could prove the highlight of your calendar, trailblazing rams. Team ventures may run more smoothly than you fear. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, your poise in a crowd may mature into an easy assurance. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and listening to what your body wants could prevent tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
+                      "example": "On January 23, your sign ruler Mars enters Aquarius, your friendship sector, softly emboldening you toward goals you crave. A community group could prove the highlight of your calendar, trailblazing rams. Team ventures may run more smoothly than you fear. Mystical Neptune enters Aries, your identity realm, January 26, so first impressions you make tend to grow easier and friendlier. On February 14, disciplined Saturn enters Aries, your identity sector; in practice, your poise in a crowd may mature into an easy assurance. Curious Mercury in your solitude domain stations retrograde on February 26, a long loop over familiar terrain; personally, alone time spent walking or sketching tends to ease a crowded mind. In your work domain, a total eclipse of the Moon arrives on March 3, and pausing before you run low could keep tiredness from piling up. Your conversation realm is where inventive Uranus moves into Gemini on April 26, which suggests someone nearby might share a tip that saves you effort. On June 30, generous Jupiter arrives in Leo, your romance domain; a creative idea kept in a drawer could finally see daylight. Gracious Venus in your intimacy house shifts into retrograde October 3; what two people share may feel lighter once both feel heard. Whenever you are sizing up a bigger step before the year closes, you could take it with confidence. Diligent effort repeated every month outlasts each sudden burst.",
                       "description": "The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column."
                     },
                     "focus": {
