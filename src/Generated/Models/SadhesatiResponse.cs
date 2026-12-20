@@ -38,7 +38,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.SadhesatiResponse_frame Frame { get; set; }
 #endif
-        /// <summary>Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon</summary>
+        /// <summary>Whether Sade Sati is currently active, Saturn transiting the 12th, 1st, or 2nd sign from the natal Moon</summary>
         public bool? Present { get; set; }
         /// <summary>Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -50,7 +50,7 @@ namespace RoxyApi.Models
 #endif
         /// <summary>Sadhesati intensity: Moderate for Rising/Setting phases, Severe for Peak phase (Saturn over natal Moon)</summary>
         public global::RoxyApi.Models.SadhesatiResponse_severity? Severity { get; set; }
-        /// <summary>Current Sadhesati phase: Rising (12th house), Peak (1st house), or Setting (2nd house)</summary>
+        /// <summary>Current Sadhesati phase as a localized label, also its key under effects.phases. Phases count signs from the natal Moon: Rising (12th sign), Peak (Moon sign), or Setting (2nd sign)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; set; }

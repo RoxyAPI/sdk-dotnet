@@ -38,7 +38,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.KalsarpaResponse_frame Frame { get; set; }
 #endif
-        /// <summary>Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis</summary>
+        /// <summary>Whether Kalsarpa dosha (Kalsarpa yoga) is present: all seven planets on one side of the Rahu-Ketu axis, either arc</summary>
         public bool? Present { get; set; }
         /// <summary>Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
