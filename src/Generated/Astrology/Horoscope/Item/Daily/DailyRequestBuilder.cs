@@ -34,7 +34,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Daily
         {
         }
         /// <summary>
-        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Astrology.Horoscope.Item.Daily.DailyGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Daily
             return await RequestAdapter.SendAsync<global::RoxyApi.Astrology.Horoscope.Item.Daily.DailyGetResponse>(requestInfo, global::RoxyApi.Astrology.Horoscope.Item.Daily.DailyGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Daily
             return new global::RoxyApi.Astrology.Horoscope.Item.Daily.DailyRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+        /// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class DailyRequestBuilderGetQueryParameters 

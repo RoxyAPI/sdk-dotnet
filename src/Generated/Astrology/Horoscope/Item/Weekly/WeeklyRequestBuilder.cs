@@ -34,7 +34,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Weekly
         {
         }
         /// <summary>
-        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
         /// </summary>
         /// <returns>A <see cref="global::RoxyApi.Astrology.Horoscope.Item.Weekly.WeeklyGetResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Weekly
             return await RequestAdapter.SendAsync<global::RoxyApi.Astrology.Horoscope.Item.Weekly.WeeklyGetResponse>(requestInfo, global::RoxyApi.Astrology.Horoscope.Item.Weekly.WeeklyGetResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Weekly
             return new global::RoxyApi.Astrology.Horoscope.Item.Weekly.WeeklyRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru); zh-Hans and zh-Hant read English. Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+        /// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class WeeklyRequestBuilderGetQueryParameters 
