@@ -104,7 +104,7 @@ namespace RoxyApi.Astrology.Horoscope.Item.Weekly
             /// <summary>Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.</summary>
             [QueryParameter("lang")]
             public global::RoxyApi.Astrology.Horoscope.Item.Weekly.GetLangQueryParameterType? Lang { get; set; }
-            /// <summary>The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. &quot;America/New_York&quot;), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. &quot;-05:00&quot;).</summary>
+            /// <summary>Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. &quot;America/New_York&quot;), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. &quot;-05:00&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("timezone")]

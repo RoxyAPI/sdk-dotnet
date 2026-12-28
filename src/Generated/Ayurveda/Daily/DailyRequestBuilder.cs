@@ -110,7 +110,7 @@ namespace RoxyApi.Ayurveda.Daily
             /// <summary>Longitude in decimal degrees. It sets the clock time of sunrise at this place.</summary>
             [QueryParameter("longitude")]
             public double? Longitude { get; set; }
-            /// <summary>Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. &quot;Europe/London&quot;), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. &quot;-05:00&quot;).</summary>
+            /// <summary>Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. &quot;Europe/London&quot;), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. &quot;-05:00&quot;).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("timezone")]
