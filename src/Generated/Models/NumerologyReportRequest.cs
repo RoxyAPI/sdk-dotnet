@@ -29,7 +29,7 @@ namespace RoxyApi.Models
         public int? Day { get; set; }
         /// <summary>Output format: pdf (a print-ready PDF, base64 in the pdf field), html (one self-contained HTML document in the html field) or markdown (CommonMark in the markdown field).</summary>
         public global::RoxyApi.Models.NumerologyReportRequest_format? Format { get; set; }
-        /// <summary>Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.</summary>
+        /// <summary>Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FullName { get; set; }
