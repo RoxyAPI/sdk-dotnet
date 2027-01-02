@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.Models
 {
     /// <summary>
-    /// Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+    /// Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class NatalChartResponse_midheaven_interpretation : IAdditionalDataHolder, IParsable

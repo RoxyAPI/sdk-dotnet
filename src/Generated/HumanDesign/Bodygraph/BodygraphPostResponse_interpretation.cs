@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.HumanDesign.Bodygraph
 {
     /// <summary>
-    /// A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+    /// A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class BodygraphPostResponse_interpretation : IAdditionalDataHolder, IParsable

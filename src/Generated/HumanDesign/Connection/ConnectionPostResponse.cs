@@ -46,7 +46,7 @@ namespace RoxyApi.HumanDesign.Connection
 #else
         public string CombinedDefinitionLocalized { get; set; }
 #endif
-        /// <summary>A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.HumanDesign.Connection.ConnectionPostResponse_interpretation? Interpretation { get; set; }

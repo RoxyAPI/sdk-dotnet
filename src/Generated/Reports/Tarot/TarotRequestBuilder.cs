@@ -103,7 +103,7 @@ namespace RoxyApi.Reports.Tarot
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TarotRequestBuilderPostQueryParameters 
         {
-            /// <summary>Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.</summary>
+            /// <summary>Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.</summary>
             [QueryParameter("lang")]
             public global::RoxyApi.Reports.Tarot.PostLangQueryParameterType? Lang { get; set; }
         }

@@ -62,7 +62,7 @@ namespace RoxyApi.Models
 #else
         public string HouseSystem { get; set; }
 #endif
-        /// <summary>Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.</summary>
+        /// <summary>Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Models.NatalChartResponse_interpretation? Interpretation { get; set; }

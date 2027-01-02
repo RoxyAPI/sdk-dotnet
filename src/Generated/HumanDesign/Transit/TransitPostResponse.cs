@@ -38,7 +38,7 @@ namespace RoxyApi.HumanDesign.Transit
 #else
         public string Date { get; set; }
 #endif
-        /// <summary>A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.HumanDesign.Transit.TransitPostResponse_interpretation? Interpretation { get; set; }

@@ -34,7 +34,7 @@ namespace RoxyApi.HumanDesign.Variables
         public double? ConfidenceMarginDeg { get; set; }
         /// <summary>True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain.</summary>
         public bool? Confident { get; set; }
-        /// <summary>A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.HumanDesign.Variables.VariablesPostResponse_interpretation? Interpretation { get; set; }

@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.HumanDesign.Transit
 {
     /// <summary>
-    /// A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+    /// A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TransitPostResponse_interpretation : IAdditionalDataHolder, IParsable

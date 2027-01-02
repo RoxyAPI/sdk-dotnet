@@ -30,7 +30,7 @@ namespace RoxyApi.HumanDesign.Penta
 #else
         public List<global::RoxyApi.HumanDesign.Penta.PentaPostResponse_gates> Gates { get; set; }
 #endif
-        /// <summary>A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.HumanDesign.Penta.PentaPostResponse_interpretation? Interpretation { get; set; }

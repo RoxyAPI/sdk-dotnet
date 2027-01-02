@@ -8,7 +8,7 @@ using System;
 namespace RoxyApi.HumanDesign.Penta
 {
     /// <summary>
-    /// A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+    /// A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PentaPostResponse_interpretation : IAdditionalDataHolder, IParsable

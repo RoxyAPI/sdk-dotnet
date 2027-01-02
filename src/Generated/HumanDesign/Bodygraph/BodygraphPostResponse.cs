@@ -110,7 +110,7 @@ namespace RoxyApi.HumanDesign.Bodygraph
 #else
         public global::RoxyApi.HumanDesign.Bodygraph.BodygraphPostResponse_incarnationCross IncarnationCross { get; set; }
 #endif
-        /// <summary>A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.HumanDesign.Bodygraph.BodygraphPostResponse_interpretation? Interpretation { get; set; }

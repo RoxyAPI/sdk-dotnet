@@ -78,7 +78,7 @@ namespace RoxyApi.Models
 #else
         public List<global::RoxyApi.Models.BirthChartResponse_houses> Houses { get; set; }
 #endif
-        /// <summary>Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, the kundli at a glance.</summary>
+        /// <summary>Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional), the kundli at a glance.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Models.BirthChartResponse_interpretation? Interpretation { get; set; }
@@ -86,7 +86,7 @@ namespace RoxyApi.Models
 #else
         public global::RoxyApi.Models.BirthChartResponse_interpretation Interpretation { get; set; }
 #endif
-        /// <summary>Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.</summary>
+        /// <summary>Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::RoxyApi.Models.BirthChartResponse_interpretations? Interpretations { get; set; }

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace RoxyApi.Reports.Bazi
 {
-    /// <summary>Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.</summary>
+    /// <summary>Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PostLangQueryParameterType
     {
@@ -38,6 +38,14 @@ namespace RoxyApi.Reports.Bazi
         [EnumMember(Value = "ru")]
         #pragma warning disable CS1591
         Ru,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "zh-Hans")]
+        #pragma warning disable CS1591
+        ZhHans,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "zh-Hant")]
+        #pragma warning disable CS1591
+        ZhHant,
         #pragma warning restore CS1591
     }
 }

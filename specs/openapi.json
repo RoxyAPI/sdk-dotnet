@@ -335,7 +335,7 @@
               "home",
               "closing"
             ],
-            "description": "Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise."
+            "description": "Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise."
           },
           "birthDetails": {
             "type": "object",
@@ -830,7 +830,7 @@
                   "summary",
                   "detailed"
                 ],
-                "description": "Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise."
+                "description": "Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise."
               }
             },
             "required": [
@@ -881,7 +881,7 @@
                   "summary",
                   "detailed"
                 ],
-                "description": "Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise."
+                "description": "Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise."
               }
             },
             "required": [
@@ -6819,7 +6819,7 @@
                 "description": {
                   "type": "string",
                   "example": "Self-assurance draws allies to your aims, with your 1st lord in the 11th, the bhava of gains. You remember names, connect people who should meet and find the right introduction coming through your circle again and again. Counting on the network without tending it leaves gaps, and the friend who calls first is the one whose circle is still there in a lean year.",
-                  "description": "Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish: where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it."
+                  "description": "Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional): where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it."
                 },
                 "themes": {
                   "type": "array",
@@ -6941,7 +6941,7 @@
                 "nakshatra": "Twice at home in Punarvasu, your Jupiter makes things come back through you: friendships, chances and good humor alike."
               }
             },
-            "description": "Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+            "description": "Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
           },
           "interpretation": {
             "type": "object",
@@ -6961,7 +6961,7 @@
               "summary",
               "detailed"
             ],
-            "description": "Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, the kundli at a glance."
+            "description": "Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional), the kundli at a glance."
           },
           "yogas": {
             "type": "array",
@@ -20527,7 +20527,7 @@
           "Western Astrology"
         ],
         "summary": "Generate natal chart - Birth chart API with houses, aspects and a written reading",
-        "description": "Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.",
+        "description": "Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.",
         "security": [
           {
             "apiKey": []
@@ -28315,7 +28315,7 @@
           "Western Astrology"
         ],
         "summary": "Daily horoscope by zodiac sign - Transit-based editorial columns",
-        "description": "A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.",
+        "description": "A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.",
         "security": [
           {
             "apiKey": []
@@ -28931,7 +28931,7 @@
           "Western Astrology"
         ],
         "summary": "Weekly horoscope by zodiac sign - Seven-day editorial column",
-        "description": "A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.",
+        "description": "A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.",
         "security": [
           {
             "apiKey": []
@@ -29544,7 +29544,7 @@
           "Western Astrology"
         ],
         "summary": "Monthly horoscope by zodiac sign - Editorial column with key dates",
-        "description": "A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.",
+        "description": "A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.",
         "security": [
           {
             "apiKey": []
@@ -30208,7 +30208,7 @@
           "Western Astrology"
         ],
         "summary": "Yearly horoscope by zodiac sign - Year ahead forecast with themes, key periods, eclipses and retrogrades",
-        "description": "The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.",
+        "description": "The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.",
         "security": [
           {
             "apiKey": []
@@ -33237,7 +33237,7 @@
           "Vedic Astrology"
         ],
         "summary": "Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading",
-        "description": "Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.",
+        "description": "Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.",
         "security": [
           {
             "apiKey": []
@@ -48866,7 +48866,7 @@
           "Vedic Astrology"
         ],
         "summary": "List all 12 Rashis - Vedic Zodiac Signs Reference",
-        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
+        "description": "Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meena. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.",
         "security": [
           {
             "apiKey": []
@@ -48900,7 +48900,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Array of all 12 Vedic rashis (Mesha through Meen) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.",
+            "description": "Array of all 12 Vedic rashis (Mesha through Meena) with Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations.",
             "content": {
               "application/json": {
                 "schema": {
@@ -53198,7 +53198,7 @@
                         "summary",
                         "detailed"
                       ],
-                      "description": "A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                      "description": "A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
                     },
                     "type": {
                       "type": "string",
@@ -53947,7 +53947,7 @@
                         "summary",
                         "detailed"
                       ],
-                      "description": "A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                      "description": "A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
                     },
                     "personAGates": {
                       "type": "array",
@@ -54401,7 +54401,7 @@
                         "summary",
                         "detailed"
                       ],
-                      "description": "A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                      "description": "A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
                     },
                     "memberCount": {
                       "type": "number",
@@ -54805,7 +54805,7 @@
                         "summary",
                         "detailed"
                       ],
-                      "description": "A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                      "description": "A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
                     },
                     "date": {
                       "type": "string",
@@ -57015,7 +57015,7 @@
                         "summary",
                         "detailed"
                       ],
-                      "description": "A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish."
+                      "description": "A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)."
                     },
                     "arrows": {
                       "type": "array",
@@ -79401,7 +79401,7 @@
                             "name": {
                               "type": "string",
                               "example": "Life Path",
-                              "description": "Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared."
+                              "description": "Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object."
                             },
                             "number": {
                               "type": "number",
@@ -79420,7 +79420,7 @@
                             "name": {
                               "type": "string",
                               "example": "Expression",
-                              "description": "Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared."
+                              "description": "Name of the second core number in this bridge pair, in the request language."
                             },
                             "number": {
                               "type": "number",
@@ -79463,7 +79463,7 @@
                             "name": {
                               "type": "string",
                               "example": "Life Path",
-                              "description": "Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared."
+                              "description": "Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object."
                             },
                             "number": {
                               "type": "number",
@@ -79482,7 +79482,7 @@
                             "name": {
                               "type": "string",
                               "example": "Expression",
-                              "description": "Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared."
+                              "description": "Name of the second core number in this bridge pair, in the request language."
                             },
                             "number": {
                               "type": "number",
@@ -79525,7 +79525,7 @@
                             "name": {
                               "type": "string",
                               "example": "Life Path",
-                              "description": "Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared."
+                              "description": "Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object."
                             },
                             "number": {
                               "type": "number",
@@ -79544,7 +79544,7 @@
                             "name": {
                               "type": "string",
                               "example": "Expression",
-                              "description": "Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared."
+                              "description": "Name of the second core number in this bridge pair, in the request language."
                             },
                             "number": {
                               "type": "number",
@@ -79587,7 +79587,7 @@
                             "name": {
                               "type": "string",
                               "example": "Life Path",
-                              "description": "Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared."
+                              "description": "Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object."
                             },
                             "number": {
                               "type": "number",
@@ -79606,7 +79606,7 @@
                             "name": {
                               "type": "string",
                               "example": "Expression",
-                              "description": "Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared."
+                              "description": "Name of the second core number in this bridge pair, in the request language."
                             },
                             "number": {
                               "type": "number",
@@ -83934,7 +83934,7 @@
                     },
                     "summary": {
                       "type": "string",
-                      "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. The name carries one karmic lesson, the number 7. It points to an area of underdeveloped experience that holds growth potential in this lifetime. Karmic debt 14, 16 is present in the chart and warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
+                      "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. The name carries one karmic lesson, the number 7. It points to an area of underdeveloped experience that holds growth potential in this lifetime. The chart carries karmic debt 14 and 16, which warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
                       "description": "AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews."
                     },
                     "interpretation": {
@@ -105002,14 +105002,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -105183,14 +105185,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -105364,14 +105368,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -105545,14 +105551,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -105726,14 +105734,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -105907,14 +105917,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -106088,14 +106100,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -106269,14 +106283,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
@@ -106450,14 +106466,16 @@
                 "hi",
                 "pt",
                 "fr",
-                "ru"
+                "ru",
+                "zh-Hans",
+                "zh-Hant"
               ],
               "default": "en",
               "example": "en",
-              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en."
+              "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en."
             },
             "required": false,
-            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.",
+            "description": "Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.",
             "name": "lang",
             "in": "query"
           }
